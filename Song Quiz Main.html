@@ -522,6 +522,35 @@ border-radius:10px;
 cursor:pointer;
 font-weight:bold;
 }
+
+.site-footer {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    text-align: right;
+    padding: 10px;
+    margin-top: 0;
+    z-index: 9999;
+}
+
+
+.footer-name {
+    color: #d4af37;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
+    margin-bottom: 8px;
+}
+
+.footer-copy {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
 </style>
 
 </head>
@@ -3583,7 +3612,7 @@ function startWarningEffect(){
 
     warningSound.pause();
 
-    warningSound.currentTime = 0;
+    warningSound.currentTime = 0.7;
 
     warningSound.volume = 0.7;
 
@@ -3812,6 +3841,11 @@ function closeSingleUserAccess() {
 
 
 </script>
+
+<footer class="site-footer">
+    <div class="footer-name">PRINCE BHEDA</div>
+    <div class="footer-copy">© 2026 Prince Bheda. All Rights Reserved.</div>
+</footer>
 
 </body>
 
