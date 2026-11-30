@@ -523,6 +523,8 @@ cursor:pointer;
 font-weight:bold;
 }
 
+
+
 .site-footer {
     position: fixed;
     right: 10px;
@@ -550,7 +552,6 @@ font-weight:bold;
     font-size: 12px;
     letter-spacing: 0.5px;
 }
-
 </style>
 
 </head>
@@ -816,9 +817,11 @@ font-weight:bold;
             Your score has been successfully recorded.
         </p>
 
-        <p>
-            You cannot start the quiz again with this Student ID.
-        </p>
+        
+            <p>
+                You cannot start the quiz again with this ID.
+            </p>
+        
 
         <p style="color:#aaa;font-size:14px;">
             Thank you for participating 🎵
@@ -916,29 +919,18 @@ function closeQuizPage(){
     }
 
 }
-
 function showStudentInfo(){
 
-    const info =
-        document.getElementById(
-            "studentInfo"
-        );
+    const info = document.getElementById("studentInfo");
 
     if(studentId){
-
-        info.innerText =
-            "Student ID: " + studentId;
-
+        info.innerText = "Your ID: " + studentId;
     }
     else{
-
-        info.innerText =
-            "⚠️ Student ID not found";
-
+        info.innerText = "⚠️ ID not found";
     }
 
 }
-
 showStudentInfo();
 
 if(isQuizCompletedLocally()){
@@ -1212,6 +1204,66 @@ const songs = [
         "Hawayein"
     ],
     answer:"Ram Siya Ram"
+},
+
+{
+    file:"Khoya Hai.mp3",
+    start:47,
+    options:[
+        "Navlakhay Lobadiyu",
+        "Khoya Hai",
+        "Ek Do Teen",
+        "Hawayein"
+    ],
+    answer:"Khoya Hai"
+},
+
+{
+    file:"Mahabharat.mp4",
+    start:30,
+    options:[
+        "Navlakhay Lobadiyu",
+        "Ram Siya Ram",
+        "Ek Do Teen",
+        "Mahabharat"
+    ],
+    answer:"Mahabharat"
+},
+
+{
+    file:"Mast Magan.mp3",
+    start:36,
+    options:[
+        "Shraddha Kapoor",
+        "Kruti Sanon",
+        "Arjit Singh",
+        "Shah Rukh Khan"
+    ],
+    answer:"Arjit Singh"
+},
+
+{
+    file:"Ta Ra Ra.mp4",
+    start:0,
+    options:[
+        "Ta Ra Ra",
+        "Ram Siya Ram",
+        "Ek Do Teen",
+        "Hawayein"
+    ],
+    answer:"Ta Ra Ra"
+},
+
+{
+    file:"Hud Hud Dabang.mp3",
+    start:2,
+    options:[
+        "Aditya Gadhvi",
+        "Prabhas",
+        "Salman Khan",
+        "Arjit Singh"
+    ],
+    answer:"Salman Khan"
 }
 
 ];
@@ -1644,13 +1696,25 @@ function loadSong(){
     clearTimeout(previewTimeout);
 
 
+let startPoint = Number(song.start) || 0;
+
     audio.pause();
+    audio.src = song.file;
+    audio.load();
 
-    audio.src =
-        song.file;
+    audio.onloadedmetadata = () => {
+        if(startPoint >= audio.duration){
+            startPoint = 0;
+        }
 
-    audio.currentTime = 0;
+        audio.currentTime = startPoint;
+        audio.play().catch(() => {});
 
+        clearTimeout(previewTimeout);
+        previewTimeout = setTimeout(() => {
+            audio.pause();
+        }, 15000);
+    };
 
     let answerMessage =
         document.getElementById(
@@ -1708,19 +1772,6 @@ function loadSong(){
         );
 
     }
-
-
-    audio.play()
-        .catch(() => {});
-
-
-    previewTimeout =
-        setTimeout(() => {
-
-            audio.pause();
-
-        },15000);
-
 
     document.getElementById(
         "score"
@@ -2641,7 +2692,6 @@ function showWrongAnswers(){
 }
 
 
-0
 async function showLeaderboard(){
 
     let list =
@@ -2941,321 +2991,152 @@ async function loginAdminServer(){
 
 }
 
-
 async function showAdminPanel(){
 
-    let panel =
-        document.getElementById(
-            "adminPanel"
-        );
-
+    let panel = document.getElementById("adminPanel");
 
     panel.innerHTML = `
-
-        <h3 style="color:gold">
-
-            🛠 Admin Panel
-
-        </h3>
-
-        <p>
-
-            Loading participant data...
-
-        </p>
-
+        <h3 style="color:gold">🛠 Admin Panel</h3>
+        <p>Loading participant data...</p>
     `;
 
-
-    panel.classList.remove(
-        "hidden"
-    );
-
+    panel.classList.remove("hidden");
 
     try{
 
-        const response =
-            await fetch(
-                "/admin-participants"
-            );
-
+        const response = await fetch("/admin-participants");
 
         if(response.status === 401){
-
             panel.innerHTML = `
-
-                <h3 style="color:red">
-
-                    Admin Login Required
-
-                </h3>
-
-                <button onclick="closePopup()">
-
-                    Close
-
-                </button>
-
+                <h3 style="color:red">Admin Login Required</h3>
+                <button onclick="closePopup()">Close</button>
             `;
-
             return;
-
         }
 
-
-        const data =
-            await response.json();
-
+        const data = await response.json();
 
         panel.innerHTML = `
-
-            <h3 style="color:gold">
-
-                🛠 Admin Panel
-
-            </h3>
-
-            <p>
-
-                👥 Total Registered:
-
-                <strong>
-                    ${data.length}
-                </strong>
-
-            </p>
-
+            <h3 style="color:gold">🛠 Admin Panel</h3>
+            <p>👥 Total Registered: <strong>${data.length}</strong></p>
         `;
-
 
         if(data.length === 0){
 
-            panel.innerHTML +=
-                "<p>No Data Yet</p>";
+            panel.innerHTML += "<p>No Data Yet</p>";
 
-        }
-
-        else{
+        }else{
 
             data.forEach((p) => {
 
-                let statusClass =
-                    "status-not-joined";
+                let statusClass = "status-not-joined";
 
-
-                if(
-                    p.quizStatus ===
-                    "Playing"
-                ){
-
-                    statusClass =
-                        "status-playing";
-
+                if(p.quizStatus === "Playing"){
+                    statusClass = "status-playing";
                 }
 
-
-                if(
-                    p.quizStatus ===
-                    "Completed"
-                ){
-
-                    statusClass =
-                        "status-completed";
-
+                if(p.quizStatus === "Completed"){
+                    statusClass = "status-completed";
                 }
-
 
                 panel.innerHTML += `
-
                     <div class="admin-status">
-
                         <div>
-
                             <strong>
-
-                                ${String(
-                                    p.number
-                                ).padStart(2,"0")}
-
-                                .
-
-                                ${escapeHTML(
-                                    p.name
-                                )}
-
+                                ${String(p.number).padStart(2,"0")}.
+                                ${escapeHTML(p.name)}
                             </strong>
-
                         </div>
-
 
                         <div>
-
-                            Student ID:
-
-                            ${escapeHTML(
-                                p.studentId
-                            )}
-
+                            Role: ${escapeHTML(p.role || "student")}
                         </div>
-
 
                         <div>
-
-                            Registration:
-
-                            ${
-                                p.registration
-                                ? "✅ Done"
-                                : "❌ Not Done"
-                            }
-
+                            ID: ${escapeHTML(p.studentId)}
                         </div>
-
 
                         <div>
-
-                            Quiz Joined:
-
-                            ${
-                                p.quizJoined
-                                ? "✅ Yes"
-                                : "❌ No"
-                            }
-
+                            College: ${escapeHTML(p.collegeName || "N/A")}
                         </div>
-
-
-                        <div
-                            class="${statusClass}">
-
-                            Quiz Status:
-
-                            <strong>
-
-                                ${
-                                    p.quizStatus ||
-                                    "Not Joined"
-                                }
-
-                            </strong>
-
-                        </div>
-
 
                         <div>
-
-                            Score:
-
-                            ${
-                                p.score === null
-                                ? "-"
-                                : p.score
-                            }
-
+                            Registration: ${p.registration ? "✅ Done" : "❌ Not Done"}
                         </div>
 
+                        <div>
+                            Quiz Joined: ${p.quizJoined ? "✅ Yes" : "❌ No"}
+                        </div>
+
+                        <div class="${statusClass}">
+                            Quiz Status: <strong>${p.quizStatus || "Not Joined"}</strong>
+                        </div>
+
+                        <div>
+                            Score: ${p.score === null ? "-" : p.score}
+                        </div>
 
                         <button
                             class="remove-btn"
-                            onclick="
-                                deleteParticipant(
-                                    '${escapeJS(
-                                        p.studentId
-                                    )}'
-                                )
-                            ">
-
+                            onclick="deleteParticipant('${escapeJS(p.studentId)}')">
                             ❌ Remove
-
                         </button>
-
                     </div>
-
-                    <div class="access-control">
-
-            <button onclick="grantAllUsersAccess()">
-                🔓 Give Access To All Users
-            </button>
-
-                <button onclick="openSingleUserAccess()">
-                👤 Select User & Give Access
-            </button>
-
-        </div>
-
-        <div id="singleUserAccessPopup" class="popup hidden">
-
-        <div class="popup-box">
-
-            <h2>👤 Select User</h2>
-
-                <select id="accessUserSelect">
-                    <option value="">Select a user</option>
-                </select>
-
-                    <br><br>
-
-            <button onclick="giveSelectedUserAccess()">
-                    🔓 Give Access
-            </button>
-
-            <button onclick="closeSingleUserAccess()">
-                    ❌ Cancel
-            </button>
-
-            </div>
-
-        </div>
-
                 `;
 
             });
 
+            panel.innerHTML += `
+                <div class="access-control">
+                    <button onclick="grantAllUsersAccess()">
+                        🔓 Give Access To All Users
+                    </button>
+
+                    <button onclick="openSingleUserAccess()">
+                        👤 Select User & Give Access
+                    </button>
+                </div>
+
+                <div id="singleUserAccessPopup" class="popup hidden">
+                    <div class="popup-box">
+                        <h2>👤 Select User</h2>
+
+                        <select id="accessUserSelect">
+                            <option value="">Select a user</option>
+                        </select>
+
+                        <br><br>
+
+                        <button onclick="giveSelectedUserAccess()">
+                            🔓 Give Access
+                        </button>
+
+                        <button onclick="closeSingleUserAccess()">
+                            ❌ Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+
         }
 
-
         panel.innerHTML += `
-
             <br>
-
-            <button onclick="closePopup()">
-
-                Close
-
-            </button>
-
+            <button onclick="closePopup()">Close</button>
         `;
 
-    }
+    }catch(error){
 
-    catch(error){
-
-        console.error(
-            "Admin Panel Error:",
-            error
-        );
-
+        console.error("Admin Panel Error:", error);
 
         panel.innerHTML = `
-
-            <h3 style="color:red">
-
-                ❌ Unable to load data
-
-            </h3>
-
-            <button onclick="closePopup()">
-
-                Close
-
-            </button>
-
+            <h3 style="color:red">❌ Unable to load data</h3>
+            <button onclick="closePopup()">Close</button>
         `;
 
     }
 
 }
-
 
 function escapeHTML(value){
 
@@ -3612,7 +3493,7 @@ function startWarningEffect(){
 
     warningSound.pause();
 
-    warningSound.currentTime = 0.7;
+    warningSound.currentTime = 0;
 
     warningSound.volume = 0.7;
 
