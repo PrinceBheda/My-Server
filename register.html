@@ -67,11 +67,6 @@ body{
     font-size:12px;
 }
 
-
-/* =========================
-   NEON BUTTON
-========================= */
-
 .submit-btn{
 
     position:relative;
@@ -252,10 +247,6 @@ body{
 }
 
 
-/* =========================
-   ADMIN PANEL
-========================= */
-
 .popup{
 
     position:fixed;
@@ -323,8 +314,6 @@ body{
     <form onsubmit="registerUser(event)">
 
 
-        <!-- NAME -->
-
         <div class="user-box">
 
             <input
@@ -340,10 +329,21 @@ body{
         </div>
 
 
-        <!-- STUDENT ID -->
+        <div class="user-box">
+            <select
+                id="userRole"
+                onchange="handleRoleChange()"
+                style="width:100%; padding:10px 0; color:#fff; margin-bottom:30px; border:none; border-bottom:1px solid #fff; background:transparent; outline:none; font-size:16px; color-scheme:dark; cursor:pointer;"
+            >
+                <option value="student" style="background:#1f1f1f; color:#fff;">Student</option>
+                <option value="teacher" style="background:#1f1f1f; color:#fff;">Teacher</option>
+                <option value="other" style="background:#1f1f1f; color:#fff;">Other / Guest</option>
+            </select>
+            <label style="top:-20px; color:#03e9f4; font-size:12px;">Select Role</label>
+        </div>
+
 
         <div class="user-box">
-
             <input
                 type="text"
                 name="studentId"
@@ -351,13 +351,23 @@ body{
                 required
                 autocomplete="off"
             >
-
-            <label>Student ID</label>
-
+            <label id="idLabel">Student ID</label>
         </div>
 
+        <p id="guestNote" style="color:gold; font-size:12px; display:none; margin-top:-20px; margin-bottom:25px; text-align:left;">
+            ℹ️ Note: You have to enter 01 or 02 in the ID section.
+        </p>
 
-        <!-- MOBILE -->
+        <div class="user-box" id="collegeBox">
+            <input
+                type="text"
+                name="collegeName"
+                id="collegeName"
+                required
+                autocomplete="off"
+            >
+            <label>College Name</label>
+        </div>
 
         <div class="user-box">
 
@@ -373,10 +383,7 @@ body{
 
         </div>
 
-
-        <!-- EMAIL -->
-
-        <div class="user-box">
+             <div class="user-box">
 
             <input
                 type="email"
@@ -389,9 +396,6 @@ body{
             <label>Email</label>
 
         </div>
-
-
-        <!-- BUTTON -->
 
         <button
             type="submit"
@@ -414,11 +418,6 @@ body{
 </div>
 
 
-
-<!-- =========================
-     ADMIN PANEL
-========================= -->
-
 <div
     id="adminPanel"
     class="popup hidden"
@@ -426,22 +425,61 @@ body{
 
 
 
+
 <script>
 
 
-/* =========================
-   REGISTER USER
-   SERVER BASED
-========================= */
+async function loadNextGuestIds(){
+    const guestNote = document.getElementById("guestNote");
+    const idLabel = document.getElementById("idLabel");
 
+    try{
+        const response = await fetch("/next-guest-ids");
+        const data = await response.json();
+
+        if(data.success && Array.isArray(data.nextIds) && data.nextIds.length >= 3){
+            const [id1, id2, id3] = data.nextIds;
+            idLabel.innerText = `Guest ID (${id1}, ${id2}...)`;
+            guestNote.innerText = `ℹ️ Note: You have to enter ${id1}, ${id2} or ${id3} in the ID section.`;
+        }
+    }catch(error){
+        console.error("Guest ID Load Error:", error);
+        idLabel.innerText = "Guest ID (01, 02...)";
+        guestNote.innerText = "ℹ️ Note: You have to enter 01 or 02 in the ID section.";
+    }
+}
+
+function handleRoleChange(){
+    const role = document.getElementById("userRole").value;
+    const idLabel = document.getElementById("idLabel");
+    const guestNote = document.getElementById("guestNote");
+    const collegeBox = document.getElementById("collegeBox");
+    const collegeInput = document.getElementById("collegeName");
+
+    if(role === "student"){
+        idLabel.innerText = "Student ID";
+        guestNote.style.display = "none";
+        collegeBox.style.display = "block";
+        collegeInput.required = true;
+    }else if(role === "teacher"){
+        idLabel.innerText = "Teacher ID";
+        guestNote.style.display = "none";
+        collegeBox.style.display = "block";
+        collegeInput.required = true;
+    }else{
+        idLabel.innerText = "Guest ID (Loading...)";
+        guestNote.innerText = "ℹ️ Note: Checking available ID...";
+        guestNote.style.display = "block";
+        collegeBox.style.display = "none";
+        collegeInput.required = false;
+        collegeInput.value = "";
+        loadNextGuestIds();
+    }
+}
 async function registerUser(e){
 
     e.preventDefault();
 
-
-    /* =========================
-       GET FORM DATA
-    ========================= */
 
     let name =
         document
@@ -470,10 +508,12 @@ async function registerUser(e){
         .value
         .trim();
 
+        let role = document.getElementById("userRole").value;
 
-    /* =========================
-       BASIC VALIDATION
-    ========================= */
+    let collegeName = role === "other"
+        ? "N/A"
+        : document.getElementById("collegeName").value.trim();
+
 
     if(
         !name ||
@@ -489,11 +529,10 @@ async function registerUser(e){
         return;
 
     }
-
-
-    /* =========================
-       DISABLE BUTTON
-    ========================= */
+    if(role !== "other" && !collegeName){
+        alert("Please enter your College Name ❌");
+        return;
+    }
 
     let button =
         document.getElementById(
@@ -512,10 +551,6 @@ async function registerUser(e){
     try{
 
 
-        /* =========================
-           SEND DATA TO SERVER
-        ========================= */
-
         const response =
             await fetch(
                 "/register",
@@ -528,6 +563,9 @@ async function registerUser(e){
                     },
 
                     body:JSON.stringify({
+
+                        role:role,
+                        collegeName:collegeName,
 
                         name:name,
 
@@ -546,16 +584,16 @@ async function registerUser(e){
             await response.json();
 
 
-        /* =========================
-           SERVER RESPONSE
-        ========================= */
-
         if(!data.success){
 
             alert(
                 data.message ||
                 "Registration Failed ❌"
             );
+            
+            if(role === "other"){
+                loadNextGuestIds();
+            }
 
 
             button.disabled = false;
@@ -569,12 +607,6 @@ async function registerUser(e){
 
         }
 
-
-        /* =========================
-           SAVE CURRENT PARTICIPANT
-           FOR QUIZ PAGE
-        ========================= */
-
         sessionStorage.setItem(
             "studentId",
             data.studentId
@@ -585,11 +617,6 @@ async function registerUser(e){
             "studentName",
             name
         );
-
-
-        /* =========================
-           ALSO SAVE PARTICIPANT INFO
-        ========================= */
 
         sessionStorage.setItem(
             "currentParticipant",
@@ -606,19 +633,9 @@ async function registerUser(e){
             })
         );
 
-
-        /* =========================
-           SUCCESS
-        ========================= */
-
         alert(
             "Registered Successfully ✅"
         );
-
-
-        /* =========================
-           OPEN QUIZ
-        ========================= */
 
         window.location.href =
             "/Song Quiz Main.html";
@@ -649,31 +666,9 @@ async function registerUser(e){
 }
 
 
-/* =========================
-   ADMIN PASSWORD
-========================= */
-
-/*
-   IMPORTANT:
-
-   Aa password server.js sathe
-   match karvu joie.
-
-   Jo server.js ma:
-   ADMIN_PASSWORD = "PRINCE1558"
-
-   hoy to ahi pan PRINCE1558
-   rakhvu.
-*/
 
 const ADMIN_PASSWORD =
     "PRINCE1558";
-
-
-/* =========================
-   ADMIN PANEL OPEN
-   Z KEY
-========================= */
 
 document.addEventListener(
     "keydown",
@@ -724,11 +719,6 @@ document.addEventListener(
 
     }
 );
-
-
-/* =========================
-   SHOW ADMIN PANEL
-========================= */
 
 async function showAdminPanel(){
 
@@ -935,11 +925,6 @@ async function showAdminPanel(){
 
 }
 
-
-/* =========================
-   REMOVE USER
-========================= */
-
 async function removeUser(studentId){
 
     if(
@@ -1010,11 +995,6 @@ async function removeUser(studentId){
 
 }
 
-
-/* =========================
-   CLOSE ADMIN PANEL
-========================= */
-
 function closeAdminPanel(){
 
     document
@@ -1024,11 +1004,6 @@ function closeAdminPanel(){
         );
 
 }
-
-
-/* =========================
-   HTML ESCAPE
-========================= */
 
 function escapeHTML(value){
 
@@ -1040,11 +1015,6 @@ function escapeHTML(value){
         .replace(/'/g,"&#039;");
 
 }
-
-
-/* =========================
-   JAVASCRIPT ESCAPE
-========================= */
 
 function escapeJS(value){
 
