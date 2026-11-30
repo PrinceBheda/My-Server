@@ -465,32 +465,40 @@ body::before{
 .hidden {
     display: none !important;
 }
-
 #singleUserAccessPopup {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.85);
+    background: rgba(0, 0, 0, 0.85);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 999999;
+    padding: 15px;
+    box-sizing: border-box;
 }
 
 .popup-box {
-    width: 350px;
-    max-width: 90%;
-    padding: 25px;
+    width: 340px;
+    max-width: 95%;
+    padding: 25px 20px;
     background: #001a33;
     border: 2px solid gold;
     border-radius: 15px;
     text-align: center;
+    box-sizing: border-box;
 }
 
 #accessUserSelect {
-    width: 90%;
+    width: 100%;
     padding: 12px;
     border-radius: 8px;
-    margin-top: 15px;
+    margin-top: 10px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 15px;
+    border: 2px solid gold;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 
 .feedback-box{
@@ -769,6 +777,26 @@ font-weight:bold;
 
 <div id="adminPanel" class="popup hidden"></div>
 
+<div id="singleUserAccessPopup" class="hidden">
+    <div class="popup-box">
+        <h2 style="color:gold; margin-top:0;">👤 Select User</h2>
+
+        <select id="accessUserSelect">
+            <option value="">Select a user</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="giveSelectedUserAccess()">
+            🔓 Give Access
+        </button>
+
+        <button onclick="closeSingleUserAccess()">
+            ❌ Cancel
+        </button>
+    </div>
+</div>
+
 <div id="passwordPopup" class="popup hidden">
 
     <h2 id="passwordTitle">
@@ -933,11 +961,32 @@ function showStudentInfo(){
 }
 showStudentInfo();
 
-if(isQuizCompletedLocally()){
+    
+async function syncAccessStatus(){
+    if(!studentId){
+        return;
+    }
 
-    showCompletionLock();
+    try{
+        const response = await fetch("/check-access/" + encodeURIComponent(studentId));
+        const data = await response.json();
 
+        if(data.success){
+            if(data.quizCompleted === true){
+                markQuizCompletedLocally();
+                showCompletionLock();
+            }else{
+                localStorage.removeItem(QUIZ_COMPLETED_KEY);
+            }
+        }
+    }catch(error){
+        if(isQuizCompletedLocally()){
+            showCompletionLock();
+        }
+    }
 }
+
+syncAccessStatus();
 
 function shuffleArray(array){
 
@@ -1580,14 +1629,6 @@ async function joinQuiz(){
 
 async function startGame(){
 
-
-    if(isQuizCompletedLocally()){
-
-        showCompletionLock();
-
-        return;
-
-    }
 
 
     let name =
@@ -3097,25 +3138,6 @@ async function showAdminPanel(){
                     </button>
                 </div>
 
-                <div id="singleUserAccessPopup" class="popup hidden">
-                    <div class="popup-box">
-                        <h2>👤 Select User</h2>
-
-                        <select id="accessUserSelect">
-                            <option value="">Select a user</option>
-                        </select>
-
-                        <br><br>
-
-                        <button onclick="giveSelectedUserAccess()">
-                            🔓 Give Access
-                        </button>
-
-                        <button onclick="closeSingleUserAccess()">
-                            ❌ Cancel
-                        </button>
-                    </div>
-                </div>
             `;
 
         }
@@ -3685,6 +3707,7 @@ async function giveSelectedUserAccess() {
 
         const data = await response.json();
 
+
         if (data.success) {
 
             alert(
@@ -3692,8 +3715,11 @@ async function giveSelectedUserAccess() {
             );
 
             closeSingleUserAccess();
+            showAdminPanel();
 
-        } else {
+        }
+        
+        else {
 
             alert(
                 data.message ||
