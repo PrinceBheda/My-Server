@@ -76,15 +76,15 @@ app.get("/", (req, res) => {
 
 app.post("/register", (req, res) => {
 
-    const {
+   const {
         name,
+        role,
         studentId,
+        collegeName,
         mobile,
         email
     } = req.body;
 
-
-    /* ---------- VALIDATION ---------- */
 
     if (
         !name ||
@@ -104,8 +104,6 @@ app.post("/register", (req, res) => {
 
     }
 
-
-    /* ---------- DUPLICATE STUDENT ID ---------- */
 
     const alreadyExists =
         users.some(
@@ -136,48 +134,20 @@ app.post("/register", (req, res) => {
 
     
 
-    const participant = {
-
-        name:
-            String(name).trim(),
-
-        studentId:
-            String(studentId).trim(),
-
-        mobile:
-            String(mobile).trim(),
-
-        email:
-            String(email).trim(),
-
+const participant = {
+        name: String(name).trim(),
+        role: role ? String(role).trim() : "student",
+        studentId: String(studentId).trim(),
+        collegeName: collegeName ? String(collegeName).trim() : "N/A",
+        mobile: String(mobile).trim(),
+        email: String(email).trim(),
         age: null,
-
-
         registration: true,
-
-
-        
-
         quizJoined: false,
-
-
-       
-
-        quizStatus:
-            "Not Joined",
-
-
-       
-
+        quizStatus: "Not Joined",
         quizCompleted: false,
-
-
-        
-
         score: null
-
     };
-
 
     users.push(participant);
 
@@ -198,7 +168,29 @@ app.post("/register", (req, res) => {
 
 });
 
+app.get("/next-guest-ids", (req, res) => {
+    const takenIds = new Set(
+        users.map(u => String(u.studentId).trim().toLowerCase())
+    );
 
+    const available = [];
+    let num = 1;
+
+    while (available.length < 3) {
+        const padded = String(num).padStart(2, "0");
+        const plain = String(num);
+
+        if (!takenIds.has(padded) && !takenIds.has(plain)) {
+            available.push(padded);
+        }
+        num++;
+    }   
+
+    res.json({
+        success: true,
+        nextIds: available
+    });
+});
 
 app.post("/quiz-join", (req, res) => {
 
