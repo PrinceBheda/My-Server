@@ -4,7 +4,7 @@ const path = require("path");
 const session = require("express-session");
 
 const app = express();
-app.set('trust proxy', 1); // 👈 Yeh line add karni hai
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 
 
@@ -34,8 +34,7 @@ app.use(
         cookie: {
             httpOnly: true,
 
-            // Localhost testing mate false
-            // HTTPS online deployment ma true karjo
+            
             secure: true,
 
             maxAge: 1000 * 60 * 60 * 4
@@ -191,6 +190,25 @@ app.get("/next-guest-ids", (req, res) => {
         nextIds: available
     });
 });
+app.get("/check-access/:studentId", (req, res) => {
+    const id = String(req.params.studentId).trim().toLowerCase();
+    const user = users.find(
+        u => String(u.studentId).trim().toLowerCase() === id
+    );
+
+    if (!user) {
+        return res.json({
+            success: false,
+            quizCompleted: false
+        });
+    }
+
+    res.json({
+        success: true,
+        quizCompleted: user.quizCompleted === true,
+        quizStatus: user.quizStatus
+    });
+});
 
 app.post("/quiz-join", (req, res) => {
 
@@ -245,6 +263,14 @@ app.post("/quiz-join", (req, res) => {
 
     }
 
+    if (users[userIndex].quizCompleted === true) {
+        return res.json({
+            success: false,
+            quizCompleted: true,
+            quizStatus: "Completed",
+            message: "You have already completed the quiz."
+        });
+    }
 
     
 
