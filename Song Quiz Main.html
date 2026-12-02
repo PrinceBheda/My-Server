@@ -653,23 +653,25 @@ font-weight:bold;
         </div>
 
     </div>
+    
     <div class="feedback-box">
-<h2>💬 Give Your Feedback</h2>
+    <h2>💬 Give Your Feedback</h2>
 
-<input type="text" placeholder="Your Name (Optional)">
+    <input type="text" id="fbName" placeholder="Your Name (Optional)">
 
-<select>
-  <option>Rate Your Experience</option>
-  <option>⭐⭐⭐⭐⭐ Excellent</option>
-  <option>⭐⭐⭐⭐ Good</option>
-  <option>⭐⭐⭐ Average</option>
-  <option>⭐⭐ Need Improvement</option>
-</select>
+    <select id="fbRating">
+        <option value="">Rate Your Experience</option>
+        <option value="5 Stars - Excellent">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4 Stars - Good">⭐⭐⭐⭐ Good</option>
+        <option value="3 Stars - Average">⭐⭐⭐ Average</option>
+        <option value="2 Stars - Need Improvement">⭐⭐ Need Improvement</option>
+    </select>
 
-<textarea placeholder="Your Suggestions..."></textarea>
+    <textarea id="fbMessage" placeholder="Your Suggestions..."></textarea>
 
-<button>Submit Feedback</button>
+    <button id="fbSubmitBtn" type="button" onclick="submitFeedback()">Submit Feedback</button>
 
+    <p id="feedbackStatus" style="margin-top:10px; font-weight:bold;"></p>
 </div>
 
     
@@ -3748,6 +3750,63 @@ function closeSingleUserAccess() {
         .classList.add("hidden");
 }
 
+async function submitFeedback() {
+    const name = document.getElementById("fbName").value.trim() || "Anonymous";
+    const rating = document.getElementById("fbRating").value;
+    const message = document.getElementById("fbMessage").value.trim();
+    const status = document.getElementById("feedbackStatus");
+    const btn = document.getElementById("fbSubmitBtn");
+
+    if (!rating && !message) {
+        status.style.color = "#ff4444";
+        status.innerText = "⚠️ Please select a rating or write your suggestion.";
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Sending...";
+    status.style.color = "gold";
+    status.innerText = "Sending your feedback...";
+
+    try {
+        // Yahan "apnaemail@gmail.com" ki jagah apna real Gmail likho
+        const response = await fetch("https://formsubmit.co/ajax/princebheda8515@gmail.com", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                _subject: "🎵 New Quiz Feedback - Guess The Song",
+                Name: name,
+                Student_ID: studentId || "N/A",
+                Rating: rating || "Not Selected",
+                Suggestion: message || "No message"
+            })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && (data.success === "true" || data.success === true)) {
+            status.style.color = "#00ff66";
+            status.innerText = "✅ Thank you! Your feedback has been sent.";
+            document.getElementById("fbName").value = "";
+            document.getElementById("fbRating").value = "";
+            document.getElementById("fbMessage").value = "";
+            btn.innerText = "Submitted ✅";
+        } else {
+            status.style.color = "#ff4444";
+            status.innerText = "❌ " + (data.message || "Could not send feedback. Try again.");
+            btn.disabled = false;
+            btn.innerText = "Submit Feedback";
+        }
+    } catch (error) {
+        status.style.color = "#ff4444";
+        status.innerText = "❌ Network error. Please try again.";
+        btn.disabled = false;
+        btn.innerText = "Submit Feedback";
+    }
+}
 
 </script>
 
