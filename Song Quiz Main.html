@@ -522,6 +522,7 @@ padding:12px;
 margin:10px;
 border-radius:8px;
 border:none;
+box-sizing:border-box;
 }
 
 .feedback-box button{
@@ -659,7 +660,9 @@ font-weight:bold;
     <div class="feedback-box">
     <h2>💬 Give Your Feedback</h2>
 
-    <input type="text" id="fbName" placeholder="Your Name (Optional)">
+    <input type="text" id="fbName" placeholder="Your Name">
+
+    <input type="email" id="fbEmail" placeholder="Your Email">
 
     <select id="fbRating">
         <option value="">Rate Your Experience</option>
@@ -3644,7 +3647,7 @@ async function openSingleUserAccess() {
         select.innerHTML =
             '<option value="">Select a user</option>';
 
-        // Yahan data ek array hai, isliye direct check karenge
+        
         if (!Array.isArray(data) || data.length === 0) {
 
             select.innerHTML =
@@ -3753,11 +3756,36 @@ function closeSingleUserAccess() {
 }
 
 async function submitFeedback() {
-    const name = document.getElementById("fbName").value.trim() || "Anonymous";
+    const name = document.getElementById("fbName").value.trim();
+    const email = document.getElementById("fbEmail").value.trim();
     const rating = document.getElementById("fbRating").value;
     const message = document.getElementById("fbMessage").value.trim();
     const status = document.getElementById("feedbackStatus");
     const btn = document.getElementById("fbSubmitBtn");
+
+    if (!name) {
+        status.style.color = "#ff4444";
+        status.innerText = "⚠️ Please enter your name.";
+        return;
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.style.color = "#ff4444";
+        status.innerText = "⚠️ Please enter a valid email address.";
+        return;
+    }
+
+    const emailPrefix = email.split("@")[0].toLowerCase().replace(/[^a-z]/g, "");
+    const rawParts = name.toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/).filter(Boolean);
+    const longParts = rawParts.filter(part => part.length >= 3);
+    const partsToCheck = longParts.length > 0 ? longParts : rawParts;
+    const isNameMatched = partsToCheck.some(part => emailPrefix.includes(part));
+
+    if (!isNameMatched) {
+        status.style.color = "#ff4444";
+        status.innerText = "❌ Email must match your name. Feedback not sent.";
+        return;
+    }
 
     if (!rating && !message) {
         status.style.color = "#ff4444";
@@ -3771,7 +3799,6 @@ async function submitFeedback() {
     status.innerText = "Sending your feedback...";
 
     try {
-        // Yahan "apnaemail@gmail.com" ki jagah apna real Gmail likho
         const response = await fetch("https://formsubmit.co/ajax/princebheda8515@gmail.com", {
             method: "POST",
             headers: {
@@ -3780,7 +3807,9 @@ async function submitFeedback() {
             },
             body: JSON.stringify({
                 _subject: "🎵 New Quiz Feedback - Guess The Song",
+                _replyto: email,
                 Name: name,
+                Participant_Email: email,
                 Student_ID: studentId || "N/A",
                 Rating: rating || "Not Selected",
                 Suggestion: message || "No message"
@@ -3793,6 +3822,7 @@ async function submitFeedback() {
             status.style.color = "#00ff66";
             status.innerText = "✅ Thank you! Your feedback has been sent.";
             document.getElementById("fbName").value = "";
+            document.getElementById("fbEmail").value = "";
             document.getElementById("fbRating").value = "";
             document.getElementById("fbMessage").value = "";
             btn.innerText = "Submitted ✅";
@@ -3809,7 +3839,6 @@ async function submitFeedback() {
         btn.innerText = "Submit Feedback";
     }
 }
-
 </script>
 
 <footer class="site-footer">
