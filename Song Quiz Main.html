@@ -3754,7 +3754,6 @@ function closeSingleUserAccess() {
         )
         .classList.add("hidden");
 }
-
 async function submitFeedback() {
     const name = document.getElementById("fbName").value.trim();
     const email = document.getElementById("fbEmail").value.trim();
@@ -3799,15 +3798,17 @@ async function submitFeedback() {
     status.innerText = "Sending your feedback...";
 
     try {
-        const response = await fetch("https://formsubmit.co/ajax/princebheda8515@gmail.com", {
+        const response = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
             },
             body: JSON.stringify({
-                _subject: "🎵 New Quiz Feedback - Guess The Song",
-                _replyto: email,
+                access_key: "4cf9c9ee-6028-47b8-b41c-173f59994f23",
+                subject: "🎵 New Quiz Feedback - Guess The Song",
+                from_name: "Guess The Song Quiz",
+                replyto: email,
                 Name: name,
                 Participant_Email: email,
                 Student_ID: studentId || "N/A",
@@ -3818,7 +3819,7 @@ async function submitFeedback() {
 
         const data = await response.json();
 
-        if (response.ok && (data.success === "true" || data.success === true)) {
+        if (response.ok && data.success) {
             status.style.color = "#00ff66";
             status.innerText = "✅ Thank you! Your feedback has been sent.";
             document.getElementById("fbName").value = "";
