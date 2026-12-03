@@ -300,7 +300,7 @@ body{
 
 </style>
 
-<link rel="icon" type="image/png" href="Website Logo.jpg">
+<link rel="icon" type="image/jpeg" href="Website Logo.jpg">
     
 </head>
 
@@ -333,15 +333,17 @@ body{
 
         <div class="user-box">
             <select
-                id="userRole"
-                onchange="handleRoleChange()"
-                style="width:100%; padding:10px 0; color:#fff; margin-bottom:30px; border:none; border-bottom:1px solid #fff; background:transparent; outline:none; font-size:16px; color-scheme:dark; cursor:pointer;"
-            >
-                <option value="--None--" style="background:#1f1f1f; color:#fff;">--None--</option>
-                <option value="Student" style="background:#1f1f1f; color:#fff;">Student</option>
-                <option value="Teacher" style="background:#1f1f1f; color:#fff;">Teacher</option>
-                <option value="Other" style="background:#1f1f1f; color:#fff;">Other / Guest</option>
+                  id="userRole"
+                    required
+                    onchange="handleRoleChange()"
+             style="width:100%; padding:10px 0; color:#fff; margin-bottom:30px; border:none; border-bottom:1px solid #fff; background:transparent; outline:none; font-size:16px; color-scheme:dark; cursor:pointer;"
+>
+                <option value="" style="background:#1f1f1f; color:#fff;">--None--</option>
+                <option value="student" style="background:#1f1f1f; color:#fff;">Student</option>
+                <option value="teacher" style="background:#1f1f1f; color:#fff;">Teacher</option>
+                <option value="other" style="background:#1f1f1f; color:#fff;">Other / Guest</option>
             </select>
+
             <label style="top:-20px; color:#03e9f4; font-size:12px;">Select Role</label>
         </div>
 
@@ -469,7 +471,7 @@ function handleRoleChange(){
         guestNote.style.display = "none";
         collegeBox.style.display = "block";
         collegeInput.required = true;
-    }else{
+    }else if(role === "other"){
         idLabel.innerText = "Guest ID (Loading...)";
         guestNote.innerText = "ℹ️ Note: Checking available ID...";
         guestNote.style.display = "block";
@@ -477,8 +479,14 @@ function handleRoleChange(){
         collegeInput.required = false;
         collegeInput.value = "";
         loadNextGuestIds();
+    }else{
+        idLabel.innerText = "Student ID";
+        guestNote.style.display = "none";
+        collegeBox.style.display = "block";
+        collegeInput.required = true;
     }
 }
+
 async function registerUser(e){
 
     e.preventDefault();
@@ -512,6 +520,11 @@ async function registerUser(e){
         .trim();
 
         let role = document.getElementById("userRole").value;
+
+            if(!role){
+            alert("Please select your Role ❌");
+            return;
+}
 
     let collegeName = role === "other"
         ? "N/A"
