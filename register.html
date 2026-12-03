@@ -347,15 +347,13 @@ body{
             <label style="top:-20px; color:#03e9f4; font-size:12px;">Select Role</label>
         </div>
 
-
-        <div class="user-box">
-            <input
-                type="text"
-                name="studentId"
-                id="studentId"
-                required
-                autocomplete="off"
-            >
+        <div class="user-box" id="idBox" style="display:none;">
+                <input
+                    type="text"
+                    name="studentId"
+                    id="studentId"
+                    autocomplete="off"
+                >
             <label id="idLabel">Student ID</label>
         </div>
 
@@ -456,22 +454,30 @@ async function loadNextGuestIds(){
 
 function handleRoleChange(){
     const role = document.getElementById("userRole").value;
+    const idBox = document.getElementById("idBox");
+    const idInput = document.getElementById("studentId");
     const idLabel = document.getElementById("idLabel");
     const guestNote = document.getElementById("guestNote");
     const collegeBox = document.getElementById("collegeBox");
     const collegeInput = document.getElementById("collegeName");
 
     if(role === "student"){
+        idBox.style.display = "block";
+        idInput.required = true;
         idLabel.innerText = "Student ID";
         guestNote.style.display = "none";
         collegeBox.style.display = "block";
         collegeInput.required = true;
     }else if(role === "teacher"){
+        idBox.style.display = "block";
+        idInput.required = true;
         idLabel.innerText = "Teacher ID";
         guestNote.style.display = "none";
         collegeBox.style.display = "block";
         collegeInput.required = true;
     }else if(role === "other"){
+        idBox.style.display = "block";
+        idInput.required = true;
         idLabel.innerText = "Guest ID (Loading...)";
         guestNote.innerText = "ℹ️ Note: Checking available ID...";
         guestNote.style.display = "block";
@@ -480,12 +486,16 @@ function handleRoleChange(){
         collegeInput.value = "";
         loadNextGuestIds();
     }else{
-        idLabel.innerText = "Student ID";
+        idBox.style.display = "none";
+        idInput.required = false;
+        idInput.value = "";
         guestNote.style.display = "none";
         collegeBox.style.display = "block";
         collegeInput.required = true;
     }
 }
+
+handleRoleChange();
 
 async function registerUser(e){
 
