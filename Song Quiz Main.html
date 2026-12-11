@@ -1138,20 +1138,49 @@ textarea:focus {
         <div id="leaderboardList">Loading...</div>
     </div>
 
-    <div class="feedback-box">
+<div class="feedback-box">
         <h2>💬 Give Your Feedback</h2>
-        <input type="text" placeholder="Your Name (Optional)">
-        <select>
-            <option>Rate Your Experience</option>
-            <option>⭐⭐⭐⭐⭐ Excellent</option>
-            <option>⭐⭐⭐⭐ Good</option>
-            <option>⭐⭐⭐ Average</option>
-            <option>⭐⭐ Need Improvement</option>
-        </select>
-        <textarea placeholder="Your Suggestions..."></textarea>
-        <button onclick="alert('✅ Thank you for your feedback!')">Submit Feedback</button>
-    </div>
 
+        <input type="text" id="fbName" placeholder="Your Name" required>
+
+        <input
+            type="email"
+            id="fbEmail"
+            placeholder="Your Real Email (e.g. name@gmail.com)"
+            required
+        >
+
+        <button type="button" id="sendOtpBtn" onclick="sendFeedbackOtp()" style="margin-top:4px;">
+            📩 Send OTP to Email
+        </button>
+
+        <div id="otpSection" class="hidden" style="margin-top:10px;">
+            <input
+                type="text"
+                id="fbOtp"
+                maxlength="6"
+                inputmode="numeric"
+                placeholder="Enter 6-Digit OTP from Email"
+            >
+        </div>
+
+        <p id="fbStatus" style="font-size:13px; margin:8px 0; display:none;"></p>
+
+        <select id="fbRating">
+            <option value="">Rate Your Experience</option>
+            <option value="⭐⭐⭐⭐⭐ Excellent">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="⭐⭐⭐⭐ Good">⭐⭐⭐⭐ Good</option>
+            <option value="⭐⭐⭐ Average">⭐⭐⭐ Average</option>
+            <option value="⭐⭐ Need Improvement">⭐⭐ Need Improvement</option>
+        </select>
+
+        <textarea id="fbMessage" placeholder="Your Suggestions..."></textarea>
+
+        <button type="button" id="fbSubmitBtn" onclick="submitVerifiedFeedback()">
+            ✅ Verify OTP &amp; Submit
+        </button>
+    </div>
+    
     <p style="color:#36C995;font-weight:bold;">
         ✅ Quiz completed successfully.
     </p>
@@ -2592,7 +2621,144 @@ async function giveSelectedUserAccess(){
 function closeSingleUserAccess(){
     document.getElementById("singleUserAccessPopup").classList.add("hidden");
 }
+let otpCooldownTimer = null;
 
+function setFeedbackStatus(msg, isError) {
+    const el = document.getElementById("fbStatus");
+    el.innerText = msg;
+    el.style.color = isError ? "#F16B75" : "#36C995";
+    el.style.display = "block";
+}
+
+function startOtpCooldown(seconds) {
+    const btn = document.getElementById("sendOtpBtn");
+    let left = seconds;
+
+    clearInterval(otpCooldownTimer);
+    btn.disabled = true;
+    btn.innerText = `Resend OTP (${left}s)`;
+
+    otpCooldownTimer = setInterval(() => {
+        left--;
+        if (left <= 0) {
+            clearInterval(otpCooldownTimer);
+            btn.disabled = false;
+            btn.innerText = "📩 Resend OTP";
+        } else {
+            btn.innerText = `Resend OTP (${left}s)`;
+        }
+    }, 1000);
+}
+
+async function sendFeedbackOtp() {
+    const email = document.getElementById("fbEmail").value.trim().toLowerCase();
+    const btn = document.getElementById("sendOtpBtn");
+    const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+    if (!emailRegex.test(email)) {
+        setFeedbackStatus("❌ Please enter a valid email address first.", true);
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Sending OTP...";
+    setFeedbackStatus("Sending OTP to your email...", false);
+
+    try {
+        const response = await fetch("/send-feedback-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            document.getElementById("otpSection").classList.remove("hidden");
+            document.getElementById("fbOtp").focus();
+            setFeedbackStatus(data.message, false);
+            startOtpCooldown(60);
+        } else {
+            setFeedbackStatus("❌ " + (data.message || "Failed to send OTP."), true);
+            btn.disabled = false;
+            btn.innerText = "📩 Send OTP to Email";
+        }
+    } catch (error) {
+        console.error("Send OTP Error:", error);
+        setFeedbackStatus("❌ Server error. Please try again.", true);
+        btn.disabled = false;
+        btn.innerText = "📩 Send OTP to Email";
+    }
+}
+
+async function submitVerifiedFeedback() {
+    const name = document.getElementById("fbName").value.trim();
+    const email = document.getElementById("fbEmail").value.trim().toLowerCase();
+    const otp = document.getElementById("fbOtp").value.trim();
+    const rating = document.getElementById("fbRating").value;
+    const message = document.getElementById("fbMessage").value.trim();
+    const btn = document.getElementById("fbSubmitBtn");
+
+    if (!name) {
+        setFeedbackStatus("❌ Please enter your Name.", true);
+        return;
+    }
+
+    if (!email) {
+        setFeedbackStatus("❌ Please enter your Email.", true);
+        return;
+    }
+
+    if (!/^[0-9]{6}$/.test(otp)) {
+        setFeedbackStatus("❌ Please click 'Send OTP' and enter the 6-digit OTP from your email.", true);
+        return;
+    }
+
+    if (!rating && !message) {
+        setFeedbackStatus("❌ Please select a rating or write your suggestion.", true);
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Verifying...";
+
+    try {
+        const response = await fetch("/submit-feedback-with-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                studentId: studentId || "Unknown",
+                name: name,
+                email: email,
+                otp: otp,
+                rating: rating || "Not Rated",
+                message: message
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            setFeedbackStatus(data.message, false);
+            alert("✅ Email verified & feedback submitted!");
+
+            document.getElementById("fbName").value = "";
+            document.getElementById("fbEmail").value = "";
+            document.getElementById("fbOtp").value = "";
+            document.getElementById("fbRating").value = "";
+            document.getElementById("fbMessage").value = "";
+            document.getElementById("otpSection").classList.add("hidden");
+        } else {
+            setFeedbackStatus(data.message || "❌ Verification failed.", true);
+        }
+    } catch (error) {
+        console.error("Feedback Submit Error:", error);
+        setFeedbackStatus("❌ Server connection error.", true);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "✅ Verify OTP & Submit";
+    }
+}
 </script>
 
 </body>
