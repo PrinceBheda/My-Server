@@ -1,983 +1,1391 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guess The Song Practice Website</title>
 
-<title>Guess The Song Website</title>
-
-    <link rel="icon" type="image/jpeg" href="Website Logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
 <style>
-
-body{
-    margin:0;
-    font-family:Arial;
-    background:#0a1f44;
-    color:white;
-    text-align:center;
+:root {
+    --bg-deep-1: #08121E;
+    --bg-deep-2: #0F1D30;
+    --bg-deep-3: #14263D;
+    --panel-secondary: #1B2D46;
+    --btn-gold: #E8C477;
+    --heading-gold: #F1D18A;
+    --highlight-blue: #45BFE8;
+    --text-main: #F1F4FA;
+    --text-secondary: #A9B8CC;
+    --correct: #36C995;
+    --wrong: #F16B75;
+    --border-color: #344154;
 }
 
-h1{
-    color:gold;
+*{
+    box-sizing: border-box;
 }
 
-.container{
-    padding:20px;
+body {
+    margin: 0;
+    padding: 26px 16px 86px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    color: var(--text-main);
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(45, 92, 138, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 80% 55%, rgba(69, 191, 232, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 18% 60%, rgba(35, 76, 120, 0.16) 0%, transparent 45%),
+        linear-gradient(155deg, #07101B 0%, #0D1A2B 52%, #13253B 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
-button{
-    padding:10px 20px;
-    margin:10px;
-    background:gold;
-    border:none;
-    cursor:pointer;
-    font-weight:bold;
-    width:220px;
+/* Background faded decorative waveform */
+.bg-wave-decor {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 52%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 220px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.22;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2%;
 }
 
-button:hover{
-    background:#ffd700;
+.bg-wave-side {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 100%;
 }
 
-button:disabled{
-    cursor:not-allowed;
-    opacity:1;
+.bg-wave-side span {
+    width: 3px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, transparent 0%, rgba(69, 191, 232, 0.85) 50%, transparent 100%);
 }
 
-input{
-    padding:8px;
-    margin:8px;
-    width:200px;
-    text-align:center;
+body::before {
+    content: "";
+    background-image: url('Quiz Background.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 460px;
+    mix-blend-mode: screen;
+    opacity: 0.08;
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
 }
 
-#timer{
-    color:gold;
-    font-size:18px;
+/* Top Brand Header (Same as Photo) */
+.brand-header {
+    width: 100%;
+    max-width: 720px;
+    margin: 4px auto 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-#posterTimer{
-    color:#ff3333;
-    font-size:22px;
-    font-weight:bold;
+.brand-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
-.hidden{
-    display:none;
+.brand-note-icon {
+    width: 34px;
+    height: 34px;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+    flex-shrink: 0;
 }
 
-.answer-result{
-    font-size:20px;
-    font-weight:bold;
-    margin:15px auto;
-    line-height:1.6;
+.brand-title {
+    margin: 0;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(24px, 4.4vw, 40px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #FFF0C4 0%, #F1D18A 48%, #C99C49 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 14px rgba(241, 209, 138, 0.22));
 }
 
-.correct-message{
-    color:#00ff66;
+.id-banner-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 10px;
 }
 
-.wrong-message{
-    color:#ff4444;
+.ornament-line {
+    flex: 1;
+    height: 2px;
+    position: relative;
 }
 
-.correct-answer{
-    color:gold;
+.ornament-line.left {
+    background: linear-gradient(90deg, transparent 0%, rgba(232, 196, 119, 0.7) 100%);
 }
 
-.next-button{
-    background:gold;
-    color:#001a33;
-    font-size:17px;
-    font-weight:bold;
-    border-radius:8px;
-    width:220px;
-    margin-top:5px;
+.ornament-line.right {
+    background: linear-gradient(90deg, rgba(232, 196, 119, 0.7) 0%, transparent 100%);
 }
 
-.next-button:hover{
-    background:#ffd700;
-    transform:scale(1.03);
+.ornament-line::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    width: 45%;
+    height: 1px;
+    background: rgba(232, 196, 119, 0.35);
 }
 
-.better-luck-popup{
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:#001a33;
-    color:gold;
-    border:3px solid gold;
-    border-radius:15px;
-    padding:25px 35px;
-    font-size:24px;
-    font-weight:bold;
-    text-align:center;
-    z-index:99999;
-    box-shadow:0 0 30px rgba(255,215,0,.7);
-    animation:popupShow .3s ease;
-    width:80%;
-    max-width:420px;
-    box-sizing:border-box;
+.ornament-line.left::after {
+    right: 0;
 }
 
-@keyframes popupShow{
-    from{
-        transform:translate(-50%,-50%) scale(.6);
-        opacity:0;
+.ornament-line.right::after {
+    left: 0;
+}
+
+.student-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    background: rgba(20, 35, 56, 0.82);
+    border: 1px solid rgba(130, 165, 205, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.student-info .id-value {
+    color: var(--highlight-blue);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+/* Main Glass Card */
+.container {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 24px;
+    padding: 30px 30px 28px;
+    background: linear-gradient(180deg, rgba(27, 45, 70, 0.68) 0%, rgba(19, 34, 54, 0.78) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(110, 145, 185, 0.28);
+    border-top: 1px solid rgba(170, 200, 235, 0.32);
+    border-radius: 18px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: cardFadeIn 0.4s ease;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
     }
-    to{
-        transform:translate(-50%,-50%) scale(1);
-        opacity:1;
-    }
-}
-
-.popup{
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:#001a33;
-    padding:20px;
-    border:2px solid gold;
-    width:320px;
-    max-height:500px;
-    overflow:auto;
-    z-index:10000;
-}
-
-.song-credit{
-    position:fixed;
-    bottom:5px;
-    left:15px;
-    font-size:12px;
-    color:gold;
-    max-width:60%;
-    text-align:left;
-    margin:0;
-}
-
-.remove-btn{
-    background:#ff3333;
-    color:white;
-    border:none;
-    padding:3px 8px;
-    margin-left:8px;
-    border-radius:4px;
-    cursor:pointer;
-    font-size:11px;
-    width:auto;
-}
-
-.remove-btn:hover{
-    background:#cc0000;
-}
-
-#passwordPopup input{
-    padding:8px;
-    width:220px;
-    margin:10px 0;
-    text-align:center;
-}
-
-.warning-screen{
-    position:fixed;
-    inset:0;
-    background:#020b18;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:9999;
-}
-
-.warning-screen.hidden{
-    display:none;
-}
-
-.warning-box{
-    width:90%;
-    max-width:600px;
-    padding:40px 25px;
-    text-align:center;
-    background:#001a33;
-    border:3px solid #ff3333;
-    border-radius:15px;
-    box-shadow:0 0 40px rgba(255,0,0,.6);
-    animation:warningPulse 1s infinite alternate;
-}
-
-.warning-icon{
-    font-size:60px;
-    animation:warningShake .5s infinite;
-}
-
-.warning-box h1{
-    color:#ff3333;
-    font-size:45px;
-    letter-spacing:5px;
-    margin:10px 0;
-}
-
-.warning-box h2{
-    color:gold;
-    margin:15px 0;
-}
-
-.warning-box p{
-    color:white;
-    font-size:18px;
-}
-
-.hard-mode{
-    color:#ff3333;
-    font-size:28px;
-    font-weight:bold;
-    margin:25px 0;
-    text-shadow:0 0 15px red;
-    animation:hardFlash .7s infinite alternate;
-}
-
-.warning-box button{
-    background:gold;
-    color:#001a33;
-    border:none;
-    padding:13px 25px;
-    border-radius:8px;
-    font-size:17px;
-    font-weight:bold;
-    cursor:pointer;
-    width:220px;
-}
-
-.warning-box button:hover{
-    background:#ffd700;
-    transform:scale(1.05);
-}
-
-@keyframes warningPulse{
-    from{
-        box-shadow:0 0 20px rgba(255,0,0,.4);
-    }
-    to{
-        box-shadow:0 0 50px rgba(255,0,0,.9);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-@keyframes warningShake{
-    0%{
-        transform:rotate(0deg);
+h1, h2, h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: var(--heading-gold);
+    margin-top: 0;
+}
+
+.container h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(22px, 3.5vw, 30px);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.container h2 {
+    font-size: clamp(22px, 3.2vw, 29px);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    margin-bottom: 20px;
+    color: var(--heading-gold);
+    text-shadow: 0 2px 14px rgba(241, 209, 138, 0.18);
+}
+
+.container h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.55;
+}
+
+/* Audio Waveform Box (Inside Game Card) */
+.waveform-card {
+    width: 100%;
+    padding: 20px 18px 14px;
+    margin: 0 auto 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(39, 64, 96, 0.46) 0%, rgba(24, 42, 66, 0.58) 100%);
+    border: 1px solid rgba(115, 155, 198, 0.3);
+    box-shadow:
+        inset 0 1px 12px rgba(69, 191, 232, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.waveform-bars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5px;
+    height: 62px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.wave-bar {
+    width: 3px;
+    min-height: 4px;
+    border-radius: 99px;
+    background: rgba(169, 184, 204, 0.32);
+    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    transform-origin: center;
+}
+
+.wave-bar.active {
+    background: linear-gradient(180deg, #9BE7FF 0%, #45BFE8 50%, #2B8FC2 100%);
+    box-shadow: 0 0 8px rgba(69, 191, 232, 0.65);
+}
+
+.waveform-bars.playing .wave-bar.active {
+    animation: wavePulse 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes wavePulse {
+    0% {
+        transform: scaleY(0.78);
     }
-    25%{
-        transform:rotate(-8deg);
-    }
-    50%{
-        transform:rotate(8deg);
-    }
-    75%{
-        transform:rotate(-8deg);
-    }
-    100%{
-        transform:rotate(0deg);
+    100% {
+        transform: scaleY(1.12);
     }
 }
 
-@keyframes hardFlash{
-    from{
-        opacity:.5;
+/* Timer Inside Waveform Box */
+#timer {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+#timer .timer-icon {
+    color: var(--highlight-blue);
+    font-size: 15px;
+}
+
+#timer .timer-value {
+    color: var(--highlight-blue);
+    font-weight: 700;
+}
+
+#posterTimer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 18px;
+    border-radius: 999px;
+    background: rgba(15, 28, 46, 0.8);
+    border: 1px solid rgba(241, 107, 117, 0.45);
+    color: var(--wrong);
+    font-size: 16px;
+    font-weight: 700;
+    margin: 4px 0 16px;
+    box-shadow: 0 0 18px rgba(241, 107, 117, 0.18);
+}
+
+/* Score Pill */
+.score-pill {
+    display: inline-block;
+    margin: 0 auto 20px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: rgba(16, 30, 48, 0.82);
+    border: 1px solid rgba(115, 148, 186, 0.3);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.score-pill .score-value {
+    color: var(--heading-gold);
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+/* Default Gold Buttons */
+button {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    padding: 13px 22px;
+    margin: 8px;
+    width: 220px;
+    max-width: 100%;
+    background: linear-gradient(180deg, #F5DC9B 0%, #E8C477 52%, #D4A44D 100%);
+    color: #0E1826;
+    border: 1px solid rgba(255, 236, 180, 0.72);
+    border-radius: 10px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow:
+        0 6px 18px rgba(232, 196, 119, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 18px rgba(232, 196, 119, 0.48),
+        0 8px 22px rgba(0, 0, 0, 0.35);
+    filter: brightness(1.04);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.92;
+}
+
+/* 2x2 Options Grid (Same as Photo) */
+#options,
+#posterOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 0 auto 20px;
+}
+
+#options button,
+#posterOptions button {
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px;
+    min-height: 52px;
+    border-radius: 10px;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: linear-gradient(180deg, #F6DDA0 0%, #E8C477 55%, #D9AE5B 100%);
+    color: #101A28;
+    border: 1px solid rgba(255, 239, 194, 0.75);
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Correct Selected Button (Glowing Emerald Green like Photo) */
+#options button.option-correct,
+#posterOptions button.option-correct {
+    background: linear-gradient(180deg, rgba(46, 148, 122, 0.85) 0%, rgba(28, 108, 92, 0.92) 100%) !important;
+    color: #F1F4FA !important;
+    border: 1.5px solid var(--correct) !important;
+    box-shadow:
+        0 0 20px rgba(54, 201, 149, 0.55),
+        inset 0 0 12px rgba(54, 201, 149, 0.25) !important;
+    opacity: 1 !important;
+}
+
+/* Wrong Selected Button (Glowing Red-Rose) */
+#options button.option-wrong,
+#posterOptions button.option-wrong {
+    background: linear-gradient(180deg, rgba(168, 56, 68, 0.85) 0%, rgba(124, 36, 48, 0.92) 100%) !important;
+    color: #F1F4FA !important;
+    border: 1.5px solid var(--wrong) !important;
+    box-shadow:
+        0 0 18px rgba(241, 107, 117, 0.52),
+        inset 0 0 10px rgba(241, 107, 117, 0.22) !important;
+    opacity: 1 !important;
+}
+
+.opt-badge {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.opt-badge.correct-badge {
+    background: var(--correct);
+    color: #07261B;
+}
+
+.opt-badge.wrong-badge {
+    background: var(--wrong);
+    color: #2B070C;
+}
+
+/* Replay Button (Compact Dark Outlined like Photo) */
+#replayContainer {
+    margin: 4px auto 12px;
+    min-height: 40px;
+}
+
+.replay-btn {
+    width: auto !important;
+    min-width: 112px;
+    padding: 8px 20px !important;
+    margin: 0 !important;
+    background: rgba(16, 30, 48, 0.72) !important;
+    color: var(--text-main) !important;
+    border: 1px solid rgba(135, 165, 200, 0.42) !important;
+    border-radius: 9px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.replay-btn:hover:not(:disabled) {
+    border-color: var(--highlight-blue) !important;
+    color: var(--highlight-blue) !important;
+    box-shadow: 0 0 14px rgba(69, 191, 232, 0.28) !important;
+}
+
+/* NEXT Button (Glowing Gold like Photo) */
+.next-button {
+    width: 152px !important;
+    padding: 12px 24px !important;
+    margin: 8px auto 0 !important;
+    border-radius: 10px !important;
+    font-size: 15.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.8px;
+    background: linear-gradient(180deg, #F8E2A6 0%, #E8C477 52%, #D4A147 100%) !important;
+    color: #0E1826 !important;
+    border: 1px solid rgba(255, 240, 196, 0.85) !important;
+    box-shadow:
+        0 0 24px rgba(232, 196, 119, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.38) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.next-button:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow:
+        0 0 32px rgba(241, 209, 138, 0.65),
+        0 10px 26px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* Answer Feedback Banner */
+.answer-result {
+    font-size: 15.5px;
+    font-weight: 600;
+    margin: 12px auto 10px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: rgba(12, 24, 40, 0.72);
+    border: 1px solid var(--border-color);
+    line-height: 1.5;
+    max-width: 440px;
+}
+
+.correct-message {
+    color: var(--correct);
+}
+
+.wrong-message {
+    color: var(--wrong);
+}
+
+.correct-answer {
+    color: var(--heading-gold);
+    margin-top: 3px;
+}
+
+/* Inputs, Select & Textarea */
+input, select, textarea {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    padding: 13px 16px;
+    margin: 10px auto;
+    width: 100%;
+    max-width: 340px;
+    display: block;
+    background: rgba(12, 24, 40, 0.78);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--highlight-blue);
+    box-shadow: 0 0 0 3px rgba(69, 191, 232, 0.18);
+}
+
+/* Movie Poster (Level 2) */
+#posterLevel {
+    border-color: rgba(69, 191, 232, 0.38);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.56),
+        0 0 32px rgba(69, 191, 232, 0.16);
+}
+
+.movie-poster {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
+    height: auto;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 2px solid rgba(232, 196, 119, 0.72);
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(69, 191, 232, 0.22);
+    margin: 14px auto 20px;
+    display: block;
+}
+
+/* Level Transition - Smooth Blue Lighting */
+.warning-screen {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(69, 191, 232, 0.24) 0%, rgba(11, 22, 38, 0.95) 58%, rgba(5, 11, 22, 0.98) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+#warningLevel.red-alert {
+    animation: smoothBlueLighting 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes smoothBlueLighting {
+    0% {
+        box-shadow: inset 0 0 65px rgba(69, 191, 232, 0.20);
     }
-    to{
-        opacity:1;
+    50% {
+        box-shadow: inset 0 0 125px rgba(69, 191, 232, 0.42);
+    }
+    100% {
+        box-shadow: inset 0 0 180px rgba(69, 191, 232, 0.58);
     }
 }
 
-.movie-poster{
-    width:350px;
-    height:450px;
-    object-fit:cover;
-    border-radius:12px;
-    border:3px solid gold;
-    box-shadow:0 0 25px rgba(255,215,0,.5);
-    margin:20px auto;
-    display:block;
+.warning-box {
+    width: 100%;
+    max-width: 520px;
+    padding: 38px 26px;
+    text-align: center;
+    background: rgba(27, 45, 70, 0.8);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(69, 191, 232, 0.55);
+    border-radius: 20px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 42px rgba(69, 191, 232, 0.28);
 }
 
-#posterOptions{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
+.warning-icon {
+    font-size: 52px;
+    margin-bottom: 6px;
 }
 
-#posterLevel{
-    min-height:100vh;
-    box-sizing:border-box;
+.warning-box h1 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--highlight-blue);
+    font-size: clamp(28px, 5vw, 40px);
+    letter-spacing: 5px;
+    margin: 8px 0;
+    text-shadow: 0 0 22px rgba(69, 191, 232, 0.5);
 }
 
-#leaderboard{
-    margin:25px auto;
-    max-width:500px;
+.warning-box h2 {
+    color: var(--heading-gold);
+    margin: 10px 0;
 }
 
-#warningLevel.red-alert{
-    animation:redWarningFlash 0.45s infinite alternate;
+.warning-box p {
+    color: var(--text-main);
+    font-size: 16px;
+    margin: 8px 0;
 }
 
-@keyframes redWarningFlash{
-    0%{
-        background:rgba(0,0,0,.95);
-        box-shadow:inset 0 0 0 rgba(255,0,0,0);
+.hard-mode {
+    color: var(--wrong);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: clamp(22px, 4vw, 27px);
+    font-weight: 700;
+    margin: 20px 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 18px rgba(241, 107, 117, 0.52);
+}
+
+/* Result, Leaderboard & Feedback Cards */
+#leaderboard,
+.feedback-box,
+#wrongAnswers {
+    background: rgba(15, 29, 48, 0.72);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin: 18px auto;
+    max-width: 480px;
+}
+
+#leaderboardList p {
+    color: var(--text-main);
+    padding: 8px 12px;
+    margin: 6px 0;
+    background: rgba(27, 45, 70, 0.58);
+    border: 1px solid rgba(52, 65, 84, 0.75);
+    border-radius: 9px;
+}
+
+#leaderboardList strong {
+    color: var(--heading-gold);
+}
+
+.feedback-box input,
+.feedback-box textarea,
+.feedback-box select {
+    max-width: 100%;
+    text-align: left;
+}
+
+.feedback-box textarea {
+    min-height: 86px;
+    resize: vertical;
+}
+
+/* Popups */
+.better-luck-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(27, 45, 70, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--heading-gold);
+    border: 1px solid rgba(232, 196, 119, 0.6);
+    border-radius: 16px;
+    padding: 22px 28px;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    z-index: 99999;
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.6),
+        0 0 26px rgba(232, 196, 119, 0.28);
+    animation: popupShow 0.28s ease;
+    width: 88%;
+    max-width: 390px;
+}
+
+@keyframes popupShow {
+    from {
+        transform: translate(-50%, -50%) scale(0.85);
+        opacity: 0;
     }
-
-    50%{
-        background:rgba(70,0,0,.95);
-        box-shadow:inset 0 0 80px rgba(255,0,0,.65);
-    }
-
-    100%{
-        background:rgba(150,0,0,.95);
-        box-shadow:inset 0 0 150px rgba(255,0,0,1);
+    to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
     }
 }
 
-.student-info{
-    color:gold;
-    font-size:14px;
-    margin-bottom:10px;
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(27, 45, 70, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 24px 20px;
+    border: 1px solid rgba(232, 196, 119, 0.52);
+    border-radius: 16px;
+    width: 92%;
+    max-width: 390px;
+    max-height: 82vh;
+    overflow-y: auto;
+    z-index: 10000;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
 }
 
-.admin-status{
-    text-align:left;
-    margin:10px 0;
-    padding:10px;
-    border-bottom:1px solid rgba(255,255,255,.2);
-    font-size:14px;
+#passwordPopup input {
+    max-width: 100%;
+    margin: 12px 0;
 }
 
-.status-playing{
-    color:gold;
+.admin-status {
+    text-align: left;
+    margin: 10px 0;
+    padding: 13px;
+    background: rgba(11, 22, 38, 0.72);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-main);
 }
 
-.status-completed{
-    color:#00ff66;
+.status-playing {
+    color: var(--heading-gold);
 }
 
-.status-not-joined{
-    color:#aaa;
+.status-completed {
+    color: var(--correct);
 }
 
-
-.completion-lock{
-    position:fixed;
-    inset:0;
-    background:#020b18;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:999999;
-    padding:20px;
-    box-sizing:border-box;
+.status-not-joined {
+    color: var(--text-secondary);
 }
 
-.completion-lock.hidden{
-    display:none;
+.remove-btn {
+    background: rgba(241, 107, 117, 0.16);
+    color: var(--wrong);
+    border: 1px solid rgba(241, 107, 117, 0.5);
+    padding: 6px 12px;
+    margin: 8px 0 0;
+    border-radius: 8px;
+    font-size: 12px;
+    width: auto;
+    box-shadow: none;
 }
 
-.completion-box{
-    width:90%;
-    max-width:550px;
-    background:#001a33;
-    border:3px solid gold;
-    border-radius:18px;
-    padding:35px 25px;
-    box-sizing:border-box;
-    box-shadow:0 0 45px rgba(255,215,0,.5);
+.remove-btn:hover:not(:disabled) {
+    background: var(--wrong);
+    color: #0B1524;
+    box-shadow: 0 0 14px rgba(241, 107, 117, 0.4);
 }
-
-.completion-icon{
-    font-size:65px;
-    margin-bottom:10px;
-}
-
-.completion-box h1{
-    color:#00ff66;
-    margin:10px 0;
-}
-
-.completion-box h2{
-    color:gold;
-    margin:15px 0;
-}
-
-.completion-box p{
-    font-size:17px;
-    line-height:1.6;
-}
-
-.close-site-button{
-    background:#ff3333;
-    color:white;
-    border-radius:8px;
-    margin-top:15px;
-}
-
-.close-site-button:hover{
-    background:#cc0000;
-}
-
-body::before{
-    content:"";
-    background-image:url('Quiz BG New.jpg');
-    background-repeat:no-repeat;
-    background-position:center;
-    background-size:500px;
-    mix-blend-mode:screen;
-    opacity:0.3;
-    position:fixed;
-    top:0;
-    left:0;
-    width:100vw;
-    height:100vh;
-    z-index:-1;
-    background-color:#000;
-}
-
 
 .access-control {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin: 20px auto;
-    max-width: 400px;
+    gap: 10px;
+    margin: 16px auto 6px;
 }
 
 .access-control button {
-    padding: 13px;
-    border: none;
-    border-radius: 8px;
-    background: gold;
-    color: #001a33;
-    font-size: 16px;
-    font-weight: bold;
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    font-size: 14px;
+}
+
+#singleUserAccessPopup {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 11, 22, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+    padding: 16px;
+}
+
+.popup-box {
+    width: 100%;
+    max-width: 360px;
+    padding: 26px 22px;
+    background: rgba(27, 45, 70, 0.95);
+    border: 1px solid rgba(232, 196, 119, 0.55);
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+}
+
+#accessUserSelect {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 10px;
+    background: #101E31;
+    color: var(--text-main);
+    font-size: 15px;
+    border: 1px solid rgba(232, 196, 119, 0.55);
+    text-align: left;
     cursor: pointer;
+}
+
+/* Completion Lock Screen */
+.completion-lock {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, rgba(69, 191, 232, 0.14), rgba(5, 11, 22, 0.96) 65%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+    padding: 20px;
+}
+
+.completion-box {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(27, 45, 70, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(232, 196, 119, 0.5);
+    border-radius: 20px;
+    padding: 36px 26px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.6),
+        0 0 36px rgba(232, 196, 119, 0.18);
+}
+
+.completion-icon {
+    font-size: 58px;
+    margin-bottom: 8px;
+}
+
+.completion-box h1 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--correct);
+    margin: 10px 0;
+}
+
+.completion-box h2 {
+    color: var(--heading-gold);
+    margin: 14px 0;
+}
+
+.close-site-button {
+    background: linear-gradient(135deg, #F16B75, #D94E59);
+    color: var(--text-main);
+    border-color: rgba(241, 107, 117, 0.6);
+    margin-top: 16px;
+}
+
+.close-site-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #FF7D87, #E05560);
+    box-shadow: 0 0 20px rgba(241, 107, 117, 0.45);
+}
+
+/* Full-Width Bottom Bar (Exact Match to Photo) */
+.bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 24px;
+    background: rgba(8, 17, 30, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(169, 184, 204, 0.16);
+    z-index: 999;
+}
+
+.bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.bottom-right {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.footer-name {
+    color: var(--heading-gold);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.footer-copy {
+    color: var(--text-secondary);
+    font-size: 11.5px;
 }
 
 .hidden {
     display: none !important;
 }
-#singleUserAccessPopup {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 999999;
-    padding: 15px;
-    box-sizing: border-box;
-}
 
-.popup-box {
-    width: 340px;
-    max-width: 95%;
-    padding: 25px 20px;
-    background: #001a33;
-    border: 2px solid gold;
-    border-radius: 15px;
-    text-align: center;
-    box-sizing: border-box;
-}
+/* Mobile Responsive */
+@media (max-width: 640px) {
+    body {
+        padding: 18px 12px 104px;
+    }
 
-#accessUserSelect {
-    width: 100%;
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 10px;
-    background: #ffffff;
-    color: #000000;
-    font-size: 15px;
-    border: 2px solid gold;
-    box-sizing: border-box;
-    cursor: pointer;
-}
+    .bg-wave-decor {
+        display: none;
+    }
 
-.feedback-box{
-background:#001a33;
-border:2px solid gold;
-padding:20px;
-border-radius:15px;
-width:80%;
-max-width:400px;
-margin:30px auto;
-color:white;
-}
+    .container {
+        padding: 22px 16px;
+        border-radius: 16px;
+    }
 
-.feedback-box input,
-.feedback-box textarea,
-.feedback-box select{
-width:90%;
-padding:12px;
-margin:10px;
-border-radius:8px;
-border:none;
-box-sizing:border-box;
-}
+    .waveform-card {
+        padding: 16px 12px 12px;
+    }
 
-.feedback-box button{
-background:gold;
-padding:12px 25px;
-border:none;
-border-radius:10px;
-cursor:pointer;
-font-weight:bold;
-}
+    .waveform-bars {
+        height: 48px;
+        gap: 2.5px;
+    }
 
+    #options,
+    #posterOptions {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
 
+    .bottom-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 10px 14px;
+        gap: 4px;
+    }
 
-.site-footer {
-    position: fixed;
-    right: 10px;
-    bottom: 10px;
-    text-align: right;
-    padding: 10px;
-    margin-top: 0;
-    z-index: 9999;
-}
+    .bottom-left {
+        justify-content: center;
+        text-align: center;
+        font-size: 10.5px;
+    }
 
+    .bottom-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
 
-.footer-name {
-    color: #d4af37;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-shadow: 0 0 8px rgba(212, 175, 55, 0.25);
-    margin-bottom: 8px;
-}
+    .footer-name {
+        font-size: 13px;
+    }
 
-.footer-copy {
-    color: #888;
-    font-size: 10px;
-    letter-spacing: 0.25px;
+    .footer-copy {
+        font-size: 10.5px;
+    }
 }
 </style>
-
-    
 </head>
 
-    
 <body>
 
-<div class="container" id="home">
+<!-- Subtle Background Waveform Decoration -->
+<div class="bg-wave-decor" id="bgWaveDecor" aria-hidden="true"></div>
 
-    <h1>🎵 Guess The Song</h1>
-
-    <div
-        id="studentInfo"
-        class="student-info">
+<!-- Top Brand Header (Always Centered Above Card) -->
+<header class="brand-header">
+    <div class="brand-title-row">
+        <svg class="brand-note-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="noteGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#D8E2EE"/>
+                    <stop offset="50%" stop-color="#90A4BC"/>
+                    <stop offset="100%" stop-color="#4A5D75"/>
+                </linearGradient>
+            </defs>
+            <path d="M18 35V11L39 7V31" stroke="url(#noteGrad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 18L39 14" stroke="url(#noteGrad)" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="13" cy="36" rx="6" ry="4.5" fill="url(#noteGrad)"/>
+            <ellipse cx="34" cy="32" rx="6" ry="4.5" fill="url(#noteGrad)"/>
+        </svg>
+        <h1 class="brand-title">GUESS THE SONG</h1>
     </div>
 
-    <input
-        type="text"
-        id="username"
-        placeholder="Enter Name"
-    >
+    <div class="id-banner-row">
+        <span class="ornament-line left"></span>
+        <div id="studentInfo" class="student-info"></div>
+        <span class="ornament-line right"></span>
+    </div>
+</header>
 
-    <br>
+<!-- HOME SCREEN -->
+<div class="container" id="home">
+    <h2>Welcome Player</h2>
+    <p style="margin-top:-10px; margin-bottom:20px;">Enter your details to begin the music challenge.</p>
 
-    <input
-        type="number"
-        id="age"
-        placeholder="Enter Age"
-    >
+    <input type="text" id="username" placeholder="Enter Name">
+    <input type="number" id="age" placeholder="Enter Age">
 
-    <br>
-
-    <button onclick="startGame()">
+    <button onclick="startGame()" style="margin-top:14px;">
         Start Game
     </button>
-
 </div>
 
+<!-- GAME SCREEN (LEVEL 1 - EXACT PHOTO LAYOUT) -->
 <div class="container hidden" id="game">
-
     <h2>Listen Carefully... (15 Sec)</h2>
 
     <audio id="audio"></audio>
 
-    <p id="timer"></p>
+    <div class="waveform-card">
+        <div class="waveform-bars" id="waveformBars"></div>
+        <p id="timer"></p>
+    </div>
+
+    <div id="score" class="score-pill">Score: <span class="score-value">0</span></div>
 
     <div id="options"></div>
 
+    <div id="answerMessage" class="answer-result hidden"></div>
+
     <div id="replayContainer"></div>
 
-    <div
-        id="answerMessage"
-        class="answer-result hidden">
-    </div>
-
-    <div
-        id="nextButtonContainer"
-        class="hidden">
-
-        <button
-            class="next-button"
-            onclick="nextSong()">
-
-            ➡️ NEXT
-
+    <div id="nextButtonContainer" class="hidden">
+        <button class="next-button" onclick="nextSong()">
+            &rarr; NEXT
         </button>
-
     </div>
-
-    <p id="score"></p>
-
-    <p class="song-credit">
-        🎵 Music belongs to its respective copyright owners and is used here for quiz purposes only.
-    </p>
-
 </div>
 
+<!-- RESULT SCREEN -->
 <div class="container hidden" id="result">
-
     <h2 id="finalScore"></h2>
 
     <div id="wrongAnswers"></div>
 
     <div id="leaderboard">
-
         <h2>🏆 Leaderboard</h2>
-
-        <div id="leaderboardList">
-            Loading...
-        </div>
-
+        <div id="leaderboardList">Loading...</div>
     </div>
-    
+
     <div class="feedback-box">
-    <h2>💬 Give Your Feedback</h2>
+        <h2>💬 Give Your Feedback</h2>
+        <input type="text" placeholder="Your Name (Optional)">
+        <select>
+            <option>Rate Your Experience</option>
+            <option>⭐⭐⭐⭐⭐ Excellent</option>
+            <option>⭐⭐⭐⭐ Good</option>
+            <option>⭐⭐⭐ Average</option>
+            <option>⭐⭐ Need Improvement</option>
+        </select>
+        <textarea placeholder="Your Suggestions..."></textarea>
+        <button onclick="alert('✅ Thank you for your feedback!')">Submit Feedback</button>
+    </div>
 
-    <input type="text" id="fbName" placeholder="Your Name">
-
-    <input type="email" id="fbEmail" placeholder="Your Email">
-
-    <select id="fbRating">
-        <option value="">Rate Your Experience</option>
-        <option value="5 Stars - Excellent">⭐⭐⭐⭐⭐ Excellent</option>
-        <option value="4 Stars - Good">⭐⭐⭐⭐ Good</option>
-        <option value="3 Stars - Average">⭐⭐⭐ Average</option>
-        <option value="2 Stars - Need Improvement">⭐⭐ Need Improvement</option>
-    </select>
-
-    <textarea id="fbMessage" placeholder="Your Suggestions..."></textarea>
-
-    <button id="fbSubmitBtn" type="button" onclick="submitFeedback()">Submit Feedback</button>
-
-    <p id="feedbackStatus" style="margin-top:10px; font-weight:bold;"></p>
-</div>
-
-    
-    <p style="color:#00ff66;font-weight:bold;">
+    <p style="color:#36C995;font-weight:bold;">
         ✅ Quiz completed successfully.
     </p>
-
 </div>
 
+<!-- LEVEL TRANSITION WARNING SCREEN -->
 <div id="warningLevel" class="warning-screen hidden">
-
-    <audio
-        id="warningSound"
-        src="Warning.mp3"
-        preload="auto">
-    </audio>
+    <audio id="warningSound" src="Warning.mp3" preload="auto"></audio>
 
     <div class="warning-box">
-
-        <div class="warning-icon">
-            ⚠️
-        </div>
-
+        <div class="warning-icon">⚠️</div>
         <h1>WARNING</h1>
-
         <h2>LEVEL 1 COMPLETED ✅</h2>
-
         <p>🔓 LEVEL 2 UNLOCKED</p>
-
-        <div class="hard-mode">
-            🔥 VERY HARD MODE 🔥
-        </div>
-
-        <p>
-            The next level will be much harder...
-        </p>
-
-        <p>
-            ⚠️ Focus carefully. Every question matters.
-        </p>
-
+        <div class="hard-mode">🔥 VERY HARD MODE 🔥</div>
+        <p>The next level will be much harder...</p>
+        <p>⚠️ Focus carefully. Every question matters.</p>
         <button onclick="startHardLevel()">
             ENTER HARD LEVEL 🚀
         </button>
-
     </div>
-
 </div>
 
+<!-- POSTER LEVEL (LEVEL 2 - HARD MODE) -->
 <div id="posterLevel" class="container hidden">
-
     <h1>🔥 HARD MODE 🔥</h1>
-
     <h2>🎬 GUESS THE MOVIE</h2>
 
     <p id="posterTimer"></p>
 
-    <img
-        id="moviePoster"
-        class="movie-poster"
-        src=""
-        alt="Movie Poster"
-    >
+    <img id="moviePoster" class="movie-poster" src="" alt="Movie Poster">
 
     <div id="posterOptions"></div>
 
-    <div
-        id="posterAnswerMessage"
-        class="answer-result hidden">
-    </div>
+    <div id="posterAnswerMessage" class="answer-result hidden"></div>
 
-    <div
-        id="posterNextButtonContainer"
-        class="hidden">
-
-        <button
-            class="next-button"
-            onclick="nextPoster()">
-
-            ➡️ NEXT
-
+    <div id="posterNextButtonContainer" class="hidden">
+        <button class="next-button" onclick="nextPoster()">
+            &rarr; NEXT
         </button>
-
     </div>
 
     <audio id="posterBgm"></audio>
-
-        <p class="song-credit">
-        🎬 Movie posters and BGM/instrumental tracks belong to their respective copyright owners and are used here for quiz purposes only.
-    </p>
-
 </div>
 
-<div
-    id="betterLuckPopup"
-    class="better-luck-popup"
-    style="display:none;">
-
+<!-- BETTER LUCK POPUPS -->
+<div id="betterLuckPopup" class="better-luck-popup" style="display:none;">
     Better Luck In Next Song 🎵
-
 </div>
 
-<div
-    id="betterLuckPosterPopup"
-    class="better-luck-popup"
-    style="display:none;">
-
+<div id="betterLuckPosterPopup" class="better-luck-popup" style="display:none;">
     Better Luck In Next Poster 🎬
-
 </div>
 
+<!-- ADMIN PANEL -->
 <div id="adminPanel" class="popup hidden"></div>
 
+<!-- SINGLE USER ACCESS POPUP -->
 <div id="singleUserAccessPopup" class="hidden">
     <div class="popup-box">
-        <h2 style="color:gold; margin-top:0;">👤 Select User</h2>
-
+        <h2 style="color:var(--heading-gold); margin-top:0;">👤 Select User</h2>
         <select id="accessUserSelect">
             <option value="">Select a user</option>
         </select>
-
         <br><br>
-
-        <button onclick="giveSelectedUserAccess()">
-            🔓 Give Access
-        </button>
-
-        <button onclick="closeSingleUserAccess()">
-            ❌ Cancel
-        </button>
+        <button onclick="giveSelectedUserAccess()">🔓 Give Access</button>
+        <button onclick="closeSingleUserAccess()">❌ Cancel</button>
     </div>
 </div>
 
+<!-- ADMIN PASSWORD POPUP -->
 <div id="passwordPopup" class="popup hidden">
-
-    <h2 id="passwordTitle">
-        Admin Login 🔐
-    </h2>
-
-    <input
-        type="password"
-        id="adminPassword"
-        placeholder="Enter Password"
-    >
-
-    <button
-        id="passwordButton"
-        onclick="checkPassword()">
-
-        Login
-
-    </button>
-
-    <button onclick="closePasswordPopup()">
-        Cancel
-    </button>
-
+    <h2 id="passwordTitle">Admin Login 🔐</h2>
+    <input type="password" id="adminPassword" placeholder="Enter Password">
+    <button id="passwordButton" onclick="checkPassword()">Login</button>
+    <button onclick="closePasswordPopup()">Cancel</button>
 </div>
 
-<div
-    id="completionLock"
-    class="completion-lock hidden">
-
+<!-- COMPLETION LOCK SCREEN -->
+<div id="completionLock" class="completion-lock hidden">
     <div class="completion-box">
-
-        <div class="completion-icon">
-            🏆
-        </div>
-
-        <h1>
-            QUIZ COMPLETED!
-        </h1>
-
-        <h2>
-            ✅ Your attempt has been submitted
-        </h2>
-
-        <p>
-            Your score has been successfully recorded.
-        </p>
-
-        
-            <p>
-                You cannot start the quiz again with this ID.
-            </p>
-        
-
-        <p style="color:#aaa;font-size:14px;">
-            Thank you for participating 🎵
-        </p>
-
-        <button
-            class="close-site-button"
-            onclick="closeQuizPage()">
-
-            🔒 Close Quiz
-
-        </button>
-
+        <div class="completion-icon">🏆</div>
+        <h1>QUIZ COMPLETED!</h1>
+        <h2>✅ Your attempt has been submitted</h2>
+        <p>Your score has been successfully recorded.</p>
+        <p>You cannot start the quiz again with this ID.</p>
+        <p style="color:#A9B8CC;font-size:14px;">Thank you for participating 🎵</p>
+        <button class="close-site-button" onclick="closeQuizPage()">🔒 Close Quiz</button>
     </div>
-
 </div>
 
+<!-- FULL-WIDTH BOTTOM BAR -->
+<footer class="bottom-bar">
+    <div class="bottom-left">
+        <span>🎵</span>
+        <span>Music belongs to its respective copyright owners and is used here for quiz purposes only.</span>
+    </div>
+    <div class="bottom-right">
+        <span class="footer-name">PRINCE BHEDA</span>
+        <span class="footer-copy">© 2026 Prince Bheda. All Rights Reserved.</span>
+    </div>
+</footer>
 
 <script>
 
 const TOTAL_QUESTIONS = 10;
 
-const studentId =
-    sessionStorage.getItem("studentId");
+const studentId = sessionStorage.getItem("studentId");
 
 const QUIZ_COMPLETED_KEY =
-    "guessTheSongQuizCompleted_" +
-    String(studentId || "unknown");
+    "guessTheSongQuizCompleted_" + String(studentId || "unknown");
+
+/* Build Background Decorative Waves & Main Audio Waveform */
+const WAVE_PATTERN = [
+    10, 16, 12, 24, 38, 22, 46, 30, 18, 52, 78, 92, 60, 34, 48, 84,
+    54, 28, 66, 95, 74, 42, 30, 62, 88, 68, 40, 24, 58, 76, 44, 22,
+    18, 34, 26, 42, 64, 38, 20, 48, 30, 18, 36, 54, 28, 20, 40, 26,
+    16, 32, 46, 62, 34, 22, 52, 36, 18, 28, 42, 20, 14, 10
+];
+
+function initWaveforms(){
+    const waveContainer = document.getElementById("waveformBars");
+    waveContainer.innerHTML = "";
+
+    WAVE_PATTERN.forEach((h, idx) => {
+        const bar = document.createElement("span");
+        bar.className = "wave-bar";
+        bar.style.height = h + "%";
+        bar.style.animationDelay = ((idx % 9) * 0.09) + "s";
+        waveContainer.appendChild(bar);
+    });
+
+    const bgDecor = document.getElementById("bgWaveDecor");
+    const sideHeights = [18, 34, 52, 28, 74, 46, 90, 62, 38, 82, 50, 26, 66, 40, 22, 48, 30, 16];
+
+    ["left", "right"].forEach(() => {
+        const side = document.createElement("div");
+        side.className = "bg-wave-side";
+        sideHeights.forEach(h => {
+            const s = document.createElement("span");
+            s.style.height = h + "%";
+            side.appendChild(s);
+        });
+        bgDecor.appendChild(side);
+    });
+}
+
+function updateWaveformProgress(secondsLeft, isPlaying){
+    const container = document.getElementById("waveformBars");
+    const bars = container.querySelectorAll(".wave-bar");
+    const elapsed = Math.max(0, Math.min(15, 15 - secondsLeft));
+    const activeCount = Math.round((elapsed / 15) * bars.length);
+
+    bars.forEach((bar, i) => {
+        if(i <= activeCount && elapsed > 0){
+            bar.classList.add("active");
+        }else if(i < 6 && isPlaying){
+            bar.classList.add("active");
+        }else{
+            bar.classList.remove("active");
+        }
+    });
+
+    if(isPlaying){
+        container.classList.add("playing");
+    }else{
+        container.classList.remove("playing");
+    }
+}
+
+initWaveforms();
+
+function escapeHTML(value){
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+}
+
+function escapeJS(value){
+    return String(value)
+        .replace(/\\/g,"\\\\")
+        .replace(/'/g,"\\'")
+        .replace(/"/g,'\\"')
+        .replace(/\n/g,"\\n")
+        .replace(/\r/g,"\\r");
+}
 
 function isQuizCompletedLocally(){
-
     if(!studentId){
         return false;
     }
-
-    return localStorage.getItem(
-        QUIZ_COMPLETED_KEY
-    ) === "true";
+    return localStorage.getItem(QUIZ_COMPLETED_KEY) === "true";
 }
 
 function markQuizCompletedLocally(){
-
     if(!studentId){
         return;
     }
-
-    localStorage.setItem(
-        QUIZ_COMPLETED_KEY,
-        "true"
-    );
-
+    localStorage.setItem(QUIZ_COMPLETED_KEY, "true");
 }
-
 
 function showCompletionLock(){
-
-    document.getElementById("home")
-        .classList.add("hidden");
-
-    document.getElementById("game")
-        .classList.add("hidden");
-
-    document.getElementById("warningLevel")
-        .classList.add("hidden");
-
-    document.getElementById("posterLevel")
-        .classList.add("hidden");
-
-    document.getElementById("result")
-        .classList.add("hidden");
-
-    document.getElementById("completionLock")
-        .classList.remove("hidden");
-
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("warningLevel").classList.add("hidden");
+    document.getElementById("posterLevel").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("completionLock").classList.remove("hidden");
 }
-
-
 
 function closeQuizPage(){
-
-
     try{
-
         window.open("","_self");
-
         window.close();
-
+    }catch(error){
+        console.log("Browser did not allow automatic closing.");
     }
-    catch(error){
-
-        console.log(
-            "Browser did not allow automatic closing."
-        );
-
-    }
-
 }
-function showStudentInfo(){
 
+function showStudentInfo(){
     const info = document.getElementById("studentInfo");
 
     if(studentId){
-        info.innerText = "Your ID: " + studentId;
+        info.innerHTML = `Your ID: <span class="id-value">${escapeHTML(studentId)}</span>`;
+    }else{
+        info.innerHTML = `⚠️ <span class="id-value">ID not found</span>`;
     }
-    else{
-        info.innerText = "⚠️ ID not found";
-    }
-
 }
+
 showStudentInfo();
 
-    
 async function syncAccessStatus(){
     if(!studentId){
         return;
@@ -1005,466 +1413,228 @@ async function syncAccessStatus(){
 syncAccessStatus();
 
 function shuffleArray(array){
-
-    for(
-        let i = array.length - 1;
-        i > 0;
-        i--
-    ){
-
-        let j =
-            Math.floor(
-                Math.random() * (i + 1)
-            );
-
-        [array[i], array[j]] =
-        [array[j], array[i]];
-
+    for(let i = array.length - 1; i > 0; i--){
+        let j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
     }
-
     return array;
-
 }
 
 const songs = [
-
 {
     file:"Sanedo.mp3",
-    options:[
-        "Apna Bana Le",
-        "Moti Veraana",
-        "Tum Hi Aana",
-        "Sanedo"
-    ],
+    options:["Apna Bana Le","Moti Veraana","Tum Hi Aana","Sanedo"],
     answer:"Sanedo"
 },
-
 {
     file:"JanamJanam.mp3",
-    options:[
-        "Brown Rang",
-        "Janam Janam",
-        "Desi Kalakaar",
-        "Jhoome Jo Pathan"
-    ],
+    options:["Brown Rang","Janam Janam","Desi Kalakaar","Jhoome Jo Pathan"],
     answer:"Janam Janam"
 },
-
 {
     file:"GORIRADHANEKALOKAAN.mp3",
-    options:[
-        "Gori Radha Ne Kalo Kaan",
-        "Bekhayali",
-        "Malang",
-        "Sanedo"
-    ],
+    options:["Gori Radha Ne Kalo Kaan","Bekhayali","Malang","Sanedo"],
     answer:"Gori Radha Ne Kalo Kaan"
 },
-
 {
     file:"Apnabanale.mp3",
-    options:[
-        "Blinding Lights",
-        "O Maahi",
-        "Apna Bana le",
-        "Janam Janam"
-    ],
+    options:["Blinding Lights","O Maahi","Apna Bana le","Janam Janam"],
     answer:"Apna Bana le"
 },
-
 {
     file:"Heeriye.mp3",
-    options:[
-        "Heeriye",
-        "Apna Bana Le",
-        "Someone You Loved",
-        "Gori Radha Ne Kalo Kaan"
-    ],
+    options:["Heeriye","Apna Bana Le","Someone You Loved","Gori Radha Ne Kalo Kaan"],
     answer:"Heeriye"
 },
-
 {
     file:"MotiVeraana.mp3",
-    options:[
-        "Pasoori",
-        "Heeriye",
-        "Manike",
-        "Moti Veraana"
-    ],
+    options:["Pasoori","Heeriye","Manike","Moti Veraana"],
     answer:"Moti Veraana"
 },
-
 {
     file:"Dakla.mp3",
-    options:[
-        "O Maahi",
-        "Dakla",
-        "Basti Ka Hasti",
-        "Raashah"
-    ],
+    options:["O Maahi","Dakla","Basti Ka Hasti","Raashah"],
     answer:"Dakla"
 },
-
 {
     file:"Sarkari.mp3",
-    options:[
-        "Moti Veraana",
-        "Sanedo",
-        "Gori Radha Ne Kalo Kaan",
-        "Sarkari"
-    ],
+    options:["Moti Veraana","Sanedo","Gori Radha Ne Kalo Kaan","Sarkari"],
     answer:"Sarkari"
 },
-
 {
     file:"BrownMunde.mp3",
-    options:[
-        "Lag Ja Gale",
-        "Brown Munde",
-        "Heeriye",
-        "Pyar Hua Ikrar Hua"
-    ],
+    options:["Lag Ja Gale","Brown Munde","Heeriye","Pyar Hua Ikrar Hua"],
     answer:"Brown Munde"
 },
-
 {
     file:"MaanMeriJaan.mp3",
-    options:[
-        "Desi Kalakar",
-        "Let It Be",
-        "With You",
-        "Maan Meri Jaan"
-    ],
+    options:["Desi Kalakar","Let It Be","With You","Maan Meri Jaan"],
     answer:"Maan Meri Jaan"
 },
-
 {
     file:"hawayein.mp3",
-    options:[
-        "Apna Bana Le",
-        "Hawayein",
-        "Desi Kalakar",
-        "Maan Meri Jaan"
-    ],
+    options:["Apna Bana Le","Hawayein","Desi Kalakar","Maan Meri Jaan"],
     answer:"Hawayein"
 },
-
 {
     file:"DekhaEkKhwab.mp3",
-    options:[
-        "Dekha Ek Khwab",
-        "Desi Kalakar",
-        "Ram Siya Ram",
-        "Maan Meri Jaan"
-    ],
+    options:["Dekha Ek Khwab","Desi Kalakar","Ram Siya Ram","Maan Meri Jaan"],
     answer:"Dekha Ek Khwab"
 },
-
 {
     file:"LagJaGale.mp3",
-    options:[
-        "Hawayein",
-        "Dekha Ek Khwab",
-        "Ram Siya Ram",
-        "Lag Ja Gale"
-    ],
+    options:["Hawayein","Dekha Ek Khwab","Ram Siya Ram","Lag Ja Gale"],
     answer:"Lag Ja Gale"
 },
-
 {
     file:"MeraJootaHaiJapani.mp3",
-    options:[
-        "Ram Siya Ram",
-        "Desi Kalakar",
-        "Mera Joota Hai Japani",
-        "Hawayein"
-    ],
+    options:["Ram Siya Ram","Desi Kalakar","Mera Joota Hai Japani","Hawayein"],
     answer:"Mera Joota Hai Japani"
 },
-
 {
     file:"YehDosti.mp3",
-    options:[
-        "Desi Kalakar",
-        "Yeh Dosti",
-        "Ram Siya Ram",
-        "Hawayein"
-    ],
+    options:["Desi Kalakar","Yeh Dosti","Ram Siya Ram","Hawayein"],
     answer:"Yeh Dosti"
 },
-
 {
     file:"PalPalDilKePaas.mp3",
-    options:[
-        "Gori Radha Ne Kalo Kaan",
-        "Mera Joota Hai Japani",
-        "Ram Siya Ram",
-        "Pal Pal Dil Ke Paas"
-    ],
+    options:["Gori Radha Ne Kalo Kaan","Mera Joota Hai Japani","Ram Siya Ram","Pal Pal Dil Ke Paas"],
     answer:"Pal Pal Dil Ke Paas"
 },
-
 {
     file:"Omeredilkechain.mp3",
-    options:[
-        "Pal Pal Dil Ke Paas",
-        "Yeh Dosti",
-        "O Mere Dil Ke Chain",
-        "Hawayein"
-    ],
+    options:["Pal Pal Dil Ke Paas","Yeh Dosti","O Mere Dil Ke Chain","Hawayein"],
     answer:"O Mere Dil Ke Chain"
 },
-
 {
     file:"EkDoTeen.mp3",
-    options:[
-        "Ek Do Teen",
-        "Hawayein",
-        "Ram Siya Ram",
-        "Dekha Ek Khwab"
-    ],
+    options:["Ek Do Teen","Hawayein","Ram Siya Ram","Dekha Ek Khwab"],
     answer:"Ek Do Teen"
 },
-
 {
     file:"RonaSherma.mp3",
-    options:[
-        "Desi Kalakar",
-        "Rona Sherma",
-        "Ek Do Teen",
-        "Hawayein"
-    ],
+    options:["Desi Kalakar","Rona Sherma","Ek Do Teen","Hawayein"],
     answer:"Rona Sherma"
 },
-
 {
     file:"VaagyoReDhol.mp3",
-    options:[
-        "Gori Radha Ne Kalo Kaan",
-        "Desi Kalakar",
-        "O Mere Dil Ke Chain",
-        "Vaagyo Re Dhol"
-    ],
+    options:["Gori Radha Ne Kalo Kaan","Desi Kalakar","O Mere Dil Ke Chain","Vaagyo Re Dhol"],
     answer:"Vaagyo Re Dhol"
 },
-
 {
     file:"NavlakhayLobadiyu.mp3",
-    options:[
-        "Desi Kalakar",
-        "Rona Sherma",
-        "Navlakhay Lobadiyu",
-        "Hawayein"
-    ],
+    options:["Desi Kalakar","Rona Sherma","Navlakhay Lobadiyu","Hawayein"],
     answer:"Navlakhay Lobadiyu",
     replay:true
 },
-
 {
     file:"RamSiyaRam.mp3",
-    options:[
-        "Navlakhay Lobadiyu",
-        "Ram Siya Ram",
-        "Ek Do Teen",
-        "Hawayein"
-    ],
+    options:["Navlakhay Lobadiyu","Ram Siya Ram","Ek Do Teen","Hawayein"],
     answer:"Ram Siya Ram"
 },
-
 {
     file:"Khoya Hai.mp3",
     start:47,
-    options:[
-        "Navlakhay Lobadiyu",
-        "Khoya Hai",
-        "Ek Do Teen",
-        "Hawayein"
-    ],
+    options:["Navlakhay Lobadiyu","Khoya Hai","Ek Do Teen","Hawayein"],
     answer:"Khoya Hai"
 },
-
 {
     file:"Mahabharat.mp4",
     start:30,
-    options:[
-        "Navlakhay Lobadiyu",
-        "Ram Siya Ram",
-        "Ek Do Teen",
-        "Mahabharat"
-    ],
+    options:["Navlakhay Lobadiyu","Ram Siya Ram","Ek Do Teen","Mahabharat"],
     answer:"Mahabharat"
 },
-
 {
     file:"Mast Magan.mp3",
     start:36,
-    options:[
-        "Shraddha Kapoor",
-        "Kruti Sanon",
-        "Arjit Singh",
-        "Shah Rukh Khan"
-    ],
+    options:["Shraddha Kapoor","Kruti Sanon","Arjit Singh","Shah Rukh Khan"],
     answer:"Arjit Singh"
 },
-
 {
     file:"Ta Ra Ra.mp4",
     start:0,
-    options:[
-        "Ta Ra Ra",
-        "Ram Siya Ram",
-        "Ek Do Teen",
-        "Hawayein"
-    ],
+    options:["Ta Ra Ra","Ram Siya Ram","Ek Do Teen","Hawayein"],
     answer:"Ta Ra Ra"
 },
-
 {
     file:"Hud Hud Dabang.mp3",
     start:2,
-    options:[
-        "Aditya Gadhvi",
-        "Prabhas",
-        "Salman Khan",
-        "Arjit Singh"
-    ],
+    options:["Aditya Gadhvi","Prabhas","Salman Khan","Arjit Singh"],
     answer:"Salman Khan"
 }
-
 ];
 
 const moviePosters = [
-
 {
     image:"ANIMAL Movie Poster.jpg",
     bgm:"Animal Movie BGM.mp3",
     bgmStart:1,
-    options:[
-        "Animal",
-        "Kabir Singh",
-        "Jawan",
-        "Pathaan"
-    ],
+    options:["Animal","Kabir Singh","Jawan","Pathaan"],
     answer:"Animal"
 },
-
 {
     image:"BRAMAYUGAM Movie Poster.jpg",
     bgm:"Bramayugam Movie BGM.mp4",
     bgmStart:1,
-    options:[
-        "Pathaan",
-        "War",
-        "Bramayugam",
-        "Tumbbad"
-    ],
+    options:["Pathaan","War","Bramayugam","Tumbbad"],
     answer:"Bramayugam"
 },
-
 {
     image:"KAITHI Movie Poster.jpg",
     bgm:"Kaithi Movie BGM.mp3",
     bgmStart:3,
-    options:[
-        "Tamasha",
-        "Kaithi",
-        "Kahaani",
-        "Kabir Singh"
-    ],
+    options:["Tamasha","Kaithi","Kahaani","Kabir Singh"],
     answer:"Kaithi"
 },
-
 {
     image:"KANTARA Movie Poster.jpg",
     bgm:"Kantara Movie BGM.mp4",
     bgmStart:63,
-    options:[
-        "Drishyam",
-        "Pushpa",
-        "Brahmastra",
-        "Kantara"
-    ],
+    options:["Drishyam","Pushpa","Brahmastra","Kantara"],
     answer:"Kantara"
 },
-
 {
     image:"KGF Movie Poster.jpg",
     bgm:"Kgf Movie BGM.mp3",
     bgmStart:1,
-    options:[
-        "RRR",
-        "KGF",
-        "Badla",
-        "Haider"
-    ],
+    options:["RRR","KGF","Badla","Haider"],
     answer:"KGF"
 },
-
 {
     image:"KURUP Movie Poster.jpg",
     bgm:"Kurup Movie BGM.mp3",
     bgmStart:0,
-    options:[
-        "3 Idiots",
-        "Fighter",
-        "Chhaava",
-        "Kurup"
-    ],
+    options:["3 Idiots","Fighter","Chhaava","Kurup"],
     answer:"Kurup"
 },
-
 {
     image:"LEO Movie Poster.jpg",
     bgm:"Leo Movie BGM.mp3",
     bgmStart:9,
-    options:[
-        "Article 15",
-        "Andhadhun",
-        "Leo",
-        "Stree"
-    ],
+    options:["Article 15","Andhadhun","Leo","Stree"],
     answer:"Leo"
 },
-
 {
     image:"Lucky Bhaskar Movie Poster.jpg",
     bgm:"Lucky Bhaskar Movie BGM.mp3",
     bgmStart:0,
-    options:[
-        "Lucky Bhaskar",
-        "Rockstar",
-        "Shershaah",
-        "Dangal"
-    ],
+    options:["Lucky Bhaskar","Rockstar","Shershaah","Dangal"],
     answer:"Lucky Bhaskar"
 },
-
 {
     image:"MAHARAJA Movie Poster.jpg",
     bgm:"Maharaja Movie BGM.mp3",
     bgmStart:15,
-    options:[
-        "Sita Raman",
-        "Maharaja",
-        "Adipurush",
-        "Bhool Bhulaiyaa"
-    ],
+    options:["Sita Raman","Maharaja","Adipurush","Bhool Bhulaiyaa"],
     answer:"Maharaja"
 },
-
 {
     image:"SALAR Movie Poster.jpg",
     bgm:"Salaar Movie BGM.mp3",
     bgmStart:0,
-    options:[
-        "Vikram Vedha",
-        "Talaash",
-        "Gully Boy",
-        "Salar"
-    ],
+    options:["Vikram Vedha","Talaash","Gully Boy","Salar"],
     answer:"Salar"
 }
-
 ];
 
 let current = 0;
@@ -1481,279 +1651,135 @@ let bgmStopTimeout;
 
 let wrongAnswers = [];
 
-let correctSound =
-    new Audio("Correct.mp3");
-
-let wrongSound =
-    new Audio("Incorrect.mp3");
-
+let correctSound = new Audio("Correct.mp3");
+let wrongSound = new Audio("Incorrect.mp3");
 
 function playCorrectSound(){
-
     correctSound.pause();
     correctSound.currentTime = 0;
-
-    correctSound.play()
-        .catch(() => {});
-
+    correctSound.play().catch(() => {});
 }
 
-
 function playWrongSound(){
-
     wrongSound.pause();
     wrongSound.currentTime = 0;
-
-    wrongSound.play()
-        .catch(() => {});
-
+    wrongSound.play().catch(() => {});
 }
 
 function showBetterLuckPopup(){
-
-    const popup =
-        document.getElementById(
-            "betterLuckPopup"
-        );
-
+    const popup = document.getElementById("betterLuckPopup");
     popup.style.display = "block";
-
     setTimeout(() => {
-
         popup.style.display = "none";
-
-    },1800);
-
+    }, 1800);
 }
 
 function showBetterLuckPosterPopup(){
-
-    const popup =
-        document.getElementById(
-            "betterLuckPosterPopup"
-        );
-
+    const popup = document.getElementById("betterLuckPosterPopup");
     popup.style.display = "block";
-
     setTimeout(() => {
-
         popup.style.display = "none";
+    }, 1800);
+}
 
-    },1800);
+function updateScoreUI(){
+    document.getElementById("score").innerHTML =
+        `Score: <span class="score-value">${score}</span>`;
+}
 
+function updateTimerUI(sec){
+    document.getElementById("timer").innerHTML =
+        `<span class="timer-icon">⏱</span> Time Left: <span class="timer-value">${sec} Sec</span>`;
 }
 
 async function joinQuiz(){
-
     if(!studentId){
-
-        alert(
-            "Student ID not found.\nPlease register first."
-        );
-
-        window.location.href =
-            "/register.html";
-
+        alert("ID not found.\nPlease register first.");
+        window.location.href = "/register.html";
         return false;
     }
 
-
     try{
+        const response = await fetch("/quiz-join", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ studentId: studentId })
+        });
 
-        const response =
-            await fetch("/quiz-join",{
-
-                method:"POST",
-
-                headers:{
-                    "Content-Type":
-                        "application/json"
-                },
-
-                body:JSON.stringify({
-
-                    studentId:
-                        studentId
-
-                })
-
-            });
-
-
-        const data =
-            await response.json();
+        const data = await response.json();
 
         if(!data.success){
-
             if(
                 data.quizCompleted === true ||
                 data.quizStatus === "Completed" ||
-                (
-                    data.message &&
-                    data.message
-                        .toLowerCase()
-                        .includes("completed")
-                )
+                (data.message && data.message.toLowerCase().includes("completed"))
             ){
-
                 markQuizCompletedLocally();
-
                 showCompletionLock();
-
                 return false;
-
             }
 
-
-            alert(
-                data.message ||
-                "Unable to join quiz."
-            );
-
+            alert(data.message || "Unable to join quiz.");
             return false;
         }
 
-
-        console.log(
-            "✅ Quiz Joined:",
-            data.participant
-        );
-
-
+        console.log("✅ Quiz Joined:", data.participant);
         return true;
 
-    }
-
-    catch(error){
-
-        console.error(
-            "❌ Quiz Join Error:",
-            error
-        );
-
-
-        alert(
-            "Server connection error.\nPlease try again."
-        );
-
-
+    }catch(error){
+        console.error("❌ Quiz Join Error:", error);
+        alert("Server connection error.\nPlease try again.");
         return false;
-
     }
-
 }
 
 async function startGame(){
+    let name = document.getElementById("username").value.trim();
+    let age = document.getElementById("age").value;
 
-
-
-    let name =
-        document.getElementById(
-            "username"
-        ).value.trim();
-
-
-    let age =
-        document.getElementById(
-            "age"
-        ).value;
-
-
-    if(
-        name === "" ||
-        age === ""
-    ){
-
-        alert(
-            "Please enter Name and Age"
-        );
-
+    if(name === "" || age === ""){
+        alert("Please enter Name and Age");
         return;
-
     }
-
 
     if(!studentId){
-
-        alert(
-            "Student ID not found.\nPlease register first."
-        );
-
-        window.location.href =
-            "/register.html";
-
+        alert("ID not found.\nPlease register first.");
+        window.location.href = "/register.html";
         return;
-
     }
 
-
-
-    const joined =
-        await joinQuiz();
-
-
+    const joined = await joinQuiz();
     if(!joined){
-
         return;
-
     }
 
-
-
-    document.getElementById("home")
-        .classList.add("hidden");
-
-
-    document.getElementById("game")
-        .classList.remove("hidden");
-
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
 
     current = 0;
-
     score = 0;
-
     wrongAnswers = [];
 
-
     clearInterval(timer);
-
     clearTimeout(previewTimeout);
 
-
     shuffleArray(songs);
-
-
     loadSong();
-
 }
 
 function loadSong(){
-
     if(current >= TOTAL_QUESTIONS){
-
         endGame();
-
         return;
-
     }
 
-
-    let song =
-        songs[current];
-
-
-    let audio =
-        document.getElementById(
-            "audio"
-        );
-
+    let song = songs[current];
+    let audio = document.getElementById("audio");
 
     clearInterval(timer);
-
     clearTimeout(previewTimeout);
 
-
-let startPoint = Number(song.start) || 0;
+    let startPoint = Number(song.start) || 0;
 
     audio.pause();
     audio.src = song.file;
@@ -1770,1302 +1796,520 @@ let startPoint = Number(song.start) || 0;
         clearTimeout(previewTimeout);
         previewTimeout = setTimeout(() => {
             audio.pause();
+            updateWaveformProgress(0, false);
         }, 15000);
     };
 
-    let answerMessage =
-        document.getElementById(
-            "answerMessage"
-        );
-
-
+    let answerMessage = document.getElementById("answerMessage");
     answerMessage.innerHTML = "";
+    answerMessage.classList.add("hidden");
 
-    answerMessage.classList.add(
-        "hidden"
-    );
+    document.getElementById("nextButtonContainer").classList.add("hidden");
 
-
-    document.getElementById(
-        "nextButtonContainer"
-    ).classList.add(
-        "hidden"
-    );
-
-
-    let replayContainer =
-        document.getElementById(
-            "replayContainer"
-        );
-
-
+    let replayContainer = document.getElementById("replayContainer");
     replayContainer.innerHTML = "";
 
+    let replayBtn = document.createElement("button");
+    replayBtn.className = "replay-btn";
+    replayBtn.innerHTML = `<span>⇄</span> Replay`;
 
-    if(song.replay === true){
+    replayBtn.onclick = () => {
+        audio.currentTime = startPoint;
+        audio.play().catch(() => {});
+        updateWaveformProgress(timeLeft, true);
+    };
 
-        let replayBtn =
-            document.createElement(
-                "button"
-            );
+    replayContainer.appendChild(replayBtn);
 
+    updateScoreUI();
 
-        replayBtn.innerText =
-            "🔁 Replay";
-
-
-        replayBtn.onclick = () => {
-
-            audio.currentTime = 0;
-
-            audio.play()
-                .catch(() => {});
-
-        };
-
-
-        replayContainer.appendChild(
-            replayBtn
-        );
-
-    }
-
-    document.getElementById(
-        "score"
-    ).innerText =
-        "Score: " + score;
-
-
-    let optDiv =
-        document.getElementById(
-            "options"
-        );
-
-
+    let optDiv = document.getElementById("options");
     optDiv.innerHTML = "";
 
-
-    let shuffledOptions =
-        shuffleArray([
-            ...song.options
-        ]);
-
+    let shuffledOptions = shuffleArray([...song.options]);
 
     shuffledOptions.forEach(option => {
-
-        let btn =
-            document.createElement(
-                "button"
-            );
-
-
-        btn.innerText =
-            option;
-
+        let btn = document.createElement("button");
+        btn.innerText = option;
 
         btn.onclick = () => {
-
             clearInterval(timer);
-
-            clearTimeout(
-                previewTimeout
-            );
-
-
+            clearTimeout(previewTimeout);
             audio.pause();
-
-
-            optDiv
-                .querySelectorAll("button")
-                .forEach(b => {
-
-                    b.disabled = true;
-
-                });
-
-
-            if(
-                option ===
-                song.answer
-            ){
-
-                score += 10;
-
-                playCorrectSound();
-
-
-                answerMessage.innerHTML = `
-
-                    <div class="correct-message">
-
-                        ✅ Your answer is correct!
-
-                    </div>
-
-                `;
-
-            }
-
-            else{
-
-                playWrongSound();
-
-
-                wrongAnswers.push({
-
-                    question:
-                        current + 1,
-
-                    answer:
-                        song.answer,
-
-                    selected:
-                        option
-
-                });
-
-
-                answerMessage.innerHTML = `
-
-                    <div class="wrong-message">
-
-                        ❌ Your answer is wrong!
-
-                    </div>
-
-                    <div class="correct-answer">
-
-                        Correct Answer:
-                        ${song.answer}
-
-                    </div>
-
-                `;
-
-
-                showBetterLuckPopup();
-
-            }
-
-
-            answerMessage.classList.remove(
-                "hidden"
-            );
-
-
-            document.getElementById(
-                "score"
-            ).innerText =
-                "Score: " + score;
-
-
-            document.getElementById(
-                "nextButtonContainer"
-            ).classList.remove(
-                "hidden"
-            );
-
-        };
-
-
-        optDiv.appendChild(btn);
-
-    });
-
-
-    timeLeft = 15;
-
-
-    startTimer();
-
-}
-
-
-function nextSong(){
-
-    current++;
-
-    loadSong();
-
-}
-
-
-function startTimer(){
-
-    clearInterval(timer);
-
-
-    document.getElementById(
-        "timer"
-    ).innerText =
-        "Time Left: " + timeLeft;
-
-
-    timer =
-        setInterval(() => {
-
-            timeLeft--;
-
-
-            document.getElementById(
-                "timer"
-            ).innerText =
-                "Time Left: " +
-                timeLeft;
-
-
-            if(timeLeft <= 0){
-
-                clearInterval(timer);
-
-                clearTimeout(
-                    previewTimeout
-                );
-
-
-                let audio =
-                    document.getElementById(
-                        "audio"
-                    );
-
-
-                audio.pause();
-
-
-                wrongAnswers.push({
-
-                    question:
-                        current + 1,
-
-                    answer:
-                        songs[current].answer,
-
-                    selected:
-                        "Time Out"
-
-                });
-
-
-                playWrongSound();
-
-
-                let answerMessage =
-                    document.getElementById(
-                        "answerMessage"
-                    );
-
-
-                answerMessage.innerHTML = `
-
-                    <div class="wrong-message">
-
-                        ⏰ Time's up!<br>
-
-                        ❌ Your answer is wrong!
-
-                    </div>
-
-                    <div class="correct-answer">
-
-                        Correct Answer:
-                        ${songs[current].answer}
-
-                    </div>
-
-                `;
-
-
-                answerMessage.classList.remove(
-                    "hidden"
-                );
-
-
-                showBetterLuckPopup();
-
-
-                document.getElementById(
-                    "options"
-                )
-                .querySelectorAll("button")
-                .forEach(btn => {
-
-                    btn.disabled = true;
-
-                });
-
-
-                document.getElementById(
-                    "nextButtonContainer"
-                ).classList.remove(
-                    "hidden"
-                );
-
-            }
-
-        },1000);
-
-}
-
-
-function endGame(){
-
-    clearInterval(timer);
-
-    clearTimeout(
-        previewTimeout
-    );
-
-
-    let audio =
-        document.getElementById(
-            "audio"
-        );
-
-
-    audio.pause();
-
-    audio.currentTime = 0;
-
-
-    document.getElementById("game")
-        .classList.add("hidden");
-
-
-    document.getElementById(
-        "warningLevel"
-    )
-    .classList.remove("hidden");
-
-
-    startWarningEffect();
-
-}
-
-
-function startHardLevel(){
-
-    stopWarningEffect();
-
-
-    document.getElementById(
-        "warningLevel"
-    )
-    .classList.add("hidden");
-
-
-    document.getElementById(
-        "posterLevel"
-    )
-    .classList.remove("hidden");
-
-
-    currentPoster = 0;
-
-    posterScore = 0;
-
-
-    clearInterval(posterTimer);
-
-    clearTimeout(bgmStopTimeout);
-
-
-    shuffleArray(moviePosters);
-
-
-    loadPoster();
-
-}
-
-
-function loadPoster(){
-
-    clearInterval(posterTimer);
-
-    clearTimeout(bgmStopTimeout);
-
-
-    let bgm =
-        document.getElementById(
-            "posterBgm"
-        );
-
-
-    bgm.pause();
-
-    bgm.currentTime = 0;
-
-
-    let posterMessage =
-        document.getElementById(
-            "posterAnswerMessage"
-        );
-
-
-    posterMessage.innerHTML = "";
-
-    posterMessage.classList.add(
-        "hidden"
-    );
-
-
-    document.getElementById(
-        "posterNextButtonContainer"
-    )
-    .classList.add("hidden");
-
-
-    if(
-        currentPoster >=
-        moviePosters.length
-    ){
-
-        finishPosterLevel();
-
-        return;
-
-    }
-
-
-    let poster =
-        moviePosters[currentPoster];
-
-
-    let img =
-        document.getElementById(
-            "moviePoster"
-        );
-
-
-    img.src =
-        poster.image;
-
-
-    bgm.src =
-        poster.bgm;
-
-
-    bgm.load();
-
-
-    bgm.onloadedmetadata =
-        function(){
-
-            let startPoint =
-                Number(
-                    poster.bgmStart
-                ) || 0;
-
-
-            if(
-                startPoint >=
-                bgm.duration
-            ){
-
-                startPoint = 0;
-
-            }
-
-
-            bgm.currentTime =
-                startPoint;
-
-
-            bgm.play()
-                .catch(() => {
-
-                    console.log(
-                        "BGM autoplay was blocked by the browser."
-                    );
-
-                });
-
-
-            bgmStopTimeout =
-                setTimeout(() => {
-
-                    bgm.pause();
-
-                    bgm.currentTime = 0;
-
-                },20000);
-
-        };
-
-
-    let options =
-        document.getElementById(
-            "posterOptions"
-        );
-
-
-    options.innerHTML = "";
-
-
-    let shuffledPosterOptions =
-        shuffleArray([
-            ...poster.options
-        ]);
-
-
-    shuffledPosterOptions.forEach(option => {
-
-        let btn =
-            document.createElement(
-                "button"
-            );
-
-
-        btn.innerText =
-            option;
-
-
-        btn.onclick =
-            function(){
-
-                clearInterval(
-                    posterTimer
-                );
-
-                clearTimeout(
-                    bgmStopTimeout
-                );
-
-
-                bgm.pause();
-
-                bgm.currentTime = 0;
-
-
-                options
-                    .querySelectorAll("button")
-                    .forEach(b => {
-
-                        b.disabled = true;
-
-                    });
-
-
-                if(
-                    option ===
-                    poster.answer
-                ){
-
-                    posterScore += 10;
-
-                    playCorrectSound();
-
-
-                    posterMessage.innerHTML = `
-
-                        <div class="correct-message">
-
-                            ✅ Your answer is correct!
-
-                        </div>
-
-                    `;
-
+            updateWaveformProgress(timeLeft, false);
+
+            replayBtn.disabled = true;
+
+            const allButtons = optDiv.querySelectorAll("button");
+            allButtons.forEach(b => {
+                b.disabled = true;
+                if(b.innerText === song.answer){
+                    b.classList.add("option-correct");
+                    b.innerHTML = `<span class="opt-badge correct-badge">✓</span> ${escapeHTML(song.answer)}`;
                 }
-
-                else{
-
-                    playWrongSound();
-
-                    showBetterLuckPosterPopup();
-
-
-                    posterMessage.innerHTML = `
-
-                        <div class="wrong-message">
-
-                            ❌ Your answer is wrong!
-
-                        </div>
-
-                        <div class="correct-answer">
-
-                            Correct Answer:
-                            ${poster.answer}
-
-                        </div>
-
-                    `;
-
-                }
-
-
-                posterMessage.classList.remove(
-                    "hidden"
-                );
-
-
-                document.getElementById(
-                    "posterNextButtonContainer"
-                )
-                .classList.remove(
-                    "hidden"
-                );
-
-            };
-
-
-        options.appendChild(btn);
-
-    });
-
-
-    posterTimeLeft = 20;
-
-
-    document.getElementById(
-        "posterTimer"
-    ).innerText =
-        "⏱️ Time Left: " +
-        posterTimeLeft;
-
-
-    posterTimer =
-        setInterval(() => {
-
-            posterTimeLeft--;
-
-
-            document.getElementById(
-                "posterTimer"
-            ).innerText =
-                "⏱️ Time Left: " +
-                posterTimeLeft;
-
-
-            if(
-                posterTimeLeft <= 0
-            ){
-
-                clearInterval(
-                    posterTimer
-                );
-
-                clearTimeout(
-                    bgmStopTimeout
-                );
-
-
-                bgm.pause();
-
-                bgm.currentTime = 0;
-
-
-                playWrongSound();
-
-                showBetterLuckPosterPopup();
-
-
-                posterMessage.innerHTML = `
-
-                    <div class="wrong-message">
-
-                        ⏰ Time's up!<br>
-
-                        ❌ Your answer is wrong!
-
-                    </div>
-
-                    <div class="correct-answer">
-
-                        Correct Answer:
-                        ${poster.answer}
-
-                    </div>
-
-                `;
-
-
-                posterMessage.classList.remove(
-                    "hidden"
-                );
-
-
-                options
-                    .querySelectorAll("button")
-                    .forEach(btn => {
-
-                        btn.disabled = true;
-
-                    });
-
-
-                document.getElementById(
-                    "posterNextButtonContainer"
-                )
-                .classList.remove(
-                    "hidden"
-                );
-
-            }
-
-        },1000);
-
-}
-
-
-
-function nextPoster(){
-
-    currentPoster++;
-
-    loadPoster();
-
-}
-
-
-
-async function saveFinalScore(finalScore){
-
-    if(!studentId){
-
-        console.error(
-            "Student ID missing. Score cannot be saved."
-        );
-
-        return false;
-
-    }
-
-
-    let age =
-        document.getElementById(
-            "age"
-        ).value;
-
-
-    try{
-
-        const response =
-            await fetch(
-                "/save-score",
-                {
-
-                    method:"POST",
-
-                    headers:{
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body:JSON.stringify({
-
-                        studentId:
-                            studentId,
-
-                        score:
-                            finalScore,
-
-                        age:
-                            age
-
-                    })
-
-                }
-            );
-
-
-        const data =
-            await response.json();
-
-
-        if(data.success){
-
-            console.log(
-                "✅ Score saved:",
-                data.participant
-            );
-
-
-            markQuizCompletedLocally();
-
-
-            return true;
-
-        }
-
-
-        else{
-
-            console.error(
-                "❌ Score save failed:",
-                data.message
-            );
-
-
-            return false;
-
-        }
-
-    }
-
-    catch(error){
-
-        console.error(
-            "❌ Save Score Error:",
-            error
-        );
-
-
-        return false;
-
-    }
-
-}
-
-
-
-async function finishPosterLevel(){
-
-    clearInterval(posterTimer);
-
-    clearTimeout(bgmStopTimeout);
-
-
-    let bgm =
-        document.getElementById(
-            "posterBgm"
-        );
-
-
-    bgm.pause();
-
-    bgm.currentTime = 0;
-
-
-    let totalScore =
-        score + posterScore;
-
-
-
-    const saved =
-        await saveFinalScore(
-            totalScore
-        );
-
-
-
-    if(saved){
-
-        markQuizCompletedLocally();
-
-    }
-
-    document.getElementById(
-        "posterLevel"
-    )
-    .classList.add("hidden");
-
-
-    document.getElementById(
-        "result"
-    )
-    .classList.remove("hidden");
-
-
-    document.getElementById(
-        "finalScore"
-    ).innerText =
-        "🏆 Your Final Score: " +
-        totalScore;
-
-
-    showWrongAnswers();
-
-
-    showLeaderboard();
-
-
-    let maxScore =
-        (TOTAL_QUESTIONS * 10) +
-        (moviePosters.length * 10);
-
-
-    if(totalScore === maxScore){
-
-        confetti({
-
-            particleCount:300,
-
-            spread:120
-
-        });
-
-    }
-
-
-
-}
-
-
-function showWrongAnswers(){
-
-    let box =
-        document.getElementById(
-            "wrongAnswers"
-        );
-
-
-    if(wrongAnswers.length === 0){
-
-        box.innerHTML =
-            "<p>🎉 Perfect! No wrong answers.</p>";
-
-        return;
-
-    }
-
-
-    let html =
-        "<h3>❌ Wrong Answers</h3>";
-
-
-    wrongAnswers.forEach(item => {
-
-        html += `
-
-            <p>
-
-                Question ${item.question}:
-
-                Correct = ${item.answer}
-
-                | Your Answer = ${item.selected}
-
-            </p>
-
-        `;
-
-    });
-
-
-    box.innerHTML =
-        html;
-
-}
-
-
-async function showLeaderboard(){
-
-    let list =
-        document.getElementById(
-            "leaderboardList"
-        );
-
-
-    list.innerHTML =
-        "Loading leaderboard...";
-
-
-    try{
-
-        const response =
-            await fetch(
-                "/leaderboard"
-            );
-
-
-        const data =
-            await response.json();
-
-
-        if(
-            !Array.isArray(data) ||
-            data.length === 0
-        ){
-
-            list.innerHTML =
-                "<p>No Scores Yet</p>";
-
-            return;
-
-        }
-
-
-        let html = "";
-
-
-        data.slice(0,10)
-            .forEach((p,i) => {
-
-                html += `
-
-                    <p>
-
-                        🏅 ${i + 1}.
-                        ${p.name} -
-
-                        <strong>
-                            ${p.score}
-                        </strong>
-
-                    </p>
-
-                `;
-
             });
 
+            if(option === song.answer){
+                score += 10;
+                playCorrectSound();
 
-        list.innerHTML =
-            html;
+                answerMessage.innerHTML = `
+                    <div class="correct-message">✅ Your answer is correct!</div>
+                `;
+            }else{
+                btn.classList.add("option-wrong");
+                btn.innerHTML = `<span class="opt-badge wrong-badge">✕</span> ${escapeHTML(option)}`;
 
-    }
+                playWrongSound();
 
-    catch(error){
+                wrongAnswers.push({
+                    question: current + 1,
+                    answer: song.answer,
+                    selected: option
+                });
 
-        console.error(
-            "Leaderboard Error:",
-            error
-        );
+                answerMessage.innerHTML = `
+                    <div class="wrong-message">❌ Your answer is wrong!</div>
+                    <div class="correct-answer">Correct Answer: ${escapeHTML(song.answer)}</div>
+                `;
 
+                showBetterLuckPopup();
+            }
 
-        list.innerHTML =
-            "<p>Unable to load leaderboard.</p>";
+            answerMessage.classList.remove("hidden");
+            updateScoreUI();
+            document.getElementById("nextButtonContainer").classList.remove("hidden");
+        };
 
-    }
+        optDiv.appendChild(btn);
+    });
 
+    timeLeft = 15;
+    updateWaveformProgress(timeLeft, true);
+    startTimer();
 }
 
-
-const FIRST_ADMIN_PASSWORD ="KING1558";
-
-const SECOND_ADMIN_PASSWORD ="PRINCE1558";
-
-
-function openPasswordPopup(){
-
-    document.getElementById(
-        "passwordPopup"
-    )
-    .classList.remove("hidden");
-
-
-    setTimeout(() => {
-
-        document.getElementById(
-            "adminPassword"
-        ).focus();
-
-    },50);
-
+function nextSong(){
+    current++;
+    loadSong();
 }
 
+function startTimer(){
+    clearInterval(timer);
+    updateTimerUI(timeLeft);
 
-function closePasswordPopup(){
+    timer = setInterval(() => {
+        timeLeft--;
+        updateTimerUI(timeLeft);
+        updateWaveformProgress(timeLeft, timeLeft > 0);
 
-    document.getElementById(
-        "passwordPopup"
-    )
-    .classList.add("hidden");
+        if(timeLeft <= 0){
+            clearInterval(timer);
+            clearTimeout(previewTimeout);
 
+            let audio = document.getElementById("audio");
+            audio.pause();
+            updateWaveformProgress(0, false);
 
-    document.getElementById(
-        "adminPassword"
-    ).value = "";
+            const song = songs[current];
 
-}
+            wrongAnswers.push({
+                question: current + 1,
+                answer: song.answer,
+                selected: "Time Out"
+            });
 
+            playWrongSound();
 
-function checkPassword(){
+            let answerMessage = document.getElementById("answerMessage");
+            answerMessage.innerHTML = `
+                <div class="wrong-message">⏰ Time's up! Your answer is wrong!</div>
+                <div class="correct-answer">Correct Answer: ${escapeHTML(song.answer)}</div>
+            `;
+            answerMessage.classList.remove("hidden");
 
-    let password =
-        document.getElementById(
-            "adminPassword"
-        ).value;
+            showBetterLuckPopup();
 
-
-    if(
-        password ===
-        FIRST_ADMIN_PASSWORD
-    ){
-
-        document.getElementById(
-            "adminPassword"
-        ).value = "";
-
-
-        document.getElementById(
-            "passwordTitle"
-        ).innerText =
-            "Enter Second Password 🔐";
-
-
-        document.getElementById(
-            "adminPassword"
-        ).placeholder =
-            "Enter Password";
-
-
-        document.getElementById(
-            "adminPassword"
-        ).focus();
-
-
-        document.getElementById(
-            "passwordButton"
-        ).innerText =
-            "Unlock Admin Panel";
-
-
-        document.getElementById(
-            "passwordPopup"
-        )
-        .setAttribute(
-            "data-second-password",
-            "true"
-        );
-
-
-        return;
-
-    }
-
-
-    if(
-
-        document.getElementById(
-            "passwordPopup"
-        )
-        .getAttribute(
-            "data-second-password"
-        ) === "true"
-
-        &&
-
-        password ===
-        SECOND_ADMIN_PASSWORD
-
-    ){
-
-        closePasswordPopup();
-
-
-        document.getElementById(
-            "passwordPopup"
-        )
-        .removeAttribute(
-            "data-second-password"
-        );
-
-
-        document.getElementById(
-            "passwordTitle"
-        ).innerText =
-            "Admin Login 🔐";
-
-
-        document.getElementById(
-            "adminPassword"
-        ).placeholder =
-            "Enter Password";
-
-
-        document.getElementById(
-            "passwordButton"
-        ).innerText =
-            "Login";
-
-
-        loginAdminServer();
-
-
-        return;
-
-    }
-
-
-    alert(
-        "Wrong Password ❌"
-    );
-
-}
-
-
-async function loginAdminServer(){
-
-    try{
-
-        const response =
-            await fetch(
-                "/admin-login",
-                {
-
-                    method:"POST",
-
-                    headers:{
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body:JSON.stringify({
-
-                        password:
-                            SECOND_ADMIN_PASSWORD
-
-                    })
-
+            document.getElementById("options").querySelectorAll("button").forEach(btn => {
+                btn.disabled = true;
+                if(btn.innerText === song.answer){
+                    btn.classList.add("option-correct");
+                    btn.innerHTML = `<span class="opt-badge correct-badge">✓</span> ${escapeHTML(song.answer)}`;
                 }
-            );
+            });
 
+            const replayBtn = document.querySelector("#replayContainer button");
+            if(replayBtn){
+                replayBtn.disabled = true;
+            }
 
-        const data =
-            await response.json();
+            document.getElementById("nextButtonContainer").classList.remove("hidden");
+        }
+    }, 1000);
+}
 
+function endGame(){
+    clearInterval(timer);
+    clearTimeout(previewTimeout);
 
-        if(!data.success){
+    let audio = document.getElementById("audio");
+    audio.pause();
+    audio.currentTime = 0;
 
-            alert(
-                data.message ||
-                "Admin Login Failed"
-            );
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("warningLevel").classList.remove("hidden");
+    startWarningEffect();
+}
 
-            return;
+function startHardLevel(){
+    stopWarningEffect();
 
+    document.getElementById("warningLevel").classList.add("hidden");
+    document.getElementById("posterLevel").classList.remove("hidden");
+
+    currentPoster = 0;
+    posterScore = 0;
+
+    clearInterval(posterTimer);
+    clearTimeout(bgmStopTimeout);
+
+    shuffleArray(moviePosters);
+    loadPoster();
+}
+
+function loadPoster(){
+    clearInterval(posterTimer);
+    clearTimeout(bgmStopTimeout);
+
+    let bgm = document.getElementById("posterBgm");
+    bgm.pause();
+    bgm.currentTime = 0;
+
+    let posterMessage = document.getElementById("posterAnswerMessage");
+    posterMessage.innerHTML = "";
+    posterMessage.classList.add("hidden");
+
+    document.getElementById("posterNextButtonContainer").classList.add("hidden");
+
+    if(currentPoster >= moviePosters.length){
+        finishPosterLevel();
+        return;
+    }
+
+    let poster = moviePosters[currentPoster];
+    let img = document.getElementById("moviePoster");
+    img.src = poster.image;
+
+    bgm.src = poster.bgm;
+    bgm.load();
+
+    bgm.onloadedmetadata = function(){
+        let startPoint = Number(poster.bgmStart) || 0;
+        if(startPoint >= bgm.duration){
+            startPoint = 0;
         }
 
+        bgm.currentTime = startPoint;
+        bgm.play().catch(() => {
+            console.log("BGM autoplay was blocked by the browser.");
+        });
+
+        bgmStopTimeout = setTimeout(() => {
+            bgm.pause();
+            bgm.currentTime = 0;
+        }, 20000);
+    };
+
+    let options = document.getElementById("posterOptions");
+    options.innerHTML = "";
+
+    let shuffledPosterOptions = shuffleArray([...poster.options]);
+
+    shuffledPosterOptions.forEach(option => {
+        let btn = document.createElement("button");
+        btn.innerText = option;
+
+        btn.onclick = function(){
+            clearInterval(posterTimer);
+            clearTimeout(bgmStopTimeout);
+
+            bgm.pause();
+            bgm.currentTime = 0;
+
+            options.querySelectorAll("button").forEach(b => {
+                b.disabled = true;
+                if(b.innerText === poster.answer){
+                    b.classList.add("option-correct");
+                    b.innerHTML = `<span class="opt-badge correct-badge">✓</span> ${escapeHTML(poster.answer)}`;
+                }
+            });
+
+            if(option === poster.answer){
+                posterScore += 10;
+                playCorrectSound();
+
+                posterMessage.innerHTML = `
+                    <div class="correct-message">✅ Your answer is correct!</div>
+                `;
+            }else{
+                btn.classList.add("option-wrong");
+                btn.innerHTML = `<span class="opt-badge wrong-badge">✕</span> ${escapeHTML(option)}`;
+
+                playWrongSound();
+                showBetterLuckPosterPopup();
+
+                posterMessage.innerHTML = `
+                    <div class="wrong-message">❌ Your answer is wrong!</div>
+                    <div class="correct-answer">Correct Answer: ${escapeHTML(poster.answer)}</div>
+                `;
+            }
+
+            posterMessage.classList.remove("hidden");
+            document.getElementById("posterNextButtonContainer").classList.remove("hidden");
+        };
+
+        options.appendChild(btn);
+    });
+
+    posterTimeLeft = 20;
+    document.getElementById("posterTimer").innerText = "⏱️ Time Left: " + posterTimeLeft + " Sec";
+
+    posterTimer = setInterval(() => {
+        posterTimeLeft--;
+        document.getElementById("posterTimer").innerText = "⏱️ Time Left: " + posterTimeLeft + " Sec";
+
+        if(posterTimeLeft <= 0){
+            clearInterval(posterTimer);
+            clearTimeout(bgmStopTimeout);
+
+            bgm.pause();
+            bgm.currentTime = 0;
+
+            playWrongSound();
+            showBetterLuckPosterPopup();
+
+            posterMessage.innerHTML = `
+                <div class="wrong-message">⏰ Time's up! Your answer is wrong!</div>
+                <div class="correct-answer">Correct Answer: ${escapeHTML(poster.answer)}</div>
+            `;
+            posterMessage.classList.remove("hidden");
+
+            options.querySelectorAll("button").forEach(btn => {
+                btn.disabled = true;
+                if(btn.innerText === poster.answer){
+                    btn.classList.add("option-correct");
+                    btn.innerHTML = `<span class="opt-badge correct-badge">✓</span> ${escapeHTML(poster.answer)}`;
+                }
+            });
+
+            document.getElementById("posterNextButtonContainer").classList.remove("hidden");
+        }
+    }, 1000);
+}
+
+function nextPoster(){
+    currentPoster++;
+    loadPoster();
+}
+
+async function saveFinalScore(finalScore){
+    if(!studentId){
+        console.error("ID missing. Score cannot be saved.");
+        return false;
+    }
+
+    let age = document.getElementById("age").value;
+
+    try{
+        const response = await fetch("/save-score", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                studentId: studentId,
+                score: finalScore,
+                age: age
+            })
+        });
+
+        const data = await response.json();
+
+        if(data.success){
+            console.log("✅ Score saved:", data.participant);
+            markQuizCompletedLocally();
+            return true;
+        }else{
+            console.error("❌ Score save failed:", data.message);
+            return false;
+        }
+    }catch(error){
+        console.error("❌ Save Score Error:", error);
+        return false;
+    }
+}
+
+async function finishPosterLevel(){
+    clearInterval(posterTimer);
+    clearTimeout(bgmStopTimeout);
+
+    let bgm = document.getElementById("posterBgm");
+    bgm.pause();
+    bgm.currentTime = 0;
+
+    let totalScore = score + posterScore;
+
+    const saved = await saveFinalScore(totalScore);
+    if(saved){
+        markQuizCompletedLocally();
+    }
+
+    document.getElementById("posterLevel").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("finalScore").innerText = "🏆 Your Final Score: " + totalScore;
+
+    showWrongAnswers();
+    showLeaderboard();
+
+    let maxScore = (TOTAL_QUESTIONS * 10) + (moviePosters.length * 10);
+    if(totalScore === maxScore){
+        confetti({ particleCount:300, spread:120 });
+    }
+}
+
+function showWrongAnswers(){
+    let box = document.getElementById("wrongAnswers");
+
+    if(wrongAnswers.length === 0){
+        box.innerHTML = "<p style='color:#36C995;font-weight:600;'>🎉 Perfect! No wrong answers.</p>";
+        return;
+    }
+
+    let html = "<h3>❌ Wrong Answers</h3>";
+
+    wrongAnswers.forEach(item => {
+        html += `
+            <p>
+                Question ${item.question}:
+                Correct = <strong style="color:#F1D18A;">${escapeHTML(item.answer)}</strong>
+                | Your Answer = <span style="color:#F16B75;">${escapeHTML(item.selected)}</span>
+            </p>
+        `;
+    });
+
+    box.innerHTML = html;
+}
+
+async function showLeaderboard(){
+    let list = document.getElementById("leaderboardList");
+    list.innerHTML = "Loading leaderboard...";
+
+    try{
+        const response = await fetch("/leaderboard");
+        const data = await response.json();
+
+        if(!Array.isArray(data) || data.length === 0){
+            list.innerHTML = "<p>No Scores Yet</p>";
+            return;
+        }
+
+        let html = "";
+        data.slice(0,10).forEach((p,i) => {
+            html += `
+                <p>
+                    🏅 ${i + 1}. ${escapeHTML(p.name)} - <strong>${p.score}</strong>
+                </p>
+            `;
+        });
+
+        list.innerHTML = html;
+    }catch(error){
+        console.error("Leaderboard Error:", error);
+        list.innerHTML = "<p>Unable to load leaderboard.</p>";
+    }
+}
+
+const FIRST_ADMIN_PASSWORD = "KING1558";
+const SECOND_ADMIN_PASSWORD = "PRINCE1558";
+
+function openPasswordPopup(){
+    document.getElementById("passwordPopup").classList.remove("hidden");
+    setTimeout(() => {
+        document.getElementById("adminPassword").focus();
+    }, 50);
+}
+
+function closePasswordPopup(){
+    const popup = document.getElementById("passwordPopup");
+    popup.classList.add("hidden");
+    popup.removeAttribute("data-second-password");
+    document.getElementById("passwordTitle").innerText = "Admin Login 🔐";
+    document.getElementById("passwordButton").innerText = "Login";
+    document.getElementById("adminPassword").value = "";
+}
+
+function checkPassword(){
+    let password = document.getElementById("adminPassword").value.trim();
+
+    if(password === FIRST_ADMIN_PASSWORD){
+        document.getElementById("adminPassword").value = "";
+        document.getElementById("passwordTitle").innerText = "Enter Second Password 🔐";
+        document.getElementById("adminPassword").placeholder = "Enter Password";
+        document.getElementById("adminPassword").focus();
+        document.getElementById("passwordButton").innerText = "Unlock Admin Panel";
+        document.getElementById("passwordPopup").setAttribute("data-second-password", "true");
+        return;
+    }
+
+    if(
+        document.getElementById("passwordPopup").getAttribute("data-second-password") === "true" &&
+        password === SECOND_ADMIN_PASSWORD
+    ){
+        closePasswordPopup();
+        loginAdminServer();
+        return;
+    }
+
+    alert("Wrong Password ❌");
+}
+
+async function loginAdminServer(){
+    try{
+        const response = await fetch("/admin-login", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ password: SECOND_ADMIN_PASSWORD })
+        });
+
+        const data = await response.json();
+
+        if(!data.success){
+            alert(data.message || "Admin Login Failed");
+            return;
+        }
 
         showAdminPanel();
-
+    }catch(error){
+        console.error("Admin Login Error:", error);
+        alert("Server connection error.");
     }
-
-    catch(error){
-
-        console.error(
-            "Admin Login Error:",
-            error
-        );
-
-
-        alert(
-            "Server connection error."
-        );
-
-    }
-
 }
 
 async function showAdminPanel(){
-
     let panel = document.getElementById("adminPanel");
 
     panel.innerHTML = `
-        <h3 style="color:gold">🛠 Admin Panel</h3>
+        <h3 style="color:var(--heading-gold)">🛠 Admin Panel</h3>
         <p>Loading participant data...</p>
     `;
 
     panel.classList.remove("hidden");
 
     try{
-
         const response = await fetch("/admin-participants");
 
         if(response.status === 401){
             panel.innerHTML = `
-                <h3 style="color:red">Admin Login Required</h3>
+                <h3 style="color:var(--wrong)">Admin Login Required</h3>
                 <button onclick="closePopup()">Close</button>
             `;
             return;
@@ -3074,24 +2318,18 @@ async function showAdminPanel(){
         const data = await response.json();
 
         panel.innerHTML = `
-            <h3 style="color:gold">🛠 Admin Panel</h3>
+            <h3 style="color:var(--heading-gold)">🛠 Admin Panel</h3>
             <p>👥 Total Registered: <strong>${data.length}</strong></p>
         `;
 
         if(data.length === 0){
-
             panel.innerHTML += "<p>No Data Yet</p>";
-
         }else{
-
             data.forEach((p) => {
-
                 let statusClass = "status-not-joined";
-
                 if(p.quizStatus === "Playing"){
                     statusClass = "status-playing";
                 }
-
                 if(p.quizStatus === "Completed"){
                     statusClass = "status-completed";
                 }
@@ -3100,47 +2338,23 @@ async function showAdminPanel(){
                     <div class="admin-status">
                         <div>
                             <strong>
-                                ${String(p.number).padStart(2,"0")}.
-                                ${escapeHTML(p.name)}
+                                ${String(p.number).padStart(2,"0")}. ${escapeHTML(p.name)}
                             </strong>
                         </div>
-
-                        <div>
-                            Role: ${escapeHTML(p.role || "student")}
-                        </div>
-
-                        <div>
-                            ID: ${escapeHTML(p.studentId)}
-                        </div>
-
-                        <div>
-                            College: ${escapeHTML(p.collegeName || "N/A")}
-                        </div>
-
-                        <div>
-                            Registration: ${p.registration ? "✅ Done" : "❌ Not Done"}
-                        </div>
-
-                        <div>
-                            Quiz Joined: ${p.quizJoined ? "✅ Yes" : "❌ No"}
-                        </div>
-
+                        <div>Role: ${escapeHTML(p.role || "student")}</div>
+                        <div>ID: ${escapeHTML(p.studentId)}</div>
+                        <div>College: ${escapeHTML(p.collegeName || "N/A")}</div>
+                        <div>Registration: ${p.registration ? "✅ Done" : "❌ Not Done"}</div>
+                        <div>Quiz Joined: ${p.quizJoined ? "✅ Yes" : "❌ No"}</div>
                         <div class="${statusClass}">
                             Quiz Status: <strong>${p.quizStatus || "Not Joined"}</strong>
                         </div>
-
-                        <div>
-                            Score: ${p.score === null ? "-" : p.score}
-                        </div>
-
-                        <button
-                            class="remove-btn"
-                            onclick="deleteParticipant('${escapeJS(p.studentId)}')">
+                        <div>Score: ${p.score === null ? "-" : p.score}</div>
+                        <button class="remove-btn" onclick="deleteParticipant('${escapeJS(p.studentId)}')">
                             ❌ Remove
                         </button>
                     </div>
                 `;
-
             });
 
             panel.innerHTML += `
@@ -3148,712 +2362,238 @@ async function showAdminPanel(){
                     <button onclick="grantAllUsersAccess()">
                         🔓 Give Access To All Users
                     </button>
-
                     <button onclick="openSingleUserAccess()">
                         👤 Select User & Give Access
                     </button>
                 </div>
-
             `;
-
         }
 
         panel.innerHTML += `
             <br>
             <button onclick="closePopup()">Close</button>
         `;
-
     }catch(error){
-
         console.error("Admin Panel Error:", error);
-
         panel.innerHTML = `
-            <h3 style="color:red">❌ Unable to load data</h3>
+            <h3 style="color:var(--wrong)">❌ Unable to load data</h3>
             <button onclick="closePopup()">Close</button>
         `;
-
     }
-
 }
-
-function escapeHTML(value){
-
-    return String(value)
-
-        .replace(/&/g,"&amp;")
-
-        .replace(/</g,"&lt;")
-
-        .replace(/>/g,"&gt;")
-
-        .replace(/"/g,"&quot;")
-
-        .replace(/'/g,"&#039;");
-
-}
-
-
-function escapeJS(value){
-
-    return String(value)
-
-        .replace(/\\/g,"\\\\")
-        .replace(/'/g,"\\'")
-        .replace(/"/g,'\\"')
-        .replace(/\n/g,"\\n")
-        .replace(/\r/g,"\\r");
-
-}
-
 
 async function deleteParticipant(studentId){
-
-    if(!confirm(
-        "Remove this participant?"
-    )){
-
+    if(!confirm("Remove this participant?")){
         return;
-
     }
-
 
     try{
-
-        const response =
-            await fetch(
-                "/delete-participant",
-                {
-
-                    method:"POST",
-
-                    headers:{
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body:JSON.stringify({
-
-                        studentId:
-                            studentId
-
-                    })
-
-                }
-            );
-
-
-        const data =
-            await response.json();
-
-
-        if(data.success){
-
-            alert(
-                "Participant Removed ✅"
-            );
-
-
-            showAdminPanel();
-
-        }
-
-        else{
-
-            alert(
-                data.message ||
-                "Unable to remove participant."
-            );
-
-        }
-
-    }
-
-    catch(error){
-
-        console.error(
-            "Delete Error:",
-            error
-        );
-
-
-        alert(
-            "Server connection error."
-        );
-
-    }
-
-}
-
-
-
-function closePopup(){
-
-    document.getElementById(
-        "adminPanel"
-    )
-    .classList.add("hidden");
-
-}
-
-
-document.addEventListener(
-    "keydown",
-    function(e){
-
-        if(
-            e.target.tagName === "INPUT" ||
-            e.target.tagName === "TEXTAREA"
-        ){
-
-            return;
-
-        }
-
-
-        if(
-            e.key.toLowerCase() === "z"
-        ){
-
-            openPasswordPopup();
-
-        }
-
-    }
-);
-
-
-let threeFingerStartX = 0;
-
-let threeFingerStartY = 0;
-
-let threeFingerSwipe = false;
-
-
-document.addEventListener(
-    "touchstart",
-    function(e){
-
-        if(e.touches.length !== 3){
-
-            threeFingerSwipe = false;
-
-            return;
-
-        }
-
-
-        threeFingerStartX =
-            e.touches[0].clientX;
-
-
-        threeFingerStartY =
-            e.touches[0].clientY;
-
-
-        threeFingerSwipe = true;
-
-    },
-    {
-        passive:true
-    }
-);
-
-
-document.addEventListener(
-    "touchend",
-    function(e){
-
-        if(!threeFingerSwipe){
-
-            return;
-
-        }
-
-
-        const endX =
-            e.changedTouches[0].clientX;
-
-
-        const endY =
-            e.changedTouches[0].clientY;
-
-
-        const distanceX =
-            threeFingerStartX - endX;
-
-
-        const distanceY =
-            Math.abs(
-                threeFingerStartY -
-                endY
-            );
-
-
-        if(
-            distanceX > 150 &&
-            distanceY < 120
-        ){
-
-            openPasswordPopup();
-
-        }
-
-
-        threeFingerSwipe = false;
-
-        threeFingerStartX = 0;
-
-        threeFingerStartY = 0;
-
-    },
-    {
-        passive:true
-    }
-);
-
-
-
-document.addEventListener(
-    "keyup",
-    function(e){
-
-        if(
-            e.key ===
-            "PrintScreen"
-        ){
-
-            document.body.style.visibility =
-                "hidden";
-
-
-            setTimeout(() => {
-
-                document.body.style.visibility =
-                    "visible";
-
-            },1200);
-
-        }
-
-    }
-);
-
-
-document.addEventListener(
-    "keydown",
-    function(e){
-
-        if(
-            e.key ===
-            "PrintScreen"
-        ){
-
-            e.preventDefault();
-
-        }
-
-
-        if(
-            e.shiftKey &&
-            e.metaKey &&
-            e.key.toLowerCase() === "s"
-        ){
-
-            e.preventDefault();
-
-        }
-
-
-        if(
-            e.ctrlKey &&
-            e.shiftKey &&
-            e.key.toLowerCase() === "s"
-        ){
-
-            e.preventDefault();
-
-        }
-
-    }
-);
-
-
-
-document.addEventListener(
-    "contextmenu",
-    function(e){
-
-        e.preventDefault();
-
-    }
-);
-
-
-document.addEventListener(
-    "dragstart",
-    function(e){
-
-        e.preventDefault();
-
-    }
-);
-
-
-
-document.addEventListener(
-    "selectstart",
-    function(e){
-
-        e.preventDefault();
-
-    }
-);
-
-
-function startWarningEffect(){
-
-    const warningScreen =
-        document.getElementById(
-            "warningLevel"
-        );
-
-
-    const warningSound =
-        document.getElementById(
-            "warningSound"
-        );
-
-
-    warningScreen.classList.add(
-        "red-alert"
-    );
-
-
-    warningSound.pause();
-
-    warningSound.currentTime = 0;
-
-    warningSound.volume = 0.7;
-
-
-    warningSound.play()
-
-        .then(() => {
-
-            console.log(
-                "✅ Warning MP3 playing"
-            );
-
-        })
-
-        .catch(error => {
-
-            console.error(
-                "❌ Warning MP3 could not play:",
-                error
-            );
-
-        });
-
-}
-
-
-function stopWarningEffect(){
-
-    const warningScreen =
-        document.getElementById(
-            "warningLevel"
-        );
-
-
-    const warningSound =
-        document.getElementById(
-            "warningSound"
-        );
-
-
-    warningScreen.classList.remove(
-        "red-alert"
-    );
-
-
-    warningSound.pause();
-
-    warningSound.currentTime = 0;
-
-}
-
-
-async function grantAllUsersAccess() {
-
-    const confirmAccess = confirm(
-        "Are you sure you want to give access to ALL users?"
-    );
-
-    if (!confirmAccess) {
-        return;
-    }
-
-    try {
-
-        const response = await fetch("/grant-all-access", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            }
+        const response = await fetch("/delete-participant", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ studentId: studentId })
         });
 
         const data = await response.json();
 
-        if (data.success) {
-
-            alert("✅ Access granted to ALL users.");
-
-        } else {
-
-            alert(
-                data.message ||
-                "❌ Could not grant access."
-            );
+        if(data.success){
+            alert("Participant Removed ✅");
+            showAdminPanel();
+        }else{
+            alert(data.message || "Unable to remove participant.");
         }
+    }catch(error){
+        console.error("Delete Error:", error);
+        alert("Server connection error.");
+    }
+}
 
-    } catch (error) {
+function closePopup(){
+    document.getElementById("adminPanel").classList.add("hidden");
+}
 
+document.addEventListener("keydown", function(e){
+    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA"){
+        return;
+    }
+    if(e.key.toLowerCase() === "z"){
+        openPasswordPopup();
+    }
+});
+
+let threeFingerStartX = 0;
+let threeFingerStartY = 0;
+let threeFingerSwipe = false;
+
+document.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 3){
+        threeFingerSwipe = false;
+        return;
+    }
+    threeFingerStartX = e.touches[0].clientX;
+    threeFingerStartY = e.touches[0].clientY;
+    threeFingerSwipe = true;
+}, { passive:true });
+
+document.addEventListener("touchend", function(e){
+    if(!threeFingerSwipe){
+        return;
+    }
+
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const distanceX = threeFingerStartX - endX;
+    const distanceY = Math.abs(threeFingerStartY - endY);
+
+    if(distanceX > 150 && distanceY < 120){
+        openPasswordPopup();
+    }
+
+    threeFingerSwipe = false;
+    threeFingerStartX = 0;
+    threeFingerStartY = 0;
+}, { passive:true });
+
+document.addEventListener("keyup", function(e){
+    if(e.key === "PrintScreen"){
+        document.body.style.visibility = "hidden";
+        setTimeout(() => {
+            document.body.style.visibility = "visible";
+        }, 1200);
+    }
+});
+
+document.addEventListener("keydown", function(e){
+    if(e.key === "PrintScreen"){
+        e.preventDefault();
+    }
+    if(e.shiftKey && e.metaKey && e.key.toLowerCase() === "s"){
+        e.preventDefault();
+    }
+    if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "s"){
+        e.preventDefault();
+    }
+});
+
+document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("dragstart", function(e){ e.preventDefault(); });
+document.addEventListener("selectstart", function(e){ e.preventDefault(); });
+
+function startWarningEffect(){
+    const warningScreen = document.getElementById("warningLevel");
+    const warningSound = document.getElementById("warningSound");
+
+    warningScreen.classList.add("red-alert");
+    warningSound.pause();
+    warningSound.currentTime = 0;
+    warningSound.volume = 0.7;
+
+    warningSound.play()
+        .then(() => console.log("✅ Warning MP3 playing"))
+        .catch(error => console.error("❌ Warning MP3 could not play:", error));
+}
+
+function stopWarningEffect(){
+    const warningScreen = document.getElementById("warningLevel");
+    const warningSound = document.getElementById("warningSound");
+
+    warningScreen.classList.remove("red-alert");
+    warningSound.pause();
+    warningSound.currentTime = 0;
+}
+
+async function grantAllUsersAccess(){
+    const confirmAccess = confirm("Are you sure you want to give access to ALL users?");
+    if(!confirmAccess){
+        return;
+    }
+
+    try{
+        const response = await fetch("/grant-all-access", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"}
+        });
+
+        const data = await response.json();
+
+        if(data.success){
+            alert("✅ Access granted to ALL users.");
+            showAdminPanel();
+        }else{
+            alert(data.message || "❌ Could not grant access.");
+        }
+    }catch(error){
         console.error(error);
-
         alert("❌ Server connection error.");
     }
 }
 
+async function openSingleUserAccess(){
+    const popup = document.getElementById("singleUserAccessPopup");
+    const select = document.getElementById("accessUserSelect");
 
-async function openSingleUserAccess() {
-
-    const popup =
-        document.getElementById(
-            "singleUserAccessPopup"
-        );
-
-    const select =
-        document.getElementById(
-            "accessUserSelect"
-        );
-
-    select.innerHTML =
-        '<option value="">Loading users...</option>';
-
+    select.innerHTML = '<option value="">Loading users...</option>';
     popup.classList.remove("hidden");
 
-    try {
-
-        const response = await fetch(
-            "/admin-participants"
-        );
-
+    try{
+        const response = await fetch("/admin-participants");
         const data = await response.json();
 
-        select.innerHTML =
-            '<option value="">Select a user</option>';
+        select.innerHTML = '<option value="">Select a user</option>';
 
-        
-        if (!Array.isArray(data) || data.length === 0) {
-
-            select.innerHTML =
-                '<option value="">No users found</option>';
-
+        if(!Array.isArray(data) || data.length === 0){
+            select.innerHTML = '<option value="">No users found</option>';
             return;
         }
 
         data.forEach(user => {
-
-            const option =
-                document.createElement("option");
-
+            const option = document.createElement("option");
             option.value = user.studentId;
-
-            option.textContent =
-                `${user.name} — ${user.studentId}`;
-
+            option.textContent = `${user.name} — ${user.studentId}`;
             select.appendChild(option);
-
         });
-
-    } catch (error) {
-
+    }catch(error){
         console.error(error);
-
-        select.innerHTML =
-            '<option value="">Server error</option>';
+        select.innerHTML = '<option value="">Server error</option>';
     }
 }
 
+async function giveSelectedUserAccess(){
+    const select = document.getElementById("accessUserSelect");
+    const selectedId = select.value;
 
-
-async function giveSelectedUserAccess() {
-
-    const select =
-        document.getElementById(
-            "accessUserSelect"
-        );
-
-    const studentId = select.value;
-
-    if (!studentId) {
-
+    if(!selectedId){
         alert("Please select a user.");
-
         return;
     }
 
-    try {
-
-        const response = await fetch(
-            "/grant-single-access",
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    studentId: studentId
-                })
-            }
-        );
+    try{
+        const response = await fetch("/grant-single-access", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ studentId: selectedId })
+        });
 
         const data = await response.json();
 
-
-        if (data.success) {
-
-            alert(
-                "✅ Access granted to selected user."
-            );
-
+        if(data.success){
+            alert("✅ Access granted to selected user.");
             closeSingleUserAccess();
             showAdminPanel();
-
+        }else{
+            alert(data.message || "❌ Could not grant access.");
         }
-        
-        else {
-
-            alert(
-                data.message ||
-                "❌ Could not grant access."
-            );
-        }
-
-    } catch (error) {
-
+    }catch(error){
         console.error(error);
-
         alert("❌ Server connection error.");
     }
 }
 
-
-
-function closeSingleUserAccess() {
-
-    document
-        .getElementById(
-            "singleUserAccessPopup"
-        )
-        .classList.add("hidden");
+function closeSingleUserAccess(){
+    document.getElementById("singleUserAccessPopup").classList.add("hidden");
 }
-async function submitFeedback() {
-    const name = document.getElementById("fbName").value.trim();
-    const email = document.getElementById("fbEmail").value.trim();
-    const rating = document.getElementById("fbRating").value;
-    const message = document.getElementById("fbMessage").value.trim();
-    const status = document.getElementById("feedbackStatus");
-    const btn = document.getElementById("fbSubmitBtn");
 
-    if (!name) {
-        status.style.color = "#ff4444";
-        status.innerText = "⚠️ Please enter your name.";
-        return;
-    }
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        status.style.color = "#ff4444";
-        status.innerText = "⚠️ Please enter a valid email address.";
-        return;
-    }
-
-    const emailPrefix = email.split("@")[0].toLowerCase().replace(/[^a-z]/g, "");
-    const rawParts = name.toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/).filter(Boolean);
-    const longParts = rawParts.filter(part => part.length >= 3);
-    const partsToCheck = longParts.length > 0 ? longParts : rawParts;
-    const isNameMatched = partsToCheck.some(part => emailPrefix.includes(part));
-
-    if (!isNameMatched) {
-        status.style.color = "#ff4444";
-        status.innerText = "❌ Email must match your name. Feedback not sent.";
-        return;
-    }
-
-    if (!rating && !message) {
-        status.style.color = "#ff4444";
-        status.innerText = "⚠️ Please select a rating or write your suggestion.";
-        return;
-    }
-
-    btn.disabled = true;
-    btn.innerText = "Sending...";
-    status.style.color = "gold";
-    status.innerText = "Sending your feedback...";
-
-    try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                access_key: "4cf9c9ee-6028-47b8-b41c-173f59994f23",
-                subject: "🎵 New Quiz Feedback - Guess The Song",
-                from_name: "Guess The Song Quiz",
-                replyto: email,
-                Name: name,
-                Participant_Email: email,
-                Student_ID: studentId || "N/A",
-                Rating: rating || "Not Selected",
-                Suggestion: message || "No message"
-            })
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-            status.style.color = "#00ff66";
-            status.innerText = "✅ Thank you! Your feedback has been sent.";
-            document.getElementById("fbName").value = "";
-            document.getElementById("fbEmail").value = "";
-            document.getElementById("fbRating").value = "";
-            document.getElementById("fbMessage").value = "";
-            btn.innerText = "Submitted ✅";
-        } else {
-            status.style.color = "#ff4444";
-            status.innerText = "❌ " + (data.message || "Could not send feedback. Try again.");
-            btn.disabled = false;
-            btn.innerText = "Submit Feedback";
-        }
-    } catch (error) {
-        status.style.color = "#ff4444";
-        status.innerText = "❌ Network error. Please try again.";
-        btn.disabled = false;
-        btn.innerText = "Submit Feedback";
-    }
-}
 </script>
 
-<footer class="site-footer">
-    <div class="footer-name">PRINCE BHEDA</div>
-    <div class="footer-copy">© 2026 Prince Bheda. All Rights Reserved.</div>
-</footer>
-
 </body>
-
 </html>
