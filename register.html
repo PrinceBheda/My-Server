@@ -2,435 +2,409 @@
 <html lang="en">
 
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Registration Form For Quiz</title>
 
-<style>
-
-body{
-    margin:0;
-    padding:0;
-    font-family:sans-serif;
-    background:linear-gradient(135deg,#121212,#1f1f1f,#2b2b2b);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
-}
-
-.login-box{
-    width:400px;
-    padding:40px;
-    background:rgba(0,0,0,0.5);
-    box-shadow:0 15px 25px rgba(0,0,0,0.6);
-    border-radius:10px;
-    box-sizing:border-box;
-}
-
-.login-box h2{
-    color:#fff;
-    text-align:center;
-    margin-bottom:35px;
-}
-
-.user-box{
-    position:relative;
-}
-
-.user-box input{
-    width:100%;
-    padding:10px 0;
-    color:#fff;
-    margin-bottom:30px;
-    border:none;
-    border-bottom:1px solid #fff;
-    background:transparent;
-    outline:none;
-    box-sizing:border-box;
-}
-
-.user-box label{
-    position:absolute;
-    top:0;
-    left:0;
-    color:#fff;
-    transition:.5s;
-}
-
-.user-box input:focus ~ label,
-.user-box input:valid ~ label{
-    top:-20px;
-    color:#03e9f4;
-    font-size:12px;
-}
-
-.submit-btn{
-
-    position:relative;
-
-    display:inline-block;
-
-    width:100%;
-
-    padding:12px;
-
-    color:#03e9f4;
-
-    font-size:16px;
-
-    text-transform:uppercase;
-
-    overflow:hidden;
-
-    transition:.5s;
-
-    letter-spacing:4px;
-
-    background:transparent;
-
-    border:none;
-
-    cursor:pointer;
-
-}
-
-.submit-btn:hover{
-
-    background:#03e9f4;
-
-    color:#fff;
-
-    border-radius:5px;
-
-    box-shadow:
-        0 0 5px #03e9f4,
-        0 0 25px #03e9f4,
-        0 0 50px #03e9f4,
-        0 0 100px #03e9f4;
-
-}
-
-.submit-btn span{
-
-    position:absolute;
-
-    display:block;
-
-}
-
-.submit-btn span:nth-child(1){
-
-    top:0;
-    left:-100%;
-    width:100%;
-    height:2px;
-
-    background:linear-gradient(
-        90deg,
-        transparent,
-        #03e9f4
-    );
-
-    animation:btn1 1s linear infinite;
-
-}
-
-@keyframes btn1{
-
-    0%{
-        left:-100%;
-    }
-
-    50%,100%{
-        left:100%;
-    }
-
-}
-
-.submit-btn span:nth-child(2){
-
-    top:-100%;
-    right:0;
-
-    width:2px;
-    height:100%;
-
-    background:linear-gradient(
-        180deg,
-        transparent,
-        #03e9f4
-    );
-
-    animation:btn2 1s linear infinite;
-
-    animation-delay:.25s;
-
-}
-
-@keyframes btn2{
-
-    0%{
-        top:-100%;
-    }
-
-    50%,100%{
-        top:100%;
-    }
-
-}
-
-.submit-btn span:nth-child(3){
-
-    bottom:0;
-    right:-100%;
-
-    width:100%;
-    height:2px;
-
-    background:linear-gradient(
-        270deg,
-        transparent,
-        #03e9f4
-    );
-
-    animation:btn3 1s linear infinite;
-
-    animation-delay:.5s;
-
-}
-
-@keyframes btn3{
-
-    0%{
-        right:-100%;
-    }
-
-    50%,100%{
-        right:100%;
-    }
-
-}
-
-.submit-btn span:nth-child(4){
-
-    bottom:-100%;
-    left:0;
-
-    width:2px;
-    height:100%;
-
-    background:linear-gradient(
-        360deg,
-        transparent,
-        #03e9f4
-    );
-
-    animation:btn4 1s linear infinite;
-
-    animation-delay:.75s;
-
-}
-
-@keyframes btn4{
-
-    0%{
-        bottom:-100%;
-    }
-
-    50%,100%{
-        bottom:100%;
-    }
-
-}
-
-
-.popup{
-
-    position:fixed;
-
-    top:50%;
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    background:#001a33;
-
-    padding:20px;
-
-    border:2px solid gold;
-
-    width:350px;
-
-    max-height:450px;
-
-    overflow:auto;
-
-    color:white;
-
-    z-index:10000;
-
-    border-radius:8px;
-
-}
-
-.hidden{
-    display:none;
-}
-
-.remove-btn{
-
-    background:red;
-
-    color:white;
-
-    border:none;
-
-    padding:5px 10px;
-
-    cursor:pointer;
-
-    border-radius:4px;
-
-    margin-top:5px;
-
-}
-
-</style>
-
 <link rel="icon" type="image/jpeg" href="Website Logo.jpg">
-    
-</head>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-deep-1: #07101B;
+    --bg-deep-2: #0D1A2B;
+    --bg-deep-3: #13253B;
+    --panel-bg: rgba(18, 33, 54, 0.82);
+    --input-bg: rgba(10, 20, 35, 0.78);
+    --btn-gold: #E8C477;
+    --heading-gold: #F1D18A;
+    --highlight-blue: #45BFE8;
+    --text-main: #F1F4FA;
+    --text-secondary: #A9B8CC;
+    --correct: #36C995;
+    --wrong: #F16B75;
+    --border-color: #344154;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 28px 16px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(232, 196, 119, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 14% 85%, rgba(232, 196, 119, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 45%, rgba(45, 92, 138, 0.25) 0%, transparent 58%),
+        linear-gradient(155deg, var(--bg-deep-1) 0%, var(--bg-deep-2) 52%, var(--bg-deep-3) 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Luxury Gold-Bordered Registration Card (Exact Photo Style) */
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px 32px 32px;
+    background: linear-gradient(180deg, rgba(24, 41, 66, 0.84) 0%, rgba(14, 26, 44, 0.90) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(232, 196, 119, 0.65);
+    border-radius: 18px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.58),
+        0 0 28px rgba(232, 196, 119, 0.12),
+        inset 0 1px 0 rgba(241, 209, 138, 0.28);
+    animation: cardFadeIn 0.45s ease;
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.music-icon {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 10px;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(241, 209, 138, 0.3));
+}
+
+.login-box h2 {
+    margin: 0 0 6px;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #FFF0C4 0%, #F1D18A 55%, #CFA04B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.form-subtitle {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    letter-spacing: 0.2px;
+}
+
+/* Form Fields (Top Label + Dark Rounded Input with Gold Accent) */
+.user-box {
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.user-box label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: 0.3px;
+}
+
+.user-box input,
+.user-box select {
+    width: 100%;
+    padding: 12px 14px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 14.5px;
+    color: var(--text-main);
+    background: var(--input-bg);
+    border: 1px solid rgba(110, 140, 178, 0.32);
+    border-bottom: 1.5px solid rgba(232, 196, 119, 0.52);
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.user-box input::placeholder {
+    color: rgba(169, 184, 204, 0.48);
+}
+
+.user-box select {
+    color-scheme: dark;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A9B8CC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    padding-right: 38px;
+}
+
+.user-box select option {
+    background: #101E31;
+    color: var(--text-main);
+}
+
+.user-box input:focus,
+.user-box select:focus {
+    border-color: var(--heading-gold);
+    border-bottom-color: var(--heading-gold);
+    background: rgba(12, 24, 42, 0.92);
+    box-shadow: 0 0 0 3px rgba(232, 196, 119, 0.16);
+}
+
+#guestNote {
+    color: var(--heading-gold);
+    background: rgba(232, 196, 119, 0.08);
+    border: 1px solid rgba(232, 196, 119, 0.28);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
+    line-height: 1.45;
+    margin: -6px 0 16px;
+    text-align: left;
+    display: none;
+}
+
+/* Golden REGISTER Button (Exact Photo Style) */
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px 20px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #0E1826;
+    background: linear-gradient(180deg, #F6DDA0 0%, #E8C477 55%, #D2A34C 100%);
+    border: 1px solid rgba(255, 240, 196, 0.78);
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow:
+        0 8px 22px rgba(232, 196, 119, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow:
+        0 0 22px rgba(232, 196, 119, 0.48),
+        0 10px 26px rgba(0, 0, 0, 0.38);
+}
+
+.submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* Matching Luxury Admin Panel Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(20, 35, 56, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    padding: 24px 20px;
+    border: 1.5px solid rgba(232, 196, 119, 0.6);
+    width: 92%;
+    max-width: 390px;
+    max-height: 82vh;
+    overflow-y: auto;
+    color: var(--text-main);
+    z-index: 10000;
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+
+.popup h3 {
+    margin-top: 0;
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--heading-gold);
+    text-align: center;
+}
+
+.admin-card {
+    padding: 12px;
+    margin: 10px 0;
+    background: rgba(10, 20, 35, 0.72);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.remove-btn {
+    background: rgba(241, 107, 117, 0.16);
+    color: var(--wrong);
+    border: 1px solid rgba(241, 107, 117, 0.5);
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.remove-btn:hover {
+    background: var(--wrong);
+    color: #0E1826;
+}
+
+.close-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 240, 196, 0.65);
+    background: linear-gradient(180deg, #F6DDA0 0%, #E8C477 100%);
+    color: #0E1826;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 28px 20px 24px;
+        border-radius: 15px;
+    }
+
+    .login-box h2 {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
 
 <body>
 
-
 <div class="login-box">
 
-    <h2>Registration</h2>
-
+    <div class="form-header">
+        <svg class="music-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 35V11L39 7V31" stroke="#F1D18A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 18L39 14" stroke="#E8C477" stroke-width="2.8" stroke-linecap="round"/>
+            <ellipse cx="13" cy="36" rx="5.5" ry="4" stroke="#F1D18A" stroke-width="3"/>
+            <ellipse cx="34" cy="32" rx="5.5" ry="4" stroke="#F1D18A" stroke-width="3"/>
+        </svg>
+        <h2>REGISTRATION</h2>
+        <p class="form-subtitle">Create your quiz participant account</p>
+    </div>
 
     <form onsubmit="registerUser(event)">
 
-
         <div class="user-box">
-
+            <label for="name">Name</label>
             <input
                 type="text"
                 name="name"
                 id="name"
+                placeholder="Enter your full name"
                 required
                 autocomplete="name"
             >
-
-            <label>Name</label>
-
         </div>
 
-
         <div class="user-box">
-            <select
-                  id="userRole"
-                    required
-                    onchange="handleRoleChange()"
-             style="width:100%; padding:10px 0; color:#fff; margin-bottom:30px; border:none; border-bottom:1px solid #fff; background:transparent; outline:none; font-size:16px; color-scheme:dark; cursor:pointer;"
->
-                <option value="" style="background:#1f1f1f; color:#fff;">--None--</option>
-                <option value="student" style="background:#1f1f1f; color:#fff;">Student</option>
-                <option value="teacher" style="background:#1f1f1f; color:#fff;">Teacher</option>
-                <option value="other" style="background:#1f1f1f; color:#fff;">Other / Guest</option>
+            <label for="userRole">Select Role</label>
+            <select id="userRole" required onchange="handleRoleChange()">
+                <option value="">-- Select Role --</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+                <option value="other">Other / Guest</option>
             </select>
-
-            <label style="top:-20px; color:#03e9f4; font-size:12px;">Select Role</label>
         </div>
 
         <div class="user-box" id="idBox" style="display:none;">
-                <input
-                    type="text"
-                    name="studentId"
-                    id="studentId"
-                    autocomplete="off"
-                >
-            <label id="idLabel">Student ID</label>
+            <label for="studentId" id="idLabel">Student ID</label>
+            <input
+                type="text"
+                name="studentId"
+                id="studentId"
+                placeholder="Enter your ID"
+                autocomplete="off"
+            >
         </div>
 
-        <p id="guestNote" style="color:gold; font-size:12px; display:none; margin-top:-20px; margin-bottom:25px; text-align:left;">
+        <p id="guestNote">
             ℹ️ Note: You have to enter 01 or 02 in the ID section.
         </p>
 
         <div class="user-box" id="collegeBox">
+            <label for="collegeName">College Name</label>
             <input
                 type="text"
                 name="collegeName"
                 id="collegeName"
+                placeholder="Enter your college name"
                 required
                 autocomplete="off"
             >
-            <label>College Name</label>
         </div>
 
         <div class="user-box">
-
+            <label for="mobile">Mobile Number</label>
             <input
                 type="tel"
                 name="mobile"
                 id="mobile"
+                placeholder="Enter mobile number"
                 required
                 autocomplete="tel"
             >
-
-            <label>Mobile Number</label>
-
         </div>
 
-             <div class="user-box">
-
+        <div class="user-box">
+            <label for="email">Email</label>
             <input
                 type="email"
                 name="email"
                 id="email"
+                placeholder="Enter email address"
                 required
                 autocomplete="email"
             >
-
-            <label>Email</label>
-
         </div>
 
-        <button
-            type="submit"
-            class="submit-btn"
-            id="registerButton"
-        >
-
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-
+        <button type="submit" class="submit-btn" id="registerButton">
             REGISTER
-
         </button>
-
 
     </form>
 
 </div>
 
-
-<div
-    id="adminPanel"
-    class="popup hidden"
-></div>
-
-
-
+<div id="adminPanel" class="popup hidden"></div>
 
 <script>
-
 
 async function loadNextGuestIds(){
     const guestNote = document.getElementById("guestNote");
@@ -465,6 +439,7 @@ function handleRoleChange(){
         idBox.style.display = "block";
         idInput.required = true;
         idLabel.innerText = "Student ID";
+        idInput.placeholder = "Enter Student ID";
         guestNote.style.display = "none";
         collegeBox.style.display = "block";
         collegeInput.required = true;
@@ -472,6 +447,7 @@ function handleRoleChange(){
         idBox.style.display = "block";
         idInput.required = true;
         idLabel.innerText = "Teacher ID";
+        idInput.placeholder = "Enter Teacher ID";
         guestNote.style.display = "none";
         collegeBox.style.display = "block";
         collegeInput.required = true;
@@ -479,6 +455,7 @@ function handleRoleChange(){
         idBox.style.display = "block";
         idInput.required = true;
         idLabel.innerText = "Guest ID (Loading...)";
+        idInput.placeholder = "Enter Guest ID (e.g. 01)";
         guestNote.innerText = "ℹ️ Note: Checking available ID...";
         guestNote.style.display = "block";
         collegeBox.style.display = "none";
@@ -498,562 +475,229 @@ function handleRoleChange(){
 handleRoleChange();
 
 async function registerUser(e){
-
     e.preventDefault();
 
+    let name = document.getElementById("name").value.trim();
+    let studentId = document.getElementById("studentId").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let role = document.getElementById("userRole").value;
 
-    let name =
-        document
-        .getElementById("name")
-        .value
-        .trim();
-
-
-    let studentId =
-        document
-        .getElementById("studentId")
-        .value
-        .trim();
-
-
-    let mobile =
-        document
-        .getElementById("mobile")
-        .value
-        .trim();
-
-
-    let email =
-        document
-        .getElementById("email")
-        .value
-        .trim();
-
-        let role = document.getElementById("userRole").value;
-
-            if(!role){
-            alert("Please select your Role ❌");
-            return;
-}
+    if(!role){
+        alert("Please select your Role ❌");
+        return;
+    }
 
     let collegeName = role === "other"
         ? "N/A"
         : document.getElementById("collegeName").value.trim();
 
-
-    if(
-        !name ||
-        !studentId ||
-        !mobile ||
-        !email
-    ){
-
-        alert(
-            "Please fill all fields ❌"
-        );
-
+    if(!name || !studentId || !mobile || !email){
+        alert("Please fill all fields ❌");
         return;
-
     }
+
     if(role !== "other" && !collegeName){
         alert("Please enter your College Name ❌");
         return;
     }
 
-    let button =
-        document.getElementById(
-            "registerButton"
-        );
-
-
+    let button = document.getElementById("registerButton");
     button.disabled = true;
-
-    button.style.opacity = "0.6";
-
-    button.innerText =
-        "REGISTERING...";
-
+    button.innerText = "REGISTERING...";
 
     try{
+        const response = await fetch("/register", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                role: role,
+                collegeName: collegeName,
+                name: name,
+                studentId: studentId,
+                mobile: mobile,
+                email: email
+            })
+        });
 
-
-        const response =
-            await fetch(
-                "/register",
-                {
-                    method:"POST",
-
-                    headers:{
-                        "Content-Type":
-                        "application/json"
-                    },
-
-                    body:JSON.stringify({
-
-                        role:role,
-                        collegeName:collegeName,
-
-                        name:name,
-
-                        studentId:studentId,
-
-                        mobile:mobile,
-
-                        email:email
-
-                    })
-                }
-            );
-
-
-        const data =
-            await response.json();
-
+        const data = await response.json();
 
         if(!data.success){
+            alert(data.message || "Registration Failed ❌");
 
-            alert(
-                data.message ||
-                "Registration Failed ❌"
-            );
-            
             if(role === "other"){
                 loadNextGuestIds();
             }
 
-
             button.disabled = false;
-
-            button.style.opacity = "1";
-
-            button.innerText =
-                "REGISTER";
-
+            button.innerText = "REGISTER";
             return;
-
         }
 
-        sessionStorage.setItem(
-            "studentId",
-            data.studentId
-        );
+        sessionStorage.setItem("studentId", data.studentId);
+        sessionStorage.setItem("studentName", name);
+        sessionStorage.setItem("currentParticipant", JSON.stringify({
+            studentId: data.studentId,
+            name: name,
+            mobile: mobile,
+            email: email
+        }));
 
-
-        sessionStorage.setItem(
-            "studentName",
-            name
-        );
-
-        sessionStorage.setItem(
-            "currentParticipant",
-            JSON.stringify({
-
-                studentId:data.studentId,
-
-                name:name,
-
-                mobile:mobile,
-
-                email:email
-
-            })
-        );
-
-        alert(
-            "Registered Successfully ✅"
-        );
-
-        window.location.href =
-            "/Song Quiz Main.html";
-
+        alert("Registered Successfully ✅");
+        window.location.href = "/Song Quiz Main.html";
 
     }catch(error){
-
-        console.error(
-            "Registration Error:",
-            error
-        );
-
-
-        alert(
-            "Server connection failed ❌\n\nPlease make sure the server is running."
-        );
-
+        console.error("Registration Error:", error);
+        alert("Server connection failed ❌\n\nPlease make sure the server is running.");
 
         button.disabled = false;
-
-        button.style.opacity = "1";
-
-        button.innerText =
-            "REGISTER";
-
+        button.innerText = "REGISTER";
     }
-
 }
 
+const ADMIN_PASSWORD = "PRINCE1558";
 
-
-const ADMIN_PASSWORD =
-    "PRINCE1558";
-
-document.addEventListener(
-    "keydown",
-    function(e){
-
-        /* Input ma type karta Z
-           thi admin open na thay */
-
-        if(
-            e.target.tagName === "INPUT" ||
-            e.target.tagName === "TEXTAREA"
-        ){
-
-            return;
-
-        }
-
-
-        if(
-            e.key.toLowerCase()
-            ===
-            "z"
-        ){
-
-            let password =
-                prompt(
-                    "Enter Admin Password 🔐"
-                );
-
-
-            if(
-                password
-                ===
-                ADMIN_PASSWORD
-            ){
-
-                showAdminPanel();
-
-            }else{
-
-                alert(
-                    "Wrong Password ❌"
-                );
-
-            }
-
-        }
-
+document.addEventListener("keydown", async function(e){
+    if(
+        e.target.tagName === "INPUT" ||
+        e.target.tagName === "TEXTAREA" ||
+        e.target.tagName === "SELECT"
+    ){
+        return;
     }
-);
+
+    if(e.key.toLowerCase() === "z"){
+        let password = prompt("Enter Admin Password 🔐");
+        if(password === null){
+            return;
+        }
+
+        if(password.trim() === ADMIN_PASSWORD){
+            try{
+                await fetch("/admin-login", {
+                    method:"POST",
+                    headers:{"Content-Type":"application/json"},
+                    body:JSON.stringify({ password: ADMIN_PASSWORD })
+                });
+            }catch(err){
+                console.error("Admin Login Error:", err);
+            }
+            showAdminPanel();
+        }else{
+            alert("Wrong Password ❌");
+        }
+    }
+});
 
 async function showAdminPanel(){
-
-    let panel =
-        document.getElementById(
-            "adminPanel"
-        );
-
-
-    panel.innerHTML =
-        "<h3 style='color:gold'>📋 Loading...</h3>";
-
-
-    panel.classList.remove(
-        "hidden"
-    );
-
+    let panel = document.getElementById("adminPanel");
+    panel.innerHTML = "<h3>📋 Loading...</h3>";
+    panel.classList.remove("hidden");
 
     try{
+        const response = await fetch("/admin-participants");
 
-        const response =
-            await fetch(
-                "/admin-participants"
-            );
-
-
-        if(
-            response.status === 401
-        ){
-
-            panel.innerHTML =
-                "<p>Admin Login Required ❌</p>";
-
+        if(response.status === 401){
+            panel.innerHTML = `
+                <h3 style="color:var(--wrong)">Admin Login Required ❌</h3>
+                <button class="close-btn" onclick="closeAdminPanel()">Close</button>
+            `;
             return;
-
         }
 
+        const users = await response.json();
 
-        const users =
-            await response.json();
+        panel.innerHTML = "<h3>📋 Registered Participants</h3>";
 
-
-        panel.innerHTML =
-            "<h3 style='color:gold'>📋 Registered Participants</h3>";
-
-
-        if(
-            users.length === 0
-        ){
-
-            panel.innerHTML +=
-                "<p>No Users Yet</p>";
-
+        if(users.length === 0){
+            panel.innerHTML += "<p style='text-align:center;color:var(--text-secondary)'>No Users Yet</p>";
         }else{
+            users.forEach((u, i) => {
+                let status;
 
-            users.forEach(
-                (u,i) => {
-
-
-                    let status;
-
-
-                    if(
-                        u.quizStatus
-                        ===
-                        "Completed"
-                    ){
-
-                        status =
-                            `<span style="color:#00ff66">
-                                🟢 Quiz Completed
-                                <br>
-                                🏆 Score: ${u.score ?? 0}
-                            </span>`;
-
-                    }
-
-                    else if(
-                        u.quizStatus
-                        ===
-                        "Playing"
-                    ){
-
-                        status =
-                            `<span style="color:#ffd700">
-                                🟡 Quiz Playing
-                            </span>`;
-
-                    }
-
-                    else{
-
-                        status =
-                            `<span style="color:#aaa">
-                                ⚪ Quiz Not Joined
-                            </span>`;
-
-                    }
-
-
-                    panel.innerHTML += `
-
-                        <div style="
-                            padding:10px 0;
-                            border-bottom:
-                            1px solid
-                            rgba(255,255,255,.2);
-                        ">
-
-                            <b>
-                                ${String(i + 1)
-                                    .padStart(2,"0")}
-                                .
-                                ${escapeHTML(u.name)}
-                            </b>
-
-                            <br>
-
-                            🎓 Student ID:
-                            ${escapeHTML(u.studentId)}
-
-                            <br>
-
-                            📱 ${escapeHTML(u.mobile)}
-
-                            <br>
-
-                            📧 ${escapeHTML(u.email)}
-
-                            <br><br>
-
-                            📝 Registration:
-                            <span style="color:#00ff66">
-                                ✅ Registered
-                            </span>
-
-                            <br>
-
-                            🎮 Quiz Joined:
-                            ${
-                                u.quizJoined
-                                ?
-                                '<span style="color:#00ff66">✅ Yes</span>'
-                                :
-                                '<span style="color:#aaa">❌ No</span>'
-                            }
-
-                            <br>
-
-                            📊 Status:
-                            <br>
-
-                            ${status}
-
-                            <br>
-
-                            <button
-                                class="remove-btn"
-                                onclick="removeUser('${escapeJS(u.studentId)}')"
-                            >
-                                ❌ Remove
-                            </button>
-
-                        </div>
-
-                    `;
-
+                if(u.quizStatus === "Completed"){
+                    status = `<span style="color:#36C995">🟢 Quiz Completed<br>🏆 Score: ${u.score ?? 0}</span>`;
+                }else if(u.quizStatus === "Playing"){
+                    status = `<span style="color:#F1D18A">🟡 Quiz Playing</span>`;
+                }else{
+                    status = `<span style="color:#A9B8CC">⚪ Quiz Not Joined</span>`;
                 }
-            );
 
+                panel.innerHTML += `
+                    <div class="admin-card">
+                        <b>${String(i + 1).padStart(2,"0")}. ${escapeHTML(u.name)}</b><br>
+                        👤 Role: ${escapeHTML(u.role || "student")}<br>
+                        🎓 ID: ${escapeHTML(u.studentId)}<br>
+                        🏫 College: ${escapeHTML(u.collegeName || "N/A")}<br>
+                        📱 ${escapeHTML(u.mobile)}<br>
+                        📧 ${escapeHTML(u.email)}<br><br>
+                        📝 Registration: <span style="color:#36C995">✅ Registered</span><br>
+                        🎮 Quiz Joined: ${u.quizJoined ? '<span style="color:#36C995">✅ Yes</span>' : '<span style="color:#A9B8CC">❌ No</span>'}<br>
+                        📊 Status:<br>${status}<br>
+                        <button class="remove-btn" onclick="removeUser('${escapeJS(u.studentId)}')">❌ Remove</button>
+                    </div>
+                `;
+            });
         }
 
-
-        panel.innerHTML += `
-
-            <br>
-
-            <button
-                onclick="closeAdminPanel()"
-                style="
-                    width:100%;
-                    padding:8px;
-                    cursor:pointer;
-                "
-            >
-                Close
-            </button>
-
-        `;
-
+        panel.innerHTML += `<button class="close-btn" onclick="closeAdminPanel()">Close</button>`;
 
     }catch(error){
-
-        console.error(
-            "Admin Error:",
-            error
-        );
-
-
-        panel.innerHTML =
-            "<p>Server connection failed ❌</p>";
-
+        console.error("Admin Error:", error);
+        panel.innerHTML = `
+            <p style="text-align:center;color:var(--wrong)">Server connection failed ❌</p>
+            <button class="close-btn" onclick="closeAdminPanel()">Close</button>
+        `;
     }
-
 }
 
 async function removeUser(studentId){
-
-    if(
-        !confirm(
-            "Remove this participant?"
-        )
-    ){
-
+    if(!confirm("Remove this participant?")){
         return;
-
     }
-
 
     try{
+        const response = await fetch("/delete-participant", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({ studentId: studentId })
+        });
 
-        const response =
-            await fetch(
-                "/delete-participant",
-                {
-                    method:"POST",
-
-                    headers:{
-                        "Content-Type":
-                        "application/json"
-                    },
-
-                    body:JSON.stringify({
-
-                        studentId:studentId
-
-                    })
-                }
-            );
-
-
-        const data =
-            await response.json();
-
+        const data = await response.json();
 
         if(data.success){
-
-            alert(
-                "Participant Removed ✅"
-            );
-
+            alert("Participant Removed ✅");
             showAdminPanel();
-
         }else{
-
-            alert(
-                data.message ||
-                "Remove Failed ❌"
-            );
-
+            alert(data.message || "Remove Failed ❌");
         }
-
     }catch(error){
-
-        console.error(
-            error
-        );
-
-        alert(
-            "Server connection failed ❌"
-        );
-
+        console.error(error);
+        alert("Server connection failed ❌");
     }
-
 }
 
 function closeAdminPanel(){
-
-    document
-        .getElementById("adminPanel")
-        .classList.add(
-            "hidden"
-        );
-
+    document.getElementById("adminPanel").classList.add("hidden");
 }
 
 function escapeHTML(value){
-
     return String(value ?? "")
         .replace(/&/g,"&amp;")
         .replace(/</g,"&lt;")
         .replace(/>/g,"&gt;")
         .replace(/"/g,"&quot;")
         .replace(/'/g,"&#039;");
-
 }
 
 function escapeJS(value){
-
     return String(value ?? "")
         .replace(/\\/g,"\\\\")
         .replace(/'/g,"\\'")
         .replace(/"/g,'\\"');
-
 }
 
 </script>
 
-
 </body>
-
 </html>
