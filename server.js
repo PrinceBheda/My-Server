@@ -825,6 +825,314 @@ app.post("/grant-single-access", requireAdmin, (req, res) => {
     });
 });
 
+const otpStore = new Map(); // email -> { otp, expiresAt }
+
+
+
+function generateSixDigitOtp() {
+
+return String(Math.floor(100000 + Math.random() * 900000));
+
+}
+
+
+
+async function sendBrevoEmail({ toEmail, toName, subject, htmlContent }) {
+
+const apiKey = process.env.BREVO_API_KEY;
+
+const senderEmail = process.env.OWNER_EMAIL;
+
+
+
+if (!apiKey || !senderEmail) {
+
+throw new Error("Missing BREVO_API_KEY or OWNER_EMAIL in environment variables");
+
+}
+
+
+
+const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+
+method: "POST",
+
+headers: {
+
+"accept": "application/json",
+
+"api-key": apiKey,
+
+"content-type": "application/json"
+
+},
+
+body: JSON.stringify({
+
+sender: {
+
+name: "Guess The Song Quiz",
+
+email: senderEmail
+
+},
+
+to: [
+
+{
+
+email: toEmail,
+
+name: toName || toEmail
+
+}
+
+],
+
+subject: subject,
+
+htmlContent: htmlContent
+
+})
+
+});
+
+
+
+if (!response.ok) {
+
+const errText = await response.text();
+
+throw new Error(`Brevo API error (${response.status}): ${errText}`);
+
+}
+
+
+
+return response.json();
+
+}
+
+
+
+app.post("/send-feedback-otp", async (req, res) => {
+
+try {
+
+const rawEmail = req.body && req.body.email ? String(req.body.email) : "";
+
+const email = rawEmail.trim().toLowerCase();
+
+const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+
+
+if (!emailRegex.test(email)) {
+
+return res.status(400).json({
+
+success: false,
+
+message: "Please enter a valid email address."
+
+});
+
+}
+
+
+
+const otp = generateSixDigitOtp();
+
+const expiresAt = Date.now() + 5 * 60 * 1000; // 5 minutes
+
+otpStore.set(email, { otp, expiresAt });
+
+
+
+await sendBrevoEmail({
+
+toEmail: email,
+
+subject: "Your Guess The Song Feedback OTP",
+
+htmlContent: `
+
+<div style="font-family: Arial, sans-serif; line-height: 1.5;">
+
+<h2>Guess The Song Quiz</h2>
+
+<p>Your 6-digit OTP for feedback verification is:</p>
+
+<p style="font-size: 24px; font-weight: bold; letter-spacing: 4px;">${otp}</p>
+
+<p>This OTP is valid for 5 minutes.</p>
+
+</div>
+
+`
+
+});
+
+
+
+return res.json({
+
+success: true,
+
+message: "OTP sent to your email. Please enter the 6-digit code below."
+
+});
+
+} catch (error) {
+
+console.error("Send Feedback OTP Error:", error);
+
+return res.status(500).json({
+
+success: false,
+
+message: "Failed to send OTP. Please try again."
+
+});
+
+}
+
+});
+
+
+
+app.post("/submit-feedback-with-otp", async (req, res) => {
+
+try {
+
+const { studentId, name, email, otp, rating, message } = req.body || {};
+
+const cleanEmail = String(email || "").trim().toLowerCase();
+
+const cleanOtp = String(otp || "").trim();
+
+const cleanName = String(name || "").trim();
+
+
+
+if (!cleanName || !cleanEmail || !/^[0-9]{6}$/.test(cleanOtp)) {
+
+return res.status(400).json({
+
+success: false,
+
+message: "Name, valid email, and 6-digit OTP are required."
+
+});
+
+}
+
+
+
+const record = otpStore.get(cleanEmail);
+
+if (!record) {
+
+return res.status(400).json({
+
+success: false,
+
+message: "OTP not found or already used. Please request a new OTP."
+
+});
+
+}
+
+
+
+if (Date.now() > record.expiresAt) {
+
+otpStore.delete(cleanEmail);
+
+return res.status(400).json({
+
+success: false,
+
+message: "OTP has expired. Please click Resend OTP."
+
+});
+
+}
+
+
+
+if (record.otp !== cleanOtp) {
+
+return res.status(400).json({
+
+success: false,
+
+message: "Invalid OTP. Please check your email and try again."
+
+});
+
+}
+
+
+
+otpStore.delete(cleanEmail);
+
+
+
+await sendBrevoEmail({
+
+toEmail: process.env.OWNER_EMAIL,
+
+subject: `New Verified Feedback - ${cleanName}`,
+
+htmlContent: `
+
+<div style="font-family: Arial, sans-serif; line-height: 1.5;">
+
+<h3>New Verified Quiz Feedback</h3>
+
+<p><strong>Player ID:</strong> ${String(studentId || "Unknown")}</p>
+
+<p><strong>Name:</strong> ${cleanName}</p>
+
+<p><strong>Email:</strong> ${cleanEmail}</p>
+
+<p><strong>Rating:</strong> ${String(rating || "Not Rated")}</p>
+
+<p><strong>Suggestions:</strong> ${String(message || "No message")}</p>
+
+</div>
+
+`
+
+});
+
+
+
+return res.json({
+
+success: true,
+
+message: "OTP verified and feedback submitted!"
+
+});
+
+} catch (error) {
+
+console.error("Submit Feedback Error:", error);
+
+return res.status(500).json({
+
+success: false,
+
+message: "Unable to submit feedback right now."
+
+});
+
+}
+
+});
+
 app.use(
     (req, res) => {
 
