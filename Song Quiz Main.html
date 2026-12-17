@@ -1429,6 +1429,11 @@ textarea:focus {
     <p style="color:#36C995;font-weight:bold;">
         ✅ Quiz completed successfully.
     </p>
+
+        <button type="button" class="close-site-button" onclick="logoutUser()" style="margin-top:12px;">
+        🚪 Logout
+        </button>
+
 </div>
 
 <!-- LEVEL TRANSITION WARNING SCREEN -->
@@ -3370,6 +3375,21 @@ async function submitVerifiedFeedback() {
         btn.innerText = "✅ Verify OTP & Submit";
     }
 }
+
+function logoutUser() {
+    clearInterval(timer);
+    clearInterval(posterTimer);
+    clearInterval(searchInterval);
+    clearInterval(matchSyncInterval);
+
+    sessionStorage.removeItem("studentId");
+    sessionStorage.removeItem("playMode");
+    sessionStorage.removeItem("teamDisplayName");
+
+    window.location.href = "/register.html";
+}
+
+
 </script>
 
 </body>
