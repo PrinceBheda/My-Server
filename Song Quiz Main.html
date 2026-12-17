@@ -4,8 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guess The Song Practice Website</title>
+<title>Guess The Song</title>
 
+<link rel="icon" type="image/jpeg" href="Website Logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,6 +51,10 @@ body {
     background-attachment: fixed;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+}
+
+body.in-battle {
+    padding-top: 96px;
 }
 
 /* Background faded decorative waveform */
@@ -97,7 +102,7 @@ body::before {
     pointer-events: none;
 }
 
-/* Top Brand Header (Same as Photo) */
+/* Top Brand Header */
 .brand-header {
     width: 100%;
     max-width: 720px;
@@ -257,7 +262,7 @@ p {
     line-height: 1.55;
 }
 
-/* Audio Waveform Box (Inside Game Card) */
+/* Audio Waveform Box */
 .waveform-card {
     width: 100%;
     padding: 20px 18px 14px;
@@ -401,7 +406,7 @@ button:disabled {
     opacity: 0.92;
 }
 
-/* 2x2 Options Grid (Same as Photo) */
+/* 2x2 Options Grid */
 #options,
 #posterOptions {
     display: grid;
@@ -432,7 +437,7 @@ button:disabled {
         inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-/* Correct Selected Button (Glowing Emerald Green like Photo) */
+/* Correct Selected Button */
 #options button.option-correct,
 #posterOptions button.option-correct {
     background: linear-gradient(180deg, rgba(46, 148, 122, 0.85) 0%, rgba(28, 108, 92, 0.92) 100%) !important;
@@ -444,7 +449,7 @@ button:disabled {
     opacity: 1 !important;
 }
 
-/* Wrong Selected Button (Glowing Red-Rose) */
+/* Wrong Selected Button */
 #options button.option-wrong,
 #posterOptions button.option-wrong {
     background: linear-gradient(180deg, rgba(168, 56, 68, 0.85) 0%, rgba(124, 36, 48, 0.92) 100%) !important;
@@ -478,7 +483,7 @@ button:disabled {
     color: #2B070C;
 }
 
-/* Replay Button (Compact Dark Outlined like Photo) */
+/* Replay Button */
 #replayContainer {
     margin: 4px auto 12px;
     min-height: 40px;
@@ -508,7 +513,7 @@ button:disabled {
     box-shadow: 0 0 14px rgba(69, 191, 232, 0.28) !important;
 }
 
-/* NEXT Button (Glowing Gold like Photo) */
+/* NEXT Button */
 .next-button {
     width: 152px !important;
     padding: 12px 24px !important;
@@ -943,7 +948,7 @@ textarea:focus {
     box-shadow: 0 0 20px rgba(241, 107, 117, 0.45);
 }
 
-/* Full-Width Bottom Bar (Exact Match to Photo) */
+/* Full-Width Bottom Bar */
 .bottom-bar {
     position: fixed;
     left: 0;
@@ -992,6 +997,180 @@ textarea:focus {
     font-size: 11.5px;
 }
 
+/* ===== ESPORTS LIVE VS HUD & MATCHMAKING LOBBY ===== */
+.esports-hud {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 94%;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(16, 28, 52, 0.94), rgba(9, 17, 34, 0.96));
+    border: 1.5px solid rgba(232, 196, 119, 0.65);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    z-index: 9990;
+}
+
+.hud-team {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+}
+
+.hud-team span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hud-team.left { text-align: left; }
+.hud-team.right { text-align: right; }
+
+.hud-score {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--heading-gold);
+}
+
+.hud-team.right .hud-score {
+    color: var(--highlight-blue);
+}
+
+.hud-center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.hud-mode-tag {
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #D4AF37, #F5DA8A);
+    color: #0A1124;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hud-round {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.lobby-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 22, 0.94);
+    backdrop-filter: blur(14px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99995;
+    padding: 20px;
+}
+
+.lobby-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px 24px;
+    border-radius: 18px;
+    background: linear-gradient(165deg, rgba(24, 41, 66, 0.95), rgba(12, 22, 40, 0.98));
+    border: 1.5px solid rgba(232, 196, 119, 0.72);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    text-align: center;
+}
+
+.lobby-spinner {
+    width: 52px;
+    height: 52px;
+    margin: 18px auto;
+    border: 4px solid rgba(232, 196, 119, 0.2);
+    border-top-color: var(--heading-gold);
+    border-radius: 50%;
+    animation: lobbySpin 0.9s linear infinite;
+}
+
+@keyframes lobbySpin {
+    to { transform: rotate(360deg); }
+}
+
+.vs-clash-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.vs-team-box {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 12px;
+    background: rgba(10, 20, 38, 0.85);
+    border: 1px solid rgba(232, 196, 119, 0.45);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    word-break: break-word;
+}
+
+.vs-team-box.opp {
+    border-color: rgba(69, 191, 232, 0.55);
+    color: #BAE6FD;
+}
+
+.vs-bolt {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--heading-gold);
+    text-shadow: 0 0 16px rgba(241, 209, 138, 0.7);
+}
+
+.battle-result-banner {
+    margin: 14px auto 20px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(14, 24, 44, 0.92);
+    border: 2px solid var(--btn-gold);
+    max-width: 480px;
+}
+
+.battle-result-banner.victory {
+    border-color: var(--correct);
+    box-shadow: 0 0 28px rgba(54, 201, 149, 0.35);
+}
+
+.battle-result-banner.defeat {
+    border-color: var(--wrong);
+    box-shadow: 0 0 28px rgba(241, 107, 117, 0.3);
+}
+
+.battle-title {
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 6px;
+}
+
+.battle-result-banner.victory .battle-title { color: var(--correct); }
+.battle-result-banner.defeat .battle-title { color: var(--wrong); }
+.battle-result-banner.draw .battle-title { color: var(--heading-gold); }
+
 .hidden {
     display: none !important;
 }
@@ -1000,6 +1179,28 @@ textarea:focus {
 @media (max-width: 640px) {
     body {
         padding: 18px 12px 104px;
+    }
+
+    body.in-battle {
+        padding-top: 88px;
+    }
+
+    .esports-hud {
+        padding: 8px 12px;
+        gap: 6px;
+    }
+
+    .hud-score {
+        font-size: 17px;
+    }
+
+    .hud-mode-tag {
+        font-size: 9.5px;
+        padding: 2px 8px;
+    }
+
+    .hud-round {
+        font-size: 10px;
     }
 
     .bg-wave-decor {
@@ -1059,10 +1260,52 @@ textarea:focus {
 
 <body>
 
+<!-- Live FF/BGMI Style Top VS Scoreboard -->
+<div id="esportsHud" class="esports-hud hidden">
+    <div class="hud-team left">
+        <span id="hudMyName">Your Team</span>
+        <span class="hud-score" id="hudMyScore">0</span>
+    </div>
+
+    <div class="hud-center">
+        <span class="hud-mode-tag" id="hudModeTag">SOLO 1v1</span>
+        <span class="hud-round" id="hudRoundText">ROUND 1 / 8</span>
+    </div>
+
+    <div class="hud-team right">
+        <span id="hudOppName">Opponent</span>
+        <span class="hud-score" id="hudOppScore">0</span>
+    </div>
+</div>
+
+<!-- Matchmaking Searching & Match Found VS Screen -->
+<div id="matchmakingOverlay" class="lobby-overlay hidden">
+    <div class="lobby-card" id="lobbySearchBox">
+        <span class="hud-mode-tag" id="lobbyModeBadge">SQUAD 4v4 PRO</span>
+        <h2 style="color:var(--heading-gold); margin:14px 0 6px;">MATCHMAKING...</h2>
+        <div class="lobby-spinner"></div>
+        <p id="lobbySearchText" style="color:#CBD5E1; font-size:14px;">Finding opponent...</p>
+        <p id="lobbyRulesNote" style="color:#94A3B8; font-size:12px; margin-top:6px;"></p>
+        <button type="button" class="close-site-button" style="width:auto; padding:9px 22px;" onclick="cancelMatchmaking()">
+            Cancel Search
+        </button>
+    </div>
+
+    <div class="lobby-card hidden" id="lobbyFoundBox">
+        <span class="hud-mode-tag" id="foundModeBadge">MATCH FOUND 🔥</span>
+        <div class="vs-clash-row">
+            <div class="vs-team-box" id="vsMyTeam">Team A</div>
+            <div class="vs-bolt">VS</div>
+            <div class="vs-team-box opp" id="vsOppTeam">Team B</div>
+        </div>
+        <p id="vsCountdownText" style="color:var(--heading-gold); font-weight:700; font-size:16px;">Battle starting in 3...</p>
+    </div>
+</div>
+
 <!-- Subtle Background Waveform Decoration -->
 <div class="bg-wave-decor" id="bgWaveDecor" aria-hidden="true"></div>
 
-<!-- Top Brand Header (Always Centered Above Card) -->
+<!-- Top Brand Header -->
 <header class="brand-header">
     <div class="brand-title-row">
         <svg class="brand-note-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1101,7 +1344,7 @@ textarea:focus {
     </button>
 </div>
 
-<!-- GAME SCREEN (LEVEL 1 - EXACT PHOTO LAYOUT) -->
+<!-- GAME SCREEN (LEVEL 1) -->
 <div class="container hidden" id="game">
     <h2>Listen Carefully... (15 Sec)</h2>
 
@@ -1129,7 +1372,9 @@ textarea:focus {
 
 <!-- RESULT SCREEN -->
 <div class="container hidden" id="result">
-    <h2 id="finalScore"></h2>
+    <div id="finalScore"></div>
+
+    <div id="battleResultBanner" class="battle-result-banner hidden"></div>
 
     <div id="wrongAnswers"></div>
 
@@ -1138,7 +1383,7 @@ textarea:focus {
         <div id="leaderboardList">Loading...</div>
     </div>
 
-<div class="feedback-box">
+    <div class="feedback-box">
         <h2>💬 Give Your Feedback</h2>
 
         <input type="text" id="fbName" placeholder="Your Name" required>
@@ -1180,7 +1425,7 @@ textarea:focus {
             ✅ Verify OTP &amp; Submit
         </button>
     </div>
-    
+
     <p style="color:#36C995;font-weight:bold;">
         ✅ Quiz completed successfully.
     </p>
@@ -1266,7 +1511,7 @@ textarea:focus {
         <h1>QUIZ COMPLETED!</h1>
         <h2>✅ Your attempt has been submitted</h2>
         <p>Your score has been successfully recorded.</p>
-        <p>You cannot start the quiz again with this ID.</p>
+        <p>You have already completed this quiz.</p>
         <p style="color:#A9B8CC;font-size:14px;">Thank you for participating 🎵</p>
         <button class="close-site-button" onclick="closeQuizPage()">🔒 Close Quiz</button>
     </div>
@@ -1286,12 +1531,35 @@ textarea:focus {
 
 <script>
 
-const TOTAL_QUESTIONS = 10;
+// ===== MODE CONFIGURATION (SOLO 4+4, DUO 3+3, SQUAD 2+2 HARDCORE) =====
+const MODE_CONFIG = {
+    SOLO:  { label: "SOLO 1v1",      songs: 4, posters: 4, hardOnly: false },
+    DUO:   { label: "DUO 2v2",       songs: 3, posters: 3, hardOnly: false },
+    SQUAD: { label: "SQUAD 4v4 PRO", songs: 2, posters: 2, hardOnly: true  }
+};
 
 const studentId = sessionStorage.getItem("studentId");
+const cleanStudentId = String(studentId || "").trim().toLowerCase();
+const playMode = (sessionStorage.getItem("playMode") || "SOLO").toUpperCase();
+const activeConfig = MODE_CONFIG[playMode] || MODE_CONFIG.SOLO;
+
+let myTeamName = sessionStorage.getItem("teamDisplayName") || "Your Team";
+let TOTAL_QUESTIONS = activeConfig.songs;
+let TOTAL_POSTERS = activeConfig.posters;
+
+let activeMatchId = null;
+let matchSongOrder = null;
+let matchPosterOrder = null;
+let opponentTeamName = "Opponent";
+let opponentScore = 0;
+let searchInterval = null;
+let matchSyncInterval = null;
+let searchCancelResolve = null;
+let battleConfettiFired = false;
+let isMatchSearchActive = false;
 
 const QUIZ_COMPLETED_KEY =
-    "guessTheSongQuizCompleted_" + String(studentId || "unknown");
+    "guessTheSongQuizCompleted_" + String(cleanStudentId || "unknown");
 
 /* Build Background Decorative Waves & Main Audio Waveform */
 const WAVE_PATTERN = [
@@ -1314,6 +1582,7 @@ function initWaveforms(){
     });
 
     const bgDecor = document.getElementById("bgWaveDecor");
+    bgDecor.innerHTML = "";
     const sideHeights = [18, 34, 52, 28, 74, 46, 90, 62, 38, 82, 50, 26, 66, 40, 22, 48, 30, 16];
 
     ["left", "right"].forEach(() => {
@@ -1354,7 +1623,7 @@ function updateWaveformProgress(secondsLeft, isPlaying){
 initWaveforms();
 
 function escapeHTML(value){
-    return String(value)
+    return String(value ?? "")
         .replace(/&/g,"&amp;")
         .replace(/</g,"&lt;")
         .replace(/>/g,"&gt;")
@@ -1363,7 +1632,7 @@ function escapeHTML(value){
 }
 
 function escapeJS(value){
-    return String(value)
+    return String(value ?? "")
         .replace(/\\/g,"\\\\")
         .replace(/'/g,"\\'")
         .replace(/"/g,'\\"')
@@ -1386,6 +1655,15 @@ function markQuizCompletedLocally(){
 }
 
 function showCompletionLock(){
+    isMatchSearchActive = false;
+    clearInterval(timer);
+    clearInterval(posterTimer);
+    clearInterval(searchInterval);
+    clearInterval(matchSyncInterval);
+
+    document.body.classList.remove("in-battle");
+    document.getElementById("esportsHud").classList.add("hidden");
+    document.getElementById("matchmakingOverlay").classList.add("hidden");
     document.getElementById("home").classList.add("hidden");
     document.getElementById("game").classList.add("hidden");
     document.getElementById("warningLevel").classList.add("hidden");
@@ -1405,12 +1683,7 @@ function closeQuizPage(){
 
 function showStudentInfo(){
     const info = document.getElementById("studentInfo");
-
-    if(studentId){
-        info.innerHTML = `Your ID: <span class="id-value">${escapeHTML(studentId)}</span>`;
-    }else{
-        info.innerHTML = `⚠️ <span class="id-value">ID not found</span>`;
-    }
+    info.innerHTML = `Mode: <span class="id-value">${escapeHTML(activeConfig.label)}</span>`;
 }
 
 showStudentInfo();
@@ -1543,7 +1816,8 @@ const songs = [
 {
     file:"RonaSherma.mp3",
     options:["Desi Kalakar","Rona Sherma","Ek Do Teen","Hawayein"],
-    answer:"Rona Sherma"
+    answer:"Rona Sherma",
+    hard:true
 },
 {
     file:"VaagyoReDhol.mp3",
@@ -1554,7 +1828,8 @@ const songs = [
     file:"NavlakhayLobadiyu.mp3",
     options:["Desi Kalakar","Rona Sherma","Navlakhay Lobadiyu","Hawayein"],
     answer:"Navlakhay Lobadiyu",
-    replay:true
+    replay:true,
+    hard:true
 },
 {
     file:"RamSiyaRam.mp3",
@@ -1565,19 +1840,22 @@ const songs = [
     file:"Khoya Hai.mp3",
     start:47,
     options:["Navlakhay Lobadiyu","Khoya Hai","Ek Do Teen","Hawayein"],
-    answer:"Khoya Hai"
+    answer:"Khoya Hai",
+    hard:true
 },
 {
     file:"Mahabharat.mp4",
     start:30,
     options:["Navlakhay Lobadiyu","Ram Siya Ram","Ek Do Teen","Mahabharat"],
-    answer:"Mahabharat"
+    answer:"Mahabharat",
+    hard:true
 },
 {
     file:"Mast Magan.mp3",
     start:36,
     options:["Shraddha Kapoor","Kruti Sanon","Arjit Singh","Shah Rukh Khan"],
-    answer:"Arjit Singh"
+    answer:"Arjit Singh",
+    hard:true
 },
 {
     file:"Ta Ra Ra.mp4",
@@ -1589,7 +1867,8 @@ const songs = [
     file:"Hud Hud Dabang.mp3",
     start:2,
     options:["Aditya Gadhvi","Prabhas","Salman Khan","Arjit Singh"],
-    answer:"Salman Khan"
+    answer:"Salman Khan",
+    hard:true
 }
 ];
 
@@ -1606,14 +1885,16 @@ const moviePosters = [
     bgm:"Bramayugam Movie BGM.mp4",
     bgmStart:1,
     options:["Pathaan","War","Bramayugam","Tumbbad"],
-    answer:"Bramayugam"
+    answer:"Bramayugam",
+    hard:true
 },
 {
     image:"KAITHI Movie Poster.jpg",
     bgm:"Kaithi Movie BGM.mp3",
     bgmStart:3,
     options:["Tamasha","Kaithi","Kahaani","Kabir Singh"],
-    answer:"Kaithi"
+    answer:"Kaithi",
+    hard:true
 },
 {
     image:"KANTARA Movie Poster.jpg",
@@ -1634,7 +1915,8 @@ const moviePosters = [
     bgm:"Kurup Movie BGM.mp3",
     bgmStart:0,
     options:["3 Idiots","Fighter","Chhaava","Kurup"],
-    answer:"Kurup"
+    answer:"Kurup",
+    hard:true
 },
 {
     image:"LEO Movie Poster.jpg",
@@ -1655,7 +1937,8 @@ const moviePosters = [
     bgm:"Maharaja Movie BGM.mp3",
     bgmStart:15,
     options:["Sita Raman","Maharaja","Adipurush","Bhool Bhulaiyaa"],
-    answer:"Maharaja"
+    answer:"Maharaja",
+    hard:true
 },
 {
     image:"SALAR Movie Poster.jpg",
@@ -1682,6 +1965,234 @@ let wrongAnswers = [];
 
 let correctSound = new Audio("Correct.mp3");
 let wrongSound = new Audio("Incorrect.mp3");
+
+// ===== ESPORTS MATCHMAKING ENGINE =====
+function getCurrentSong(){
+    return matchSongOrder ? songs[matchSongOrder[current]] : songs[current];
+}
+
+function getCurrentPoster(){
+    return matchPosterOrder ? moviePosters[matchPosterOrder[currentPoster]] : moviePosters[currentPoster];
+}
+
+function getPoolIndices(list, hardOnly){
+    if(hardOnly){
+        const hardIdx = list
+            .map((item, idx) => item.hard ? idx : -1)
+            .filter(idx => idx !== -1);
+        if(hardIdx.length >= 2) return hardIdx;
+    }
+    return list.map((_, idx) => idx);
+}
+
+function updateEsportsHud(roundLabel){
+    document.getElementById("hudMyName").innerText = myTeamName;
+    document.getElementById("hudMyScore").innerText = score + posterScore;
+    document.getElementById("hudOppName").innerText = opponentTeamName;
+    document.getElementById("hudOppScore").innerText = opponentScore;
+    document.getElementById("hudModeTag").innerText = activeConfig.label;
+    if(roundLabel){
+        document.getElementById("hudRoundText").innerText = roundLabel;
+    }
+}
+
+function findCompetitiveMatch(){
+    return new Promise((resolve) => {
+        searchCancelResolve = resolve;
+        isMatchSearchActive = true;
+        let matchLocked = false;
+
+        const overlay = document.getElementById("matchmakingOverlay");
+        const searchBox = document.getElementById("lobbySearchBox");
+        const foundBox = document.getElementById("lobbyFoundBox");
+
+        document.getElementById("lobbyModeBadge").innerText = activeConfig.label;
+        document.getElementById("lobbySearchText").innerText = `Searching for ${activeConfig.label} opponent...`;
+        document.getElementById("lobbyRulesNote").innerText = activeConfig.hardOnly
+            ? `🔥 HARDCORE: ${activeConfig.songs} Hard Songs + ${activeConfig.posters} Hard Posters (Total ${activeConfig.songs + activeConfig.posters})`
+            : `🎯 ${activeConfig.songs} Songs + ${activeConfig.posters} Posters (Total ${activeConfig.songs + activeConfig.posters})`;
+
+        searchBox.classList.remove("hidden");
+        foundBox.classList.add("hidden");
+        overlay.classList.remove("hidden");
+
+        const songPool = getPoolIndices(songs, activeConfig.hardOnly);
+        const posterPool = getPoolIndices(moviePosters, activeConfig.hardOnly);
+
+        const pollMatch = async () => {
+            if(!isMatchSearchActive || matchLocked) return;
+            try{
+                const res = await fetch("/find-match", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        studentId: cleanStudentId,
+                        teamName: myTeamName,
+                        mode: playMode,
+                        songPool,
+                        posterPool,
+                        songCount: activeConfig.songs,
+                        posterCount: activeConfig.posters
+                    })
+                });
+
+                const data = await res.json();
+
+                if(data.success && data.matched && isMatchSearchActive && !matchLocked){
+                    matchLocked = true;
+                    isMatchSearchActive = false;
+                    clearInterval(searchInterval);
+
+                    activeMatchId = data.match.matchId;
+                    matchSongOrder = data.match.songOrder;
+                    matchPosterOrder = data.match.posterOrder;
+                    TOTAL_QUESTIONS = matchSongOrder.length;
+                    TOTAL_POSTERS = matchPosterOrder.length;
+
+                    const opp = data.match.team1.studentId === cleanStudentId
+                        ? data.match.team2
+                        : data.match.team1;
+
+                    opponentTeamName = opp.teamName;
+                    opponentScore = opp.score;
+
+                    searchBox.classList.add("hidden");
+                    foundBox.classList.remove("hidden");
+                    document.getElementById("foundModeBadge").innerText = `${activeConfig.label} — MATCH FOUND 🔥`;
+                    document.getElementById("vsMyTeam").innerText = myTeamName;
+                    document.getElementById("vsOppTeam").innerText = opponentTeamName;
+
+                    let sec = 3;
+                    document.getElementById("vsCountdownText").innerText = `Battle starting in ${sec}...`;
+
+                    const cd = setInterval(() => {
+                        sec--;
+                        if(sec > 0){
+                            document.getElementById("vsCountdownText").innerText = `Battle starting in ${sec}...`;
+                        }else{
+                            clearInterval(cd);
+                            overlay.classList.add("hidden");
+                            document.body.classList.add("in-battle");
+                            document.getElementById("esportsHud").classList.remove("hidden");
+                            updateEsportsHud(`SONG 1/${TOTAL_QUESTIONS} • R1/${TOTAL_QUESTIONS + TOTAL_POSTERS}`);
+                            startMatchLiveSync();
+                            resolve(true);
+                        }
+                    }, 1000);
+                }
+            }catch(err){
+                console.error("Matchmaking error:", err);
+            }
+        };
+
+        pollMatch();
+        searchInterval = setInterval(pollMatch, 2000);
+    });
+}
+
+async function cancelMatchmaking(){
+    isMatchSearchActive = false;
+    clearInterval(searchInterval);
+    document.getElementById("matchmakingOverlay").classList.add("hidden");
+    try{
+        await fetch("/cancel-match", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ studentId: cleanStudentId, mode: playMode })
+        });
+    }catch(err){}
+    if(searchCancelResolve){
+        const resFn = searchCancelResolve;
+        searchCancelResolve = null;
+        resFn(false);
+    }
+}
+
+function startMatchLiveSync(){
+    clearInterval(matchSyncInterval);
+    matchSyncInterval = setInterval(async () => {
+        if(!activeMatchId) return;
+        try{
+            const res = await fetch("/match-status/" + encodeURIComponent(activeMatchId));
+            const data = await res.json();
+            if(data.success && data.match){
+                const opp = data.match.team1.studentId === cleanStudentId
+                    ? data.match.team2
+                    : data.match.team1;
+
+                opponentTeamName = opp.teamName;
+                opponentScore = opp.score;
+                updateEsportsHud();
+
+                if(!document.getElementById("result").classList.contains("hidden")){
+                    renderBattleOutcome(score + posterScore, opp.score, opp.finished);
+                    if(opp.finished){
+                        clearInterval(matchSyncInterval);
+                    }
+                }
+            }
+        }catch(err){}
+    }, 2000);
+}
+
+async function pushLiveMatchScore(isFinished = false){
+    updateEsportsHud();
+    if(!activeMatchId) return null;
+    try{
+        const res = await fetch("/update-match-score", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                matchId: activeMatchId,
+                studentId: cleanStudentId,
+                score: score + posterScore,
+                finished: isFinished
+            })
+        });
+        const data = await res.json();
+        return data.success ? data.match : null;
+    }catch(err){
+        return null;
+    }
+}
+
+function renderBattleOutcome(myTotal, oppTotal, oppFinished){
+    const banner = document.getElementById("battleResultBanner");
+    banner.classList.remove("hidden", "victory", "defeat", "draw");
+
+    if(!oppFinished){
+        banner.classList.add("draw");
+        banner.innerHTML = `
+            <div class="battle-title">⏳ WAITING FOR OPPONENT</div>
+            <p style="margin:0; color:#CBD5E1;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+        `;
+        return;
+    }
+
+    if(myTotal > oppTotal){
+        banner.classList.add("victory");
+        banner.innerHTML = `
+            <div class="battle-title">🏆 VICTORY!</div>
+            <p style="margin:0; color:#E2E8F0;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+        `;
+        if(!battleConfettiFired){
+            battleConfettiFired = true;
+            confetti({ particleCount: 180, spread: 100 });
+        }
+    }else if(myTotal < oppTotal){
+        banner.classList.add("defeat");
+        banner.innerHTML = `
+            <div class="battle-title">💀 DEFEAT</div>
+            <p style="margin:0; color:#E2E8F0;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+        `;
+    }else{
+        banner.classList.add("draw");
+        banner.innerHTML = `
+            <div class="battle-title">🤝 MATCH DRAW</div>
+            <p style="margin:0; color:#E2E8F0;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+        `;
+    }
+}
 
 function playCorrectSound(){
     correctSound.pause();
@@ -1723,7 +2234,7 @@ function updateTimerUI(sec){
 
 async function joinQuiz(){
     if(!studentId){
-        alert("ID not found.\nPlease register first.");
+        alert("Please register first.");
         window.location.href = "/register.html";
         return false;
     }
@@ -1772,7 +2283,7 @@ async function startGame(){
     }
 
     if(!studentId){
-        alert("ID not found.\nPlease register first.");
+        alert("Please register first.");
         window.location.href = "/register.html";
         return;
     }
@@ -1782,17 +2293,28 @@ async function startGame(){
         return;
     }
 
-    document.getElementById("home").classList.add("hidden");
-    document.getElementById("game").classList.remove("hidden");
+    if(!sessionStorage.getItem("teamDisplayName") && name){
+        myTeamName = playMode === "SQUAD" ? `${name}'s Squad` : name;
+    }
 
     current = 0;
     score = 0;
+    currentPoster = 0;
+    posterScore = 0;
     wrongAnswers = [];
+    battleConfettiFired = false;
+
+    const matched = await findCompetitiveMatch();
+    if(!matched){
+        return;
+    }
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
 
     clearInterval(timer);
     clearTimeout(previewTimeout);
 
-    shuffleArray(songs);
     loadSong();
 }
 
@@ -1802,8 +2324,10 @@ function loadSong(){
         return;
     }
 
-    let song = songs[current];
+    let song = getCurrentSong();
     let audio = document.getElementById("audio");
+
+    updateEsportsHud(`SONG ${current + 1}/${TOTAL_QUESTIONS} • R${current + 1}/${TOTAL_QUESTIONS + TOTAL_POSTERS}`);
 
     clearInterval(timer);
     clearTimeout(previewTimeout);
@@ -1815,7 +2339,7 @@ function loadSong(){
     audio.load();
 
     audio.onloadedmetadata = () => {
-        if(startPoint >= audio.duration){
+        if(Number.isFinite(audio.duration) && startPoint >= audio.duration){
             startPoint = 0;
         }
 
@@ -1881,6 +2405,7 @@ function loadSong(){
             if(option === song.answer){
                 score += 10;
                 playCorrectSound();
+                pushLiveMatchScore(false);
 
                 answerMessage.innerHTML = `
                     <div class="correct-message">✅ Your answer is correct!</div>
@@ -1892,7 +2417,7 @@ function loadSong(){
                 playWrongSound();
 
                 wrongAnswers.push({
-                    question: current + 1,
+                    question: `Song ${current + 1}`,
                     answer: song.answer,
                     selected: option
                 });
@@ -1940,10 +2465,10 @@ function startTimer(){
             audio.pause();
             updateWaveformProgress(0, false);
 
-            const song = songs[current];
+            const song = getCurrentSong();
 
             wrongAnswers.push({
-                question: current + 1,
+                question: `Song ${current + 1}`,
                 answer: song.answer,
                 selected: "Time Out"
             });
@@ -2002,7 +2527,6 @@ function startHardLevel(){
     clearInterval(posterTimer);
     clearTimeout(bgmStopTimeout);
 
-    shuffleArray(moviePosters);
     loadPoster();
 }
 
@@ -2020,12 +2544,14 @@ function loadPoster(){
 
     document.getElementById("posterNextButtonContainer").classList.add("hidden");
 
-    if(currentPoster >= moviePosters.length){
+    if(currentPoster >= TOTAL_POSTERS){
         finishPosterLevel();
         return;
     }
 
-    let poster = moviePosters[currentPoster];
+    let poster = getCurrentPoster();
+    updateEsportsHud(`POSTER ${currentPoster + 1}/${TOTAL_POSTERS} • R${TOTAL_QUESTIONS + currentPoster + 1}/${TOTAL_QUESTIONS + TOTAL_POSTERS}`);
+
     let img = document.getElementById("moviePoster");
     img.src = poster.image;
 
@@ -2034,7 +2560,7 @@ function loadPoster(){
 
     bgm.onloadedmetadata = function(){
         let startPoint = Number(poster.bgmStart) || 0;
-        if(startPoint >= bgm.duration){
+        if(Number.isFinite(bgm.duration) && startPoint >= bgm.duration){
             startPoint = 0;
         }
 
@@ -2076,6 +2602,7 @@ function loadPoster(){
             if(option === poster.answer){
                 posterScore += 10;
                 playCorrectSound();
+                pushLiveMatchScore(false);
 
                 posterMessage.innerHTML = `
                     <div class="correct-message">✅ Your answer is correct!</div>
@@ -2086,6 +2613,12 @@ function loadPoster(){
 
                 playWrongSound();
                 showBetterLuckPosterPopup();
+
+                wrongAnswers.push({
+                    question: `Poster ${currentPoster + 1}`,
+                    answer: poster.answer,
+                    selected: option
+                });
 
                 posterMessage.innerHTML = `
                     <div class="wrong-message">❌ Your answer is wrong!</div>
@@ -2116,6 +2649,12 @@ function loadPoster(){
 
             playWrongSound();
             showBetterLuckPosterPopup();
+
+            wrongAnswers.push({
+                question: `Poster ${currentPoster + 1}`,
+                answer: poster.answer,
+                selected: "Time Out"
+            });
 
             posterMessage.innerHTML = `
                 <div class="wrong-message">⏰ Time's up! Your answer is wrong!</div>
@@ -2185,22 +2724,75 @@ async function finishPosterLevel(){
     bgm.currentTime = 0;
 
     let totalScore = score + posterScore;
+    let totalQuestions = TOTAL_QUESTIONS + TOTAL_POSTERS;
+    let maxSongScore = TOTAL_QUESTIONS * 10;
+    let maxPosterScore = TOTAL_POSTERS * 10;
+    let maxScore = maxSongScore + maxPosterScore;
+
+    let correctSongs = score / 10;
+    let correctPosters = posterScore / 10;
+    let totalCorrect = correctSongs + correctPosters;
 
     const saved = await saveFinalScore(totalScore);
     if(saved){
         markQuizCompletedLocally();
     }
 
+    const latestMatch = await pushLiveMatchScore(true);
+
     document.getElementById("posterLevel").classList.add("hidden");
     document.getElementById("result").classList.remove("hidden");
+    updateEsportsHud("MATCH FINISHED");
 
-    document.getElementById("finalScore").innerText = "🏆 Your Final Score: " + totalScore;
+    document.getElementById("finalScore").innerHTML = `
+        <div style="
+            background: rgba(15, 28, 52, 0.85);
+            border: 1.5px solid rgba(232, 196, 119, 0.65);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin: 6px auto 14px;
+            max-width: 480px;
+            font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+        ">
+            <div style="font-size:12px; color:#45BFE8; letter-spacing:1.2px; font-weight:700; margin-bottom:6px;">
+                🎮 MODE: ${escapeHTML(activeConfig.label)}
+            </div>
+            <div style="font-size:24px; font-weight:700; color:#F1D18A; margin-bottom:6px;">
+                🏆 Score: ${totalScore} / ${maxScore} Points
+            </div>
+            <div style="font-size:15px; color:#36C995; font-weight:600; margin-bottom:10px;">
+                ✅ ${totalCorrect} / ${totalQuestions} Questions Correct
+            </div>
+            <div style="font-size:13px; color:#CBD5E1; border-top:1px solid rgba(148,163,184,0.25); padding-top:10px;">
+                🎵 Songs: <b style="color:#F1D18A;">${score} / ${maxSongScore}</b> (${correctSongs}/${TOTAL_QUESTIONS})
+                &nbsp;|&nbsp;
+                🎬 Posters: <b style="color:#F1D18A;">${posterScore} / ${maxPosterScore}</b> (${correctPosters}/${TOTAL_POSTERS})
+            </div>
+        </div>
+    `;
+
+    if(activeMatchId){
+        let oppFinished = false;
+        if(latestMatch){
+            const opp = latestMatch.team1.studentId === cleanStudentId
+                ? latestMatch.team2
+                : latestMatch.team1;
+            opponentTeamName = opp.teamName;
+            opponentScore = opp.score;
+            oppFinished = opp.finished === true;
+            updateEsportsHud("MATCH FINISHED");
+        }
+        renderBattleOutcome(totalScore, opponentScore, oppFinished);
+        if(oppFinished){
+            clearInterval(matchSyncInterval);
+        }
+    }
 
     showWrongAnswers();
     showLeaderboard();
 
-    let maxScore = (TOTAL_QUESTIONS * 10) + (moviePosters.length * 10);
-    if(totalScore === maxScore){
+    if(totalScore === maxScore && !battleConfettiFired){
+        battleConfettiFired = true;
         confetti({ particleCount:300, spread:120 });
     }
 }
@@ -2218,7 +2810,7 @@ function showWrongAnswers(){
     wrongAnswers.forEach(item => {
         html += `
             <p>
-                Question ${item.question}:
+                ${escapeHTML(item.question)}:
                 Correct = <strong style="color:#F1D18A;">${escapeHTML(item.answer)}</strong>
                 | Your Answer = <span style="color:#F16B75;">${escapeHTML(item.selected)}</span>
             </p>
@@ -2275,6 +2867,12 @@ function closePasswordPopup(){
     document.getElementById("passwordButton").innerText = "Login";
     document.getElementById("adminPassword").value = "";
 }
+
+document.getElementById("adminPassword").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        checkPassword();
+    }
+});
 
 function checkPassword(){
     let password = document.getElementById("adminPassword").value.trim();
@@ -2370,9 +2968,8 @@ async function showAdminPanel(){
                                 ${String(p.number).padStart(2,"0")}. ${escapeHTML(p.name)}
                             </strong>
                         </div>
-                        <div>Role: ${escapeHTML(p.role || "student")}</div>
-                        <div>ID: ${escapeHTML(p.studentId)}</div>
-                        <div>College: ${escapeHTML(p.collegeName || "N/A")}</div>
+                        <div>🎮 Mode: ${escapeHTML((p.role || "solo").toUpperCase())}</div>
+                        <div>📧 Email: ${escapeHTML(p.email || p.studentId)}</div>
                         <div>Registration: ${p.registration ? "✅ Done" : "❌ Not Done"}</div>
                         <div>Quiz Joined: ${p.quizJoined ? "✅ Yes" : "❌ No"}</div>
                         <div class="${statusClass}">
@@ -2442,7 +3039,11 @@ function closePopup(){
 }
 
 document.addEventListener("keydown", function(e){
-    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA"){
+    if(
+        e.target.tagName === "INPUT" ||
+        e.target.tagName === "TEXTAREA" ||
+        e.target.tagName === "SELECT"
+    ){
         return;
     }
     if(e.key.toLowerCase() === "z"){
@@ -2504,9 +3105,17 @@ document.addEventListener("keydown", function(e){
     }
 });
 
-document.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+document.addEventListener("contextmenu", function(e){
+    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    e.preventDefault();
+});
+
 document.addEventListener("dragstart", function(e){ e.preventDefault(); });
-document.addEventListener("selectstart", function(e){ e.preventDefault(); });
+
+document.addEventListener("selectstart", function(e){
+    if(e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+    e.preventDefault();
+});
 
 function startWarningEffect(){
     const warningScreen = document.getElementById("warningLevel");
@@ -2621,6 +3230,8 @@ async function giveSelectedUserAccess(){
 function closeSingleUserAccess(){
     document.getElementById("singleUserAccessPopup").classList.add("hidden");
 }
+
+// ===== BREVO OTP FEEDBACK SYSTEM =====
 let otpCooldownTimer = null;
 
 function setFeedbackStatus(msg, isError) {
