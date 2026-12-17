@@ -51,7 +51,6 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Luxury Gold-Bordered Registration Card (Exact Photo Style) */
 .login-box {
     width: 100%;
     max-width: 430px;
@@ -111,7 +110,6 @@ body {
     letter-spacing: 0.2px;
 }
 
-/* Form Fields (Top Label + Dark Rounded Input with Gold Accent) */
 .user-box {
     margin-bottom: 16px;
     text-align: left;
@@ -169,20 +167,6 @@ body {
     box-shadow: 0 0 0 3px rgba(232, 196, 119, 0.16);
 }
 
-#guestNote {
-    color: var(--heading-gold);
-    background: rgba(232, 196, 119, 0.08);
-    border: 1px solid rgba(232, 196, 119, 0.28);
-    border-radius: 8px;
-    padding: 8px 11px;
-    font-size: 12px;
-    line-height: 1.45;
-    margin: -6px 0 16px;
-    text-align: left;
-    display: none;
-}
-
-/* Golden REGISTER Button (Exact Photo Style) */
 .submit-btn {
     width: 100%;
     margin-top: 10px;
@@ -220,7 +204,7 @@ body {
     opacity: 0.65;
 }
 
-/* Matching Luxury Admin Panel Popup */
+/* Luxury Admin & Password Popups */
 .popup {
     position: fixed;
     top: 50%;
@@ -246,6 +230,34 @@ body {
     font-family: "Cinzel", Georgia, serif;
     color: var(--heading-gold);
     text-align: center;
+}
+
+.popup-input {
+    width: 100%;
+    padding: 11px 14px;
+    margin: 10px 0 16px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 14.5px;
+    color: var(--text-main);
+    background: var(--input-bg);
+    border: 1px solid rgba(232, 196, 119, 0.55);
+    border-radius: 9px;
+    text-align: center;
+    outline: none;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.popup-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 9px;
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .admin-card {
@@ -287,6 +299,17 @@ body {
     cursor: pointer;
 }
 
+.cancel-btn {
+    background: rgba(241, 107, 117, 0.18);
+    color: var(--wrong);
+    border: 1px solid rgba(241, 107, 117, 0.55);
+}
+
+.cancel-btn:hover {
+    background: var(--wrong);
+    color: #0E1826;
+}
+
 .hidden {
     display: none !important;
 }
@@ -322,52 +345,38 @@ body {
     <form onsubmit="registerUser(event)">
 
         <div class="user-box">
-            <label for="name">Name</label>
-            <input
-                type="text"
-                name="name"
-                id="name"
-                placeholder="Enter your full name"
-                required
-                autocomplete="name"
-            >
-        </div>
-
-        <div class="user-box">
-            <label for="userRole">Select Role</label>
-            <select id="userRole" required onchange="handleRoleChange()">
-                <option value="">-- Select Role --</option>
-                <option value="student">Student</option>
-                <option value="teacher">Teacher</option>
-                <option value="other">Other / Guest</option>
+            <label for="userRole">Select Play Mode</label>
+            <select id="userRole" onchange="handleRoleChange()" required>
+                <option value="">-- Select Play Mode --</option>
+                <option value="solo">👤 Solo (1 Player)</option>
+                <option value="duo">👥 Duo (2 Players)</option>
+                <option value="squad">🔥 Squad (4 Players)</option>
             </select>
         </div>
 
-        <div class="user-box" id="idBox" style="display:none;">
-            <label for="studentId" id="idLabel">Student ID</label>
-            <input
-                type="text"
-                name="studentId"
-                id="studentId"
-                placeholder="Enter your ID"
-                autocomplete="off"
-            >
-        </div>
+        <!-- Mode pramane dynamic Player Name boxes -->
+        <div id="playersSection" style="display:none;">
 
-        <p id="guestNote">
-            ℹ️ Note: You have to enter 01 or 02 in the ID section.
-        </p>
+            <div class="user-box" id="player1Box" style="display:none;">
+                <label for="name" id="player1Label">Your Name</label>
+                <input type="text" id="name" placeholder="Enter your name" autocomplete="name">
+            </div>
 
-        <div class="user-box" id="collegeBox">
-            <label for="collegeName">College Name</label>
-            <input
-                type="text"
-                name="collegeName"
-                id="collegeName"
-                placeholder="Enter your college name"
-                required
-                autocomplete="off"
-            >
+            <div class="user-box" id="player2Box" style="display:none;">
+                <label for="player2Name" id="player2Label">Partner Name</label>
+                <input type="text" id="player2Name" placeholder="Enter partner name">
+            </div>
+
+            <div class="user-box" id="player3Box" style="display:none;">
+                <label for="player3Name">Teammate 2 Name</label>
+                <input type="text" id="player3Name" placeholder="Enter teammate 2 name">
+            </div>
+
+            <div class="user-box" id="player4Box" style="display:none;">
+                <label for="player4Name">Teammate 3 Name</label>
+                <input type="text" id="player4Name" placeholder="Enter teammate 3 name">
+            </div>
+
         </div>
 
         <div class="user-box">
@@ -402,119 +411,182 @@ body {
 
 </div>
 
+<!-- Admin Panel Popup -->
 <div id="adminPanel" class="popup hidden"></div>
 
+<!-- Admin Password Popup -->
+<div id="passwordPopup" class="popup hidden" style="text-align:center;">
+    <h3>Admin Login 🔐</h3>
+
+    <input
+        type="password"
+        id="adminPasswordInput"
+        class="popup-input"
+        placeholder="Enter Admin Password"
+    >
+
+    <div class="popup-actions">
+        <button type="button" class="close-btn" style="margin-top:0;" onclick="verifyAdminPassword()">
+            Login
+        </button>
+        <button type="button" class="cancel-btn" onclick="closePasswordPopup()">
+            Cancel
+        </button>
+    </div>
+</div>
+
 <script>
+const ADMIN_EMAIL = "princebheda8515@gmail.com";
+const ADMIN_PASSWORD = "PRINCE1558";
 
-async function loadNextGuestIds(){
-    const guestNote = document.getElementById("guestNote");
-    const idLabel = document.getElementById("idLabel");
+// Email nakhva par khali tamne j Admin option dekhay
+function checkAdminEmail(){
+    const enteredEmail = document.getElementById("email").value.trim().toLowerCase();
+    const select = document.getElementById("userRole");
+    const existingAdminOpt = select.querySelector('option[value="admin"]');
 
-    try{
-        const response = await fetch("/next-guest-ids");
-        const data = await response.json();
-
-        if(data.success && Array.isArray(data.nextIds) && data.nextIds.length >= 3){
-            const [id1, id2, id3] = data.nextIds;
-            idLabel.innerText = `Guest ID (${id1}, ${id2}...)`;
-            guestNote.innerText = `ℹ️ Note: You have to enter ${id1}, ${id2} or ${id3} in the ID section.`;
+    if(enteredEmail === ADMIN_EMAIL){
+        if(!existingAdminOpt){
+            const adminOpt = document.createElement("option");
+            adminOpt.value = "admin";
+            adminOpt.textContent = "🛠 Admin";
+            select.appendChild(adminOpt);
         }
-    }catch(error){
-        console.error("Guest ID Load Error:", error);
-        idLabel.innerText = "Guest ID (01, 02...)";
-        guestNote.innerText = "ℹ️ Note: You have to enter 01 or 02 in the ID section.";
-    }
-}
-
-function handleRoleChange(){
-    const role = document.getElementById("userRole").value;
-    const idBox = document.getElementById("idBox");
-    const idInput = document.getElementById("studentId");
-    const idLabel = document.getElementById("idLabel");
-    const guestNote = document.getElementById("guestNote");
-    const collegeBox = document.getElementById("collegeBox");
-    const collegeInput = document.getElementById("collegeName");
-
-    if(role === "student"){
-        idBox.style.display = "block";
-        idInput.required = true;
-        idLabel.innerText = "Student ID";
-        idInput.placeholder = "Enter Student ID";
-        guestNote.style.display = "none";
-        collegeBox.style.display = "block";
-        collegeInput.required = true;
-    }else if(role === "teacher"){
-        idBox.style.display = "block";
-        idInput.required = true;
-        idLabel.innerText = "Teacher ID";
-        idInput.placeholder = "Enter Teacher ID";
-        guestNote.style.display = "none";
-        collegeBox.style.display = "block";
-        collegeInput.required = true;
-    }else if(role === "other"){
-        idBox.style.display = "block";
-        idInput.required = true;
-        idLabel.innerText = "Guest ID (Loading...)";
-        idInput.placeholder = "Enter Guest ID (e.g. 01)";
-        guestNote.innerText = "ℹ️ Note: Checking available ID...";
-        guestNote.style.display = "block";
-        collegeBox.style.display = "none";
-        collegeInput.required = false;
-        collegeInput.value = "";
-        loadNextGuestIds();
     }else{
-        idBox.style.display = "none";
-        idInput.required = false;
-        idInput.value = "";
-        guestNote.style.display = "none";
-        collegeBox.style.display = "block";
-        collegeInput.required = true;
+        if(existingAdminOpt){
+            if(select.value === "admin"){
+                select.value = "";
+                handleRoleChange();
+            }
+            existingAdminOpt.remove();
+        }
     }
 }
 
-handleRoleChange();
+document.getElementById("email").addEventListener("input", checkAdminEmail);
+document.getElementById("email").addEventListener("change", checkAdminEmail);
 
-async function registerUser(e){
-    e.preventDefault();
+// Play Mode (Solo / Duo / Squad) pramane player boxes show/hide
+function handleRoleChange(){
+    const roleSelect = document.getElementById("userRole");
+    const role = roleSelect.value;
 
-    let name = document.getElementById("name").value.trim();
-    let studentId = document.getElementById("studentId").value.trim();
-    let mobile = document.getElementById("mobile").value.trim();
-    let email = document.getElementById("email").value.trim();
-    let role = document.getElementById("userRole").value;
+    const playersSection = document.getElementById("playersSection");
 
-    if(!role){
-        alert("Please select your Role ❌");
+    const p1Box = document.getElementById("player1Box");
+    const p1Input = document.getElementById("name");
+    const p1Label = document.getElementById("player1Label");
+
+    const p2Box = document.getElementById("player2Box");
+    const p2Input = document.getElementById("player2Name");
+    const p2Label = document.getElementById("player2Label");
+
+    const p3Box = document.getElementById("player3Box");
+    const p3Input = document.getElementById("player3Name");
+
+    const p4Box = document.getElementById("player4Box");
+    const p4Input = document.getElementById("player4Name");
+
+    playersSection.style.display = "none";
+    [p1Box, p2Box, p3Box, p4Box].forEach(box => box.style.display = "none");
+    [p1Input, p2Input, p3Input, p4Input].forEach(input => {
+        input.required = false;
+    });
+
+    if(role === "admin"){
+        roleSelect.value = "";
+        openPasswordPopup();
         return;
     }
 
-    let collegeName = role === "other"
-        ? "N/A"
-        : document.getElementById("collegeName").value.trim();
+    if(role === "solo"){
+        playersSection.style.display = "block";
+        p1Box.style.display = "block";
+        p1Label.innerText = "Your Name";
+        p1Input.placeholder = "Enter your name";
+        p1Input.required = true;
+        p2Input.value = "";
+        p3Input.value = "";
+        p4Input.value = "";
+    }
+    else if(role === "duo"){
+        playersSection.style.display = "block";
 
-    if(!name || !studentId || !mobile || !email){
-        alert("Please fill all fields ❌");
+        p1Box.style.display = "block";
+        p1Label.innerText = "Your Name";
+        p1Input.placeholder = "Enter your name";
+        p1Input.required = true;
+
+        p2Box.style.display = "block";
+        p2Label.innerText = "Partner Name";
+        p2Input.placeholder = "Enter partner name";
+        p2Input.required = true;
+
+        p3Input.value = "";
+        p4Input.value = "";
+    }
+    else if(role === "squad"){
+        playersSection.style.display = "block";
+
+        p1Box.style.display = "block";
+        p1Label.innerText = "Your Name (Player 1)";
+        p1Input.placeholder = "Enter your name";
+        p1Input.required = true;
+
+        p2Box.style.display = "block";
+        p2Label.innerText = "Teammate 1 Name";
+        p2Input.placeholder = "Enter teammate 1 name";
+        p2Input.required = true;
+
+        p3Box.style.display = "block";
+        p3Input.required = true;
+
+        p4Box.style.display = "block";
+        p4Input.required = true;
+    }
+}
+
+// Step 3: Form Submit Function (Player names merge + Email as internal ID)
+async function registerUser(event){
+    event.preventDefault();
+
+    const role = document.getElementById("userRole").value;
+    const p1 = document.getElementById("name").value.trim();
+    const p2 = document.getElementById("player2Name").value.trim();
+    const p3 = document.getElementById("player3Name").value.trim();
+    const p4 = document.getElementById("player4Name").value.trim();
+    const mobile = document.getElementById("mobile").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const btn = document.getElementById("registerButton");
+
+    if(!role || role === "admin"){
+        alert("Please select a valid Play Mode (Solo, Duo, or Squad).");
         return;
     }
 
-    if(role !== "other" && !collegeName){
-        alert("Please enter your College Name ❌");
-        return;
+    let finalName = p1;
+
+    if(role === "duo"){
+        finalName = `${p1} & ${p2} (Duo)`;
+    }else if(role === "squad"){
+        finalName = `${p1}, ${p2}, ${p3}, ${p4} (Squad)`;
     }
 
-    let button = document.getElementById("registerButton");
-    button.disabled = true;
-    button.innerText = "REGISTERING...";
+    // ID box remove karyu che etle background ma email j unique ID tarike jase
+    const studentId = email;
+
+    btn.disabled = true;
+    btn.innerText = "REGISTERING...";
 
     try{
         const response = await fetch("/register", {
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                name: finalName,
                 role: role,
-                collegeName: collegeName,
-                name: name,
                 studentId: studentId,
+                collegeName: "N/A",
                 mobile: mobile,
                 email: email
             })
@@ -522,42 +594,74 @@ async function registerUser(e){
 
         const data = await response.json();
 
-        if(!data.success){
+        if(data.success){
+            sessionStorage.setItem("studentId", studentId);
+            sessionStorage.setItem("playMode", role.toUpperCase());
+            window.location.href = "Song Quiz Main.html";
+        }else{
             alert(data.message || "Registration Failed ❌");
-
-            if(role === "other"){
-                loadNextGuestIds();
-            }
-
-            button.disabled = false;
-            button.innerText = "REGISTER";
-            return;
+            btn.disabled = false;
+            btn.innerText = "REGISTER";
         }
-
-        sessionStorage.setItem("studentId", data.studentId);
-        sessionStorage.setItem("studentName", name);
-        sessionStorage.setItem("currentParticipant", JSON.stringify({
-            studentId: data.studentId,
-            name: name,
-            mobile: mobile,
-            email: email
-        }));
-
-        alert("Registered Successfully ✅");
-        window.location.href = "/Song Quiz Main.html";
-
     }catch(error){
         console.error("Registration Error:", error);
-        alert("Server connection failed ❌\n\nPlease make sure the server is running.");
-
-        button.disabled = false;
-        button.innerText = "REGISTER";
+        alert("Server connection failed ❌");
+        btn.disabled = false;
+        btn.innerText = "REGISTER";
     }
 }
 
-const ADMIN_PASSWORD = "PRINCE1558";
+// Password Popup Controls
+function openPasswordPopup(){
+    document.getElementById("passwordPopup").classList.remove("hidden");
+    setTimeout(() => {
+        document.getElementById("adminPasswordInput").focus();
+    }, 50);
+}
 
-document.addEventListener("keydown", async function(e){
+function closePasswordPopup(){
+    document.getElementById("passwordPopup").classList.add("hidden");
+    document.getElementById("adminPasswordInput").value = "";
+}
+
+document.getElementById("adminPasswordInput").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        verifyAdminPassword();
+    }
+});
+
+async function verifyAdminPassword(){
+    const password = document.getElementById("adminPasswordInput").value.trim();
+
+    if(password !== ADMIN_PASSWORD){
+        alert("Wrong Password ❌");
+        return;
+    }
+
+    closePasswordPopup();
+
+    try{
+        const res = await fetch("/admin-login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: ADMIN_PASSWORD })
+        });
+        const data = await res.json();
+
+        if(!data.success){
+            alert(data.message || "Admin Login Failed ❌");
+            return;
+        }
+
+        showAdminPanel();
+    }catch(error){
+        console.error("Admin Login Error:", error);
+        alert("Server connection failed ❌");
+    }
+}
+
+// 'z' shortcut pan have stylish popup kholse
+document.addEventListener("keydown", function(e){
     if(
         e.target.tagName === "INPUT" ||
         e.target.tagName === "TEXTAREA" ||
@@ -567,25 +671,7 @@ document.addEventListener("keydown", async function(e){
     }
 
     if(e.key.toLowerCase() === "z"){
-        let password = prompt("Enter Admin Password 🔐");
-        if(password === null){
-            return;
-        }
-
-        if(password.trim() === ADMIN_PASSWORD){
-            try{
-                await fetch("/admin-login", {
-                    method:"POST",
-                    headers:{"Content-Type":"application/json"},
-                    body:JSON.stringify({ password: ADMIN_PASSWORD })
-                });
-            }catch(err){
-                console.error("Admin Login Error:", err);
-            }
-            showAdminPanel();
-        }else{
-            alert("Wrong Password ❌");
-        }
+        openPasswordPopup();
     }
 });
 
@@ -626,13 +712,11 @@ async function showAdminPanel(){
                 panel.innerHTML += `
                     <div class="admin-card">
                         <b>${String(i + 1).padStart(2,"0")}. ${escapeHTML(u.name)}</b><br>
-                        👤 Role: ${escapeHTML(u.role || "student")}<br>
-                        🎓 ID: ${escapeHTML(u.studentId)}<br>
-                        🏫 College: ${escapeHTML(u.collegeName || "N/A")}<br>
+                        🎮 Mode: ${escapeHTML(u.role || "solo")}<br>
                         📱 ${escapeHTML(u.mobile)}<br>
                         📧 ${escapeHTML(u.email)}<br><br>
                         📝 Registration: <span style="color:#36C995">✅ Registered</span><br>
-                        🎮 Quiz Joined: ${u.quizJoined ? '<span style="color:#36C995">✅ Yes</span>' : '<span style="color:#A9B8CC">❌ No</span>'}<br>
+                        🎯 Quiz Joined: ${u.quizJoined ? '<span style="color:#36C995">✅ Yes</span>' : '<span style="color:#A9B8CC">❌ No</span>'}<br>
                         📊 Status:<br>${status}<br>
                         <button class="remove-btn" onclick="removeUser('${escapeJS(u.studentId)}')">❌ Remove</button>
                     </div>
@@ -658,9 +742,9 @@ async function removeUser(studentId){
 
     try{
         const response = await fetch("/delete-participant", {
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({ studentId: studentId })
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ studentId: studentId })
         });
 
         const data = await response.json();
@@ -697,6 +781,8 @@ function escapeJS(value){
         .replace(/"/g,'\\"');
 }
 
+handleRoleChange();
+checkAdminEmail();
 </script>
 
 </body>
