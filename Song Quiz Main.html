@@ -1430,10 +1430,9 @@ textarea:focus {
         ✅ Quiz completed successfully.
     </p>
 
-        <button type="button" class="close-site-button" onclick="logoutUser()" style="margin-top:12px;">
+    <button type="button" class="close-site-button" onclick="logoutUser()" style="margin-top:12px;">
         🚪 Logout
-        </button>
-
+    </button>
 </div>
 
 <!-- LEVEL TRANSITION WARNING SCREEN -->
@@ -2165,11 +2164,20 @@ function renderBattleOutcome(myTotal, oppTotal, oppFinished){
     const banner = document.getElementById("battleResultBanner");
     banner.classList.remove("hidden", "victory", "defeat", "draw");
 
+    const maxScore = (TOTAL_QUESTIONS * 10) + (TOTAL_POSTERS * 10);
+    const scoreLine = `
+        <p style="margin:6px 0 0; color:#E2E8F0; font-size:15.5px; line-height:1.6;">
+            ${escapeHTML(myTeamName)} = <b style="color:#F1D18A;">${myTotal}/${maxScore}</b>
+            <br>
+            ${escapeHTML(opponentTeamName)} = <b style="color:#45BFE8;">${oppTotal}/${maxScore}</b>
+        </p>
+    `;
+
     if(!oppFinished){
         banner.classList.add("draw");
         banner.innerHTML = `
             <div class="battle-title">⏳ WAITING FOR OPPONENT</div>
-            <p style="margin:0; color:#CBD5E1;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+            ${scoreLine}
         `;
         return;
     }
@@ -2178,7 +2186,7 @@ function renderBattleOutcome(myTotal, oppTotal, oppFinished){
         banner.classList.add("victory");
         banner.innerHTML = `
             <div class="battle-title">🏆 VICTORY!</div>
-            <p style="margin:0; color:#E2E8F0;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+            ${scoreLine}
         `;
         if(!battleConfettiFired){
             battleConfettiFired = true;
@@ -2188,13 +2196,13 @@ function renderBattleOutcome(myTotal, oppTotal, oppFinished){
         banner.classList.add("defeat");
         banner.innerHTML = `
             <div class="battle-title">💀 DEFEAT</div>
-            <p style="margin:0; color:#E2E8F0;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+            ${scoreLine}
         `;
     }else{
         banner.classList.add("draw");
         banner.innerHTML = `
             <div class="battle-title">🤝 MATCH DRAW</div>
-            <p style="margin:0; color:#E2E8F0;">${escapeHTML(myTeamName)} <b>${myTotal}</b> — <b>${oppTotal}</b> ${escapeHTML(opponentTeamName)}</p>
+            ${scoreLine}
         `;
     }
 }
@@ -2685,7 +2693,7 @@ function nextPoster(){
     loadPoster();
 }
 
-async function saveFinalScore(finalScore){
+async function saveFinalScore(finalScore, maxScore){
     if(!studentId){
         console.error("ID missing. Score cannot be saved.");
         return false;
@@ -2700,6 +2708,7 @@ async function saveFinalScore(finalScore){
             body:JSON.stringify({
                 studentId: studentId,
                 score: finalScore,
+                maxScore: maxScore,
                 age: age
             })
         });
@@ -2738,7 +2747,7 @@ async function finishPosterLevel(){
     let correctPosters = posterScore / 10;
     let totalCorrect = correctSongs + correctPosters;
 
-    const saved = await saveFinalScore(totalScore);
+    const saved = await saveFinalScore(totalScore, maxScore);
     if(saved){
         markQuizCompletedLocally();
     }
@@ -2839,10 +2848,11 @@ async function showLeaderboard(){
         }
 
         let html = "";
-        data.slice(0,10).forEach((p,i) => {
+        data.slice(0, 10).forEach((p, i) => {
+            const maxPts = p.maxScore || (p.role === "squad" ? 40 : p.role === "duo" ? 60 : 80);
             html += `
                 <p>
-                    🏅 ${i + 1}. ${escapeHTML(p.name)} - <strong>${p.score}</strong>
+                    🏅 ${i + 1}. ${escapeHTML(p.name)} = <strong>${p.score}/${maxPts}</strong>
                 </p>
             `;
         });
@@ -2966,6 +2976,9 @@ async function showAdminPanel(){
                     statusClass = "status-completed";
                 }
 
+                const pRole = String(p.role || "solo").toLowerCase();
+                const pMax = p.maxScore || (pRole === "squad" ? 40 : pRole === "duo" ? 60 : 80);
+
                 panel.innerHTML += `
                     <div class="admin-status">
                         <div>
@@ -2973,14 +2986,14 @@ async function showAdminPanel(){
                                 ${String(p.number).padStart(2,"0")}. ${escapeHTML(p.name)}
                             </strong>
                         </div>
-                        <div>🎮 Mode: ${escapeHTML((p.role || "solo").toUpperCase())}</div>
+                        <div>🎮 Mode: ${escapeHTML(pRole.toUpperCase())}</div>
                         <div>📧 Email: ${escapeHTML(p.email || p.studentId)}</div>
                         <div>Registration: ${p.registration ? "✅ Done" : "❌ Not Done"}</div>
                         <div>Quiz Joined: ${p.quizJoined ? "✅ Yes" : "❌ No"}</div>
                         <div class="${statusClass}">
                             Quiz Status: <strong>${p.quizStatus || "Not Joined"}</strong>
                         </div>
-                        <div>Score: ${p.score === null ? "-" : p.score}</div>
+                        <div>Score: ${p.score === null ? "-" : `${p.score}/${pMax}`}</div>
                         <button class="remove-btn" onclick="deleteParticipant('${escapeJS(p.studentId)}')">
                             ❌ Remove
                         </button>
@@ -3388,7 +3401,6 @@ function logoutUser() {
 
     window.location.href = "/register.html";
 }
-
 
 </script>
 
