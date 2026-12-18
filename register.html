@@ -437,7 +437,6 @@ body {
 
 <script>
 const ADMIN_EMAIL = "princebheda8515@gmail.com";
-const ADMIN_PASSWORD = "PRINCE1558";
 
 // Email nakhva par khali tamne j Admin option dekhay
 function checkAdminEmail(){
@@ -546,7 +545,7 @@ function handleRoleChange(){
     }
 }
 
-// Step 3: Form Submit Function (Player names merge + Email as internal ID)
+// Form Submit Function (Player names " & " thi merge + Email as internal ID)
 async function registerUser(event){
     event.preventDefault();
 
@@ -564,12 +563,32 @@ async function registerUser(event){
         return;
     }
 
+    if(!p1){
+        alert("Please enter your name.");
+        return;
+    }
+
+    if(role === "duo" && !p2){
+        alert("Please enter your partner's name.");
+        return;
+    }
+
+    if(role === "squad" && (!p2 || !p3 || !p4)){
+        alert("Please enter all 4 squad member names.");
+        return;
+    }
+
+    if(!mobile || !email){
+        alert("Please enter valid mobile number and email.");
+        return;
+    }
+
     let finalName = p1;
 
     if(role === "duo"){
-        finalName = `${p1} & ${p2} (Duo)`;
+        finalName = [p1, p2].filter(Boolean).join(" & ");
     }else if(role === "squad"){
-        finalName = `${p1}, ${p2}, ${p3}, ${p4} (Squad)`;
+        finalName = [p1, p2, p3, p4].filter(Boolean).join(" & ");
     }
 
     // ID box remove karyu che etle background ma email j unique ID tarike jase
@@ -595,8 +614,9 @@ async function registerUser(event){
         const data = await response.json();
 
         if(data.success){
-            sessionStorage.setItem("studentId", studentId);
+            sessionStorage.setItem("studentId", data.studentId || studentId);
             sessionStorage.setItem("playMode", role.toUpperCase());
+            sessionStorage.setItem("teamDisplayName", finalName);
             window.location.href = "Song Quiz Main.html";
         }else{
             alert(data.message || "Registration Failed ❌");
@@ -633,26 +653,25 @@ document.getElementById("adminPasswordInput").addEventListener("keydown", functi
 async function verifyAdminPassword(){
     const password = document.getElementById("adminPasswordInput").value.trim();
 
-    if(password !== ADMIN_PASSWORD){
-        alert("Wrong Password ❌");
+    if(!password){
+        alert("Please enter Admin Password ❌");
         return;
     }
-
-    closePasswordPopup();
 
     try{
         const res = await fetch("/admin-login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ password: ADMIN_PASSWORD })
+            body: JSON.stringify({ password: password })
         });
         const data = await res.json();
 
         if(!data.success){
-            alert(data.message || "Admin Login Failed ❌");
+            alert(data.message || "Wrong Password ❌");
             return;
         }
 
+        closePasswordPopup();
         showAdminPanel();
     }catch(error){
         console.error("Admin Login Error:", error);
@@ -660,7 +679,7 @@ async function verifyAdminPassword(){
     }
 }
 
-// 'z' shortcut pan have stylish popup kholse
+// 'z' shortcut pan stylish popup kholse
 document.addEventListener("keydown", function(e){
     if(
         e.target.tagName === "INPUT" ||
@@ -699,10 +718,12 @@ async function showAdminPanel(){
             panel.innerHTML += "<p style='text-align:center;color:var(--text-secondary)'>No Users Yet</p>";
         }else{
             users.forEach((u, i) => {
+                const uRole = String(u.role || "solo").toLowerCase();
+                const uMax = u.maxScore || (uRole === "squad" ? 40 : uRole === "duo" ? 60 : 80);
                 let status;
 
                 if(u.quizStatus === "Completed"){
-                    status = `<span style="color:#36C995">🟢 Quiz Completed<br>🏆 Score: ${u.score ?? 0}</span>`;
+                    status = `<span style="color:#36C995">🟢 Quiz Completed<br>🏆 Score: ${u.score ?? 0}/${uMax}</span>`;
                 }else if(u.quizStatus === "Playing"){
                     status = `<span style="color:#F1D18A">🟡 Quiz Playing</span>`;
                 }else{
@@ -712,7 +733,7 @@ async function showAdminPanel(){
                 panel.innerHTML += `
                     <div class="admin-card">
                         <b>${String(i + 1).padStart(2,"0")}. ${escapeHTML(u.name)}</b><br>
-                        🎮 Mode: ${escapeHTML(u.role || "solo")}<br>
+                        🎮 Mode: ${escapeHTML(uRole.toUpperCase())}<br>
                         📱 ${escapeHTML(u.mobile)}<br>
                         📧 ${escapeHTML(u.email)}<br><br>
                         📝 Registration: <span style="color:#36C995">✅ Registered</span><br>
@@ -778,7 +799,9 @@ function escapeJS(value){
     return String(value ?? "")
         .replace(/\\/g,"\\\\")
         .replace(/'/g,"\\'")
-        .replace(/"/g,'\\"');
+        .replace(/"/g,'\\"')
+        .replace(/\n/g,"\\n")
+        .replace(/\r/g,"\\r");
 }
 
 handleRoleChange();
