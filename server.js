@@ -26,7 +26,7 @@ app.use(
     })
 );
 
-// Sensitive server files ne browser mathi direct khulva thi rokva mate
+
 app.use((req, res, next) => {
     let reqPath = req.path.toLowerCase();
     try {
@@ -50,7 +50,7 @@ app.use((req, res, next) => {
 app.use(express.static(__dirname));
 app.use("/songs", express.static(path.join(__dirname, "songs")));
 
-// ===== IN-MEMORY DATA & MATCHMAKING STATE =====
+
 let users = [];
 
 const MODE_DEFAULTS = {
@@ -58,6 +58,13 @@ const MODE_DEFAULTS = {
     DUO:   { songs: 3, posters: 3 },
     SQUAD: { songs: 2, posters: 2 }
 };
+
+const MODE_MAX_SCORE = {
+    solo: 80,
+    duo: 60,
+    squad: 40
+};
+
 
 const waitingQueue = {
     SOLO: null,
@@ -88,12 +95,12 @@ function pickRandomFromPool(pool, count, fallbackSize) {
     return base.slice(0, Math.min(count, base.length));
 }
 
-// ===== HOME REDIRECT =====
+
 app.get("/", (req, res) => {
     res.redirect("/register.html");
 });
 
-// ===== REGISTRATION =====
+
 app.post("/register", (req, res) => {
     const {
         name,
@@ -192,7 +199,7 @@ app.get("/check-access/:studentId", (req, res) => {
     });
 });
 
-// ===== QUIZ JOIN =====
+
 app.post("/quiz-join", (req, res) => {
     const { studentId } = req.body || {};
 
@@ -240,7 +247,7 @@ app.post("/quiz-join", (req, res) => {
     });
 });
 
-// ===== ADMIN AUTH =====
+
 app.post("/admin-login", (req, res) => {
     const { password } = req.body || {};
 
@@ -270,9 +277,10 @@ function requireAdmin(req, res, next) {
     }
 }
 
-// ===== SCORE & LEADERBOARD =====
+
 app.post("/save-score", (req, res) => {
-    const { studentId, score, age } = req.body || {};
+    const { studentId, score, maxScore, age } = req.body || {};
+
 
     if (!studentId || score === undefined || score === null) {
         return res.json({
@@ -296,6 +304,9 @@ app.post("/save-score", (req, res) => {
 
     users[userIndex].quizCompleted = true;
     users[userIndex].score = Number(score);
+    const userRole = String(users[userIndex].role || "solo").toLowerCase();
+users[userIndex].maxScore = Number(maxScore) || MODE_MAX_SCORE[userRole] || 80;
+
     users[userIndex].quizStatus = "Completed";
 
     if (age !== undefined && age !== null && age !== "") {
@@ -320,15 +331,20 @@ app.get("/leaderboard", (req, res) => {
     const publicLeaderboard = users
         .filter(user => user.quizCompleted === true && user.score !== null)
         .sort((a, b) => Number(b.score) - Number(a.score))
-        .map(user => ({
-            name: user.name,
-            score: user.score
-        }));
+                .map(user => {
+            const userRole = String(user.role || "solo").toLowerCase();
+            return {
+                name: user.name,
+                role: userRole,
+                score: user.score,
+                maxScore: user.maxScore || MODE_MAX_SCORE[userRole] || 80
+            };
+        });
 
     res.json(publicLeaderboard);
 });
 
-// ===== ADMIN ROUTES =====
+
 app.get("/verify-student/:studentId", requireAdmin, (req, res) => {
     const studentId = String(req.params.studentId).trim().toLowerCase();
     const user = users.find(
@@ -487,7 +503,7 @@ app.post("/grant-single-access", requireAdmin, (req, res) => {
     });
 });
 
-// ===== BREVO OTP FEEDBACK SYSTEM =====
+
 const otpStore = new Map(); // email -> { otp, expiresAt }
 
 function generateSixDigitOtp() {
@@ -643,9 +659,7 @@ app.post("/submit-feedback-with-otp", async (req, res) => {
     }
 });
 
-// ===== FF / BGMI STYLE COMPETITIVE MATCHMAKING (SOLO 4+4, DUO 3+3, SQUAD 2+2) =====
 
-// 1. Mode pramane opponent shodhva mate (1v1 / 2v2 / 4v4)
 app.post("/find-match", (req, res) => {
     const {
         studentId,
@@ -669,7 +683,7 @@ app.post("/find-match", (req, res) => {
         return res.json({ success: false, message: "Player ID missing" });
     }
 
-    // Jo aa player/team already active match ma hoy to e j match moklo
+    
     if (playerMatchMap[cleanId]) {
         const existingMatch = activeMatches[playerMatchMap[cleanId]];
         if (existingMatch) {
@@ -687,13 +701,13 @@ app.post("/find-match", (req, res) => {
 
     let waiting = waitingQueue[cleanMode];
 
-    // 15 second thi vadhu samay inactive hoy (tab bandh karyu hoy) to queue clear karo
+    
     if (waiting && Date.now() - waiting.lastSeen > 15000) {
         waitingQueue[cleanMode] = null;
         waiting = null;
     }
 
-    // Jo same mode ma koi opponent pehla thi wait kari rahyu hoy to battle start karo
+    
     if (waiting && waiting.studentId !== cleanId) {
         const matchId = `${cleanMode}_${Date.now()}`;
 
@@ -729,7 +743,7 @@ app.post("/find-match", (req, res) => {
         return res.json({ success: true, matched: true, match });
     }
 
-    // Nahitar aa mode ni waiting lobby ma muko (dar poll par lastSeen refresh thase)
+    
     waitingQueue[cleanMode] = {
         studentId: cleanId,
         teamName: teamName || `${cleanMode} Team 1`,
@@ -745,7 +759,7 @@ app.post("/find-match", (req, res) => {
     });
 });
 
-// 2. Matchmaking cancel karva mate
+
 app.post("/cancel-match", (req, res) => {
     const { studentId, mode = "SOLO" } = req.body || {};
     const cleanId = String(studentId || "").trim().toLowerCase();
@@ -757,7 +771,7 @@ app.post("/cancel-match", (req, res) => {
     res.json({ success: true });
 });
 
-// 3. Live battle score sync karva mate
+
 app.get("/match-status/:matchId", (req, res) => {
     const match = activeMatches[req.params.matchId];
     if (!match) {
@@ -766,7 +780,7 @@ app.get("/match-status/:matchId", (req, res) => {
     res.json({ success: true, match });
 });
 
-// 4. Score ane finished status update karva mate
+
 app.post("/update-match-score", (req, res) => {
     const { matchId, studentId, score, finished } = req.body || {};
     const cleanId = String(studentId || "").trim().toLowerCase();
@@ -787,7 +801,7 @@ app.post("/update-match-score", (req, res) => {
     res.json({ success: true, match });
 });
 
-// ===== 404 HANDLER =====
+
 app.use((req, res) => {
     res.status(404).send("❌ Page Not Found");
 });
